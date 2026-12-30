@@ -78,9 +78,10 @@ dialog{border:0;border-top:7px solid;border-image:var(--metal) 1;background:var(
 @media(max-width:560px){.bl>:not(header){margin-inline:13px}.bl header{padding:10px 13px;gap:12px}.bl .emb{width:56px;height:56px}.bl h2{font-size:31px}.bl .at{grid-template-columns:repeat(3,1fr)}}
 @media print{.bl .so{display:none}.bl .at{grid-template-columns:repeat(6,1fr)}}
 </style>
+<style>.inicio{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:44px;height:44px;padding:0 13px 0 10px;border:1.5px solid color-mix(in srgb,currentColor 48%,transparent);border-radius:8px;color:inherit;text-decoration:none;font:700 17px/1 "Alegreya Sans","Trebuchet MS",sans-serif}.inicio:hover{background:color-mix(in srgb,currentColor 16%,transparent)}@media(max-width:700px){.inicio{padding:0}.inicio span{display:none}}@media print{.inicio{display:none}}.inicio+h1{margin-right:auto}@media(max-width:700px){.t1{flex-wrap:nowrap!important;gap:10px!important}.t1 h1{min-width:0;font-size:clamp(21px,6.6vw,30px)}}</style>
 </head>
 <body>
-<header class="topo"><div class="w"><div class="t1"><h1>Forja de Inimigos</h1><button class="bt" id="desf" type="button">Desfazer</button></div><nav class="abas" id="abas" aria-label="Partes da Forja"></nav></div></header>
+<header class="topo"><div class="w"><div class="t1"><a class="inicio" href="../" title="Voltar para a tela inicial" aria-label="Início, todas as ferramentas"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M3 11.500 12 4l9 7.500M5.500 9.800V20h4.700v-5.600h3.600V20h4.700V9.800" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Início</span></a><h1>Forja de Inimigos</h1><button class="bt" id="desf" type="button">Desfazer</button></div><nav class="abas" id="abas" aria-label="Partes da Forja"></nav></div></header>
 <main class="w" id="tela"><p>Acendendo a forja…</p></main>
 <dialog id="dlg" aria-labelledby="dlgt"></dialog><div id="recado" role="status" hidden></div>
 <script>

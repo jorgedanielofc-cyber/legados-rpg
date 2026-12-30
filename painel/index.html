@@ -61,12 +61,13 @@ main{padding:18px 0 40px;border-top:3px solid var(--ouro)}
 img.red{object-fit:cover;border:2px solid var(--cor,var(--ouro))}
 .g{width:92px;height:92px;font-size:32px}
 </style>
+<style>.inicio{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:44px;height:44px;padding:0 13px 0 10px;border:1.5px solid color-mix(in srgb,currentColor 48%,transparent);border-radius:8px;color:inherit;text-decoration:none;font:700 17px/1 "Alegreya Sans","Trebuchet MS",sans-serif}.inicio:hover{background:color-mix(in srgb,currentColor 16%,transparent)}@media(max-width:700px){.inicio{padding:0}.inicio span{display:none}}@media print{.inicio{display:none}}.inicio+h1{margin-right:auto}@media(max-width:700px){.topo{flex-wrap:wrap!important;gap:8px 12px!important}.topo h1{flex:1 1 calc(100% - 60px)}}</style>
 </head>
 <body>
 <header class="tenda">
   <div class="toldo" aria-hidden="true"></div>
   <div class="w">
-    <div class="topo"><h1>Painel de Combate</h1><label class="qual">Mesa<select id="qual"></select></label></div>
+    <div class="topo"><a class="inicio" href="../" title="Voltar para a tela inicial" aria-label="Início, todas as ferramentas"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M3 11.500 12 4l9 7.500M5.500 9.800V20h4.700v-5.600h3.600V20h4.700V9.800" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Início</span></a><h1>Painel de Combate</h1><label class="qual">Mesa<select id="qual"></select></label></div>
     <nav class="abas" id="abas" role="tablist" aria-label="Partes do painel"></nav>
   </div>
 </header>

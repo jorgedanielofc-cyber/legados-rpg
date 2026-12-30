@@ -98,12 +98,13 @@ dialog::backdrop{background:#0b0716cc}
 #recado{position:fixed;left:50%;bottom:20px;translate:-50% 0;z-index:50;background:#fff8e6;color:#241c2e;border-left:6px solid var(--ouro);border-radius:8px;padding:8px 10px 8px 16px;font-weight:700;max-width:min(560px,100vw - 28px);box-shadow:0 6px 24px #000a;display:flex;gap:14px;align-items:center;--foco:#241c2e}
 .vazio{padding:40px 0;max-width:52ch;display:grid;gap:14px;justify-items:start}
 </style>
+<style>.inicio{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:44px;height:44px;padding:0 13px 0 10px;border:1.5px solid color-mix(in srgb,currentColor 48%,transparent);border-radius:8px;color:inherit;text-decoration:none;font:700 17px/1 "Alegreya Sans","Trebuchet MS",sans-serif}.inicio:hover{background:color-mix(in srgb,currentColor 16%,transparent)}@media(max-width:700px){.inicio{padding:0}.inicio span{display:none}}@media print{.inicio{display:none}}@media(max-width:700px){.marca{flex-wrap:wrap!important;gap:8px 12px!important}.marca h1{flex:1 1 calc(100% - 60px)}}</style>
 </head>
 <body>
 <header class="ceu" id="ceu">
   <div class="w">
     <div class="topo">
-      <div class="marca"><h1>Escudo do Mestre</h1><select class="qual" id="qual" aria-label="Escudo aberto"></select></div>
+      <div class="marca"><a class="inicio" href="../" title="Voltar para a tela inicial" aria-label="Início, todas as ferramentas"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M3 11.500 12 4l9 7.500M5.500 9.800V20h4.700v-5.600h3.600V20h4.700V9.800" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Início</span></a><h1>Escudo do Mestre</h1><select class="qual" id="qual" aria-label="Escudo aberto"></select></div>
       <div class="dia" id="dia"></div>
     </div>
     <div class="barra">
