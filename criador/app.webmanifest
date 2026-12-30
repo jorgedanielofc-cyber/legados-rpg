@@ -2,7 +2,7 @@
  "id": "./",
  "name": "Criador de Ficha",
  "short_name": "Criador de Ficha",
- "description": "Monte seu personagem passo a passo. As contas de PV, PM, Defesa e perícias saem prontas.",
+ "description": "Monte seu personagem passo a passo. As contas saem prontas, e o modo de jogo rola os dados e cuida de PV, PM e condições.",
  "lang": "pt-BR",
  "start_url": "./",
  "scope": "./",
