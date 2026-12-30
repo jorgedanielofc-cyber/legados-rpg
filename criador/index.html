@@ -101,6 +101,7 @@ summary{cursor:pointer;min-height:36px;padding:5px 0;font-weight:700;line-height
 @media(max-width:560px){dialog .campos{grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}.efe{grid-template-columns:minmax(0,1fr) auto}.efe>:first-child{grid-column:1/-1}.sece{grid-template-columns:minmax(0,1fr)!important}}
 
 /* modo de jogo */
+.ajog{min-height:44px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 .jogando .passos{display:none}.jogando .t1{padding-bottom:13px}
 .jogo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start;padding:18px 0 60px}.jc{display:grid;gap:16px;align-content:start}.jogo .papel+.papel{margin-top:0}.jogo .papel{padding:14px 16px 16px;scroll-margin-top:90px}.jogo .papel>h2{font-size:25px}
 .jtopo{grid-column:1/-1;display:flex;gap:13px;align-items:center}.jtopo>div:nth-child(2){flex:1}.jtopo h2{font-size:30px;overflow-wrap:anywhere}.jtopo p{color:#c9d8d3}.jtopo .ret{width:54px;height:54px}.fita{display:none}
@@ -211,7 +212,8 @@ const NPOD=[3,4,6,8,9,11,12,14,16,17,18],NAT=[7,13,19];
 /* fichas */
 const fichaNova=(p={})=>({id:id(),n:'',jog:'',niv:1,cor:'',img:'',raca:'',classe:'',origem:'',conc:'',deus:'',pd:0,at:{},livre:false,mais:[],sobe:{},pe:{},ofa:{},opl:[],tr:[],cap:0,op:{},po:{},ex:[],mg:[],it:[],prx:0,leg:{},tx:{},solto:false,ed:{},hb:[],bn:[],fx:{},cb:{},aq:[],tc:{},tn:[],px:[],cr:[],sec:{},sc:[],jg:{},em:Date.now(),...p});
 let S={fichas:[fichaNova({id:'primeira',em:0,novo:true})],atual:'primeira',casa:[],casaEm:0,apagados:{},jogo:false},passo=0,volta=[];
-const P=()=>S.fichas.find(f=>f.id===S.atual)||S.fichas[0];
+let fichaV=null;
+const P=()=>fichaV||S.fichas.find(f=>f.id===S.atual)||S.fichas[0];
 
 /* confere tudo o que vem de arquivo, nuvem ou memória do navegador */
 const str=(v,n=80)=>typeof v==='string'?v.slice(0,n):typeof v==='number'?String(v):'',vet=v=>Array.isArray(v)?v:[],obj=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};
@@ -258,6 +260,8 @@ let tS,cheio=false;
 function guarda(){try{localStorage.setItem(LS,JSON.stringify(S));cheio=false}catch{if(!cheio)recado('A memória deste navegador encheu ou está bloqueada. Salve a ficha em arquivo.');cheio=true}}
 function salva(){const p=P();p.em=Date.now();delete p.novo;clearTimeout(tS);tS=setTimeout(guarda,150);nuvemDepois()}
 addEventListener('pagehide',guarda);
+/* outra aba do mesmo navegador mexeu nas fichas: fica a versão mais nova de cada uma */
+addEventListener('storage',e=>{if(e.key!==LS||!e.newValue)return;try{const q=JSON.parse(e.newValue);let m=false;for(const[k,t]of Object.entries(obj(q.apagados)))if(!(S.apagados[k]>=t))S.apagados[k]=Number(t)||0;for(const x of vet(q.fichas)){const i=S.fichas.findIndex(y=>y.id===x?.id);if(i<0){if(x.em&&!(S.apagados[x.id]>=x.em)){S.fichas.push(certa(x));m=true}}else if(x.em>S.fichas[i].em){S.fichas[i]=certa(x);m=true}}if(q.casaEm>S.casaEm){S.casa=certaCasa(q.casa);S.casaEm=q.casaEm;junta();m=true}if(m&&!$('dlg').open)desenha()}catch{}});
 let avisou=false,col=null,tN,mandando=false,visto={};
 async function nuvem(){
  if(!window.claude?.use)return;
@@ -579,7 +583,9 @@ let K=null,filtroN='';const FL={};
 const papel=(tit,...k)=>h('section',{className:'papel pilha'},tit?h('h2',{textContent:tit}):'',...k);
 const txt=(k,rot,p={})=>{const o=p.em||P(),area=p.area;return campo(rot,h(area?'textarea':'input',{value:o[k]||'',rows:area||null,maxLength:p.mx||(area?3000:80),placeholder:p.ph||null,'data-k':'t-'+k,onfocus(){this.jaFoi=false},oninput(e){if(!this.jaFoi){antes();this.jaFoi=true}(p.em?P()[p.emk]:P())[k]=e.target.value;salva();lado()}}),p.st)};
 function desenha(){
+ if(window.CAMP&&!L0.length)return;
  if(aperta||window.event?.type==='change'){redes=true;if(!aperta)setTimeout(()=>{if(redes)desenha()});return}redes=false;
+ if(window.CAMP)return desenhaCamp();
  const at=document.activeElement?.dataset?.k,y=scrollY;K=calcula(P());const p=P();document.body.classList.toggle('jogando',!!S.jogo);$('jogar').textContent=S.jogo?'Voltar à ficha':'Jogar';
  if(S.jogo){document.documentElement.style.setProperty('--cor',corDe(p));$('qual').replaceChildren(...S.fichas.map(f=>h('option',{value:f.id,textContent:f.n||'Sem nome',selected:f.id===p.id})));const t=$('tela');t.className='w';t.replaceChildren(telaJogo(p,K));tiraJogo();if(at)document.querySelector(`#tela [data-k="${CSS.escape(at)}"],#tira [data-k="${CSS.escape(at)}"]`)?.focus({preventScroll:true});scrollTo(0,y);return}
  const pd=pendencias(p,K);
@@ -589,7 +595,7 @@ function desenha(){
  const t=$('tela');t.className='w duas'+(passo===10?' so':'');
  t.replaceChildren(h('div',{className:'passo'},...TELAS[passo](p,K),h('div',{className:'pe'},passo?bt('Voltar','bt',()=>vai(passo-1),{'data-k':'ante'}):h('span'),passo<10?bt('Próximo: '+PASSOS[passo+1],'brasa',()=>vai(passo+1),{'data-k':'prox'}):'')),passo===10?'':h('aside',{className:'viva lado',id:'viva','aria-label':'Resumo da ficha'}));
  lado(pd);if(at)document.querySelector(`#tela [data-k="${CSS.escape(at)}"],#passos [data-k="${CSS.escape(at)}"]`)?.focus({preventScroll:true});scrollTo(0,y)}
-function vai(i){S.jogo=false;passo=i;rEl.hidden=true;desenha();scrollTo(0,0);$('passos').children[i].firstChild.scrollIntoView({inline:'center',block:'nearest'});scrollTo(0,0);$('voz').textContent=`Passo ${i+1}, ${PASSOS[i]}`}
+function vai(i){if(window.CAMP){guarda();location.href='../criador/';return}S.jogo=false;passo=i;rEl.hidden=true;desenha();scrollTo(0,0);$('passos').children[i].firstChild.scrollIntoView({inline:'center',block:'nearest'});scrollTo(0,0);$('voz').textContent=`Passo ${i+1}, ${PASSOS[i]}`}
 
 /* resumo sempre à vista */
 function hexa(c){const R=78,cx=170,cy=112,ns='http://www.w3.org/2000/svg',s=document.createElementNS(ns,'svg');s.setAttribute('viewBox','0 0 340 226');s.setAttribute('width','340');s.setAttribute('role','img');s.setAttribute('aria-label',AT.map(([k,n])=>`${n} ${c.a[k]}`).join(', '));
@@ -605,7 +611,7 @@ function corpoVivo(p,c,pd){return[h('div',{className:'vt'},retrato(p),h('div',{}
  h('div',{className:'vc'},hexa(c),h('div',{className:'nums'},...NUM.map(([k,n])=>h('button',{type:'button',className:'num','data-k':'n-'+k,title:'Ver a conta',onclick(){aConta(k)}},h('b',{textContent:vN(c,k)}),h('span',{textContent:n})))),
  p.bn.length?h('div',{},h('h3',{textContent:'Seus bônus'}),...p.bn.map((x,i)=>marca(`${x.n}: ${nomeK(x.k)} ${sinal(x.v)}`,x.on,v=>muda(q=>{q.bn[i].on=v})))):'',
  pd.length?h('div',{},h('h3',{textContent:'Falta decidir'}),h('ul',{className:'pend'},...pd.slice(0,7).map(([i,t])=>h('li',{},bt(t,'',()=>{if($('dlg').open)fecha();vai(i)}))),pd.length>7?h('li',{className:'fraca',textContent:`e mais ${pd.length-7}`}):'')):h('p',{},h('b',{textContent:'Ficha completa.'}),' Falta só levar para a mesa.'))]}
-function lado(pd){if(S.jogo){K=calcula(P());return}$('tira').classList.remove('jog');const p=P(),c=K=calcula(p);pd??=pendencias(p,c);const v=$('viva');if(v)v.replaceChildren(...corpoVivo(p,c,pd));const o=$('qual').selectedOptions[0];if(o)o.textContent=p.n||'Sem nome';
+function lado(pd){if(S.jogo||window.CAMP){K=calcula(P());return}$('tira').classList.remove('jog');const p=P(),c=K=calcula(p);pd??=pendencias(p,c);const v=$('viva');if(v)v.replaceChildren(...corpoVivo(p,c,pd));const o=$('qual').selectedOptions[0];if(o)o.textContent=p.n||'Sem nome';
  const t=$('tira');t.hidden=false;t.replaceChildren(bt('‹','bt2',()=>vai(passo-1),{'data-k':'t-ante',disabled:!passo,'aria-label':passo?'Voltar para '+PASSOS[passo-1]:'Voltar'}),h('button',{type:'button',className:'res','data-k':'resumo','aria-label':'Abrir o resumo da ficha',onclick(){janela('Resumo',h('div',{className:'viva solta'},...corpoVivo(P(),K,pendencias(P(),K)))).scrollTop=0}},...NUM.slice(0,4).map(([k,n])=>h('span',{},h('b',{textContent:vN(c,k)}),n==='DT Geral'?'DT':n))),passo<10?bt('Próximo','brasa',()=>vai(passo+1),{'data-k':'t-prox','aria-label':'Próximo: '+PASSOS[passo+1]}):bt('Enviar','brasa',envia,{'data-k':'t-env'}))}
 /* no celular, a barra de baixo sai da frente do teclado */
 const digita=e=>!!e&&e.matches?.('textarea,input:not([type=checkbox],[type=color],[type=file],[type=range])');
@@ -896,7 +902,8 @@ const jg=(p=P())=>({...JG0(),...p.jg}),abreJg=p=>p.jg={...JG0(),...p.jg},joga=(f
 let abaJ='vida',ult=null,novoR=false,px={m:'n',s:0,d:0,fixo:false},qtdD=1,formD='',filP='',abertos=new Set,RL={};
 const LSR='ficha-rolagens-1';try{RL=obj(JSON.parse(localStorage.getItem(LSR)))}catch{}
 const histo=()=>vet(RL[S.atual]);
-function anota(t,r){RL[S.atual]=[[t,r==null?'':String(r),Date.now()],...histo()].slice(0,80);try{localStorage.setItem(LSR,JSON.stringify(RL))}catch{}}
+let rico=null;
+function anota(t,r){if(window.CAMP&&mesaRola(t,r==null?'':String(r),rico))return;RL[S.atual]=[[t,r==null?'':String(r),Date.now()],...histo()].slice(0,80);try{localStorage.setItem(LSR,JSON.stringify(RL))}catch{}}
 
 /* sorteio justo: todas as faces com a mesma chance */
 let sorte=n=>{const a=new Uint32Array(1),m=Math.floor(4294967296/n)*n;do crypto.getRandomValues(a);while(a[0]>=m);return a[0]%n+1};
@@ -936,7 +943,7 @@ function situa(p,c,t){
 
 /* ===== rolar ===== */
 const limpaPx=()=>{if(!px.fixo)px={m:'n',s:0,d:px.d,fixo:false}};
-function mostra(r,t){rEl.hidden=true;ult={...r,fic:S.atual};novoR=true;if(t)anota(t[0],t[1]);$('voz').textContent=[r.tit,r.tot!=null?r.tot:'',r.selo||''].filter(x=>x!=='').join(', ')}
+function mostra(r,t){rEl.hidden=true;ult={...r,fic:S.atual};novoR=true;if(t){rico=ult;anota(t[0],t[1]);rico=null}$('voz').textContent=[r.tit,r.tot!=null?r.tot:'',r.selo||''].filter(x=>x!=='').join(', ')}
 /* d20 com tudo somado. t: {tit, b, partes, k, per, atq, dt} */
 function rolaD20(t,junta){
  const p=P(),c=K,j=jg(p),s=situa(p,c,t),v=[...s.v],d=[...s.d];if(junta?.m==='v')v.push('à mão');else if(junta?.m==='d')d.push('à mão');else if(!junta){if(px.m==='v')v.push('à mão');if(px.m==='d')d.push('à mão')}
@@ -1013,9 +1020,10 @@ function novoTurno(){
  const t='Turno '+jg().tn;anota(t,ev.join('. '));if(ev.length)mostra({tipo:'aviso',tit:t,linhas:ev,acoes:ac});else recado(t+'. Ações, reação e Limite de PM de volta.',true);desenha()}
 function novaCena(){joga((j,p)=>{j.tn=j.at=j.pt=j.ac=j.re=0;j.cf=false;zera(j,'turno','rodada','cena','batalha');voltaCont(j,p,K,'cena')});anota('Nova cena','');recado('Nova cena. O que é uma vez por cena voltou.',true)}
 const DESC=[['Ruim','PV e PM iguais ao seu nível'],['Moderado','Metade dos PV perdidos e dos PM gastos'],['Bom','Todos os PV e PM'],['Luxuoso','Todos os PV e PM e 5 de Sanidade']];
-function descansa(){const m=numero(0),pm=numero(0),s=numero(0);janela('Descanso',h('div',{className:'desc'},...DESC.map(([n,d],i)=>h('button',{type:'button',className:'fino',onclick(){const a=agora(),c=K,nv=P().niv,x=N(m.value),y=N(pm.value),z=N(s.value),in0=!jg().op.semCond&&acum(P(),'Incurável'),meio=!jg().op.semCond&&acum(P(),'Anti-Cura');
-   let gv=i===0?nv:i===1?Math.floor(Math.max(0,a.pvm-a.pv)/2):Math.max(0,a.pvm-a.pv);gv+=x;if(in0)gv=0;else if(meio)gv=Math.floor(gv/2);const gm=(i===0?nv:i===1?Math.floor(Math.max(0,a.pmm-a.pm)/2):Math.max(0,a.pmm-a.pm))+y,gs=(i===3?5:0)+z,ate=(v,g,t)=>Math.max(v,Math.min(t,v+g)),A=ate(a.pv,gv,a.pvm),B=ate(a.pm,gm,a.pmm),C=ate(a.san,gs,a.sanm);
-   joga((j,p)=>{j.pv=c.v.pv-A;j.pm=c.v.pm-B;j.san=c.v.san-C;j.tn=j.at=j.pt=j.ac=j.re=0;j.cf=false;j.co='';zera(j,'turno','rodada','cena','batalha','descanso','dia');voltaCont(j,p,c,'cena');voltaCont(j,p,c,'descanso')});const t=`PV ${din(a.pv)} → ${din(A)}, PM ${a.pm} → ${B}, Sanidade ${a.san} → ${C}`;anota('Descanso '+n.toLowerCase(),t);fecha();recado(`Descanso ${n.toLowerCase()}. ${t}.`,true)}},h('b',{textContent:n}),h('small',{textContent:d})))),
+function fazDescanso(i,x=0,y=0,z=0){const n=DESC[i][0],a=agora(),c=K,nv=P().niv,in0=!jg().op.semCond&&acum(P(),'Incurável'),meio=!jg().op.semCond&&acum(P(),'Anti-Cura');
+ let gv=i===0?nv:i===1?Math.floor(Math.max(0,a.pvm-a.pv)/2):Math.max(0,a.pvm-a.pv);gv+=x;if(in0)gv=0;else if(meio)gv=Math.floor(gv/2);const gm=(i===0?nv:i===1?Math.floor(Math.max(0,a.pmm-a.pm)/2):Math.max(0,a.pmm-a.pm))+y,gs=(i===3?5:0)+z,ate=(v,g,t)=>Math.max(v,Math.min(t,v+g)),A=ate(a.pv,gv,a.pvm),B=ate(a.pm,gm,a.pmm),C=ate(a.san,gs,a.sanm);
+ joga((j,p)=>{j.pv=c.v.pv-A;j.pm=c.v.pm-B;j.san=c.v.san-C;if(A>0)j.mo=[0,0];j.tn=j.at=j.pt=j.ac=j.re=0;j.cf=false;j.co='';zera(j,'turno','rodada','cena','batalha','descanso','dia');voltaCont(j,p,c,'cena');voltaCont(j,p,c,'descanso')});const t=`PV ${din(a.pv)} → ${din(A)}, PM ${a.pm} → ${B}, Sanidade ${a.san} → ${C}`;anota('Descanso '+n.toLowerCase(),t);if($('dlg').open)fecha();recado(`Descanso ${n.toLowerCase()}. ${t}.`,true)}
+function descansa(){const m=numero(0),pm=numero(0),s=numero(0);janela('Descanso',h('div',{className:'desc'},...DESC.map(([n,d],i)=>h('button',{type:'button',className:'fino',onclick(){fazDescanso(i,N(m.value),N(pm.value),N(s.value))}},h('b',{textContent:n}),h('small',{textContent:d})))),
  h('h3',{textContent:'A mais, por poder, comida ou decisão do Mestre'}),h('div',{className:'campos'},campo('PV',m),campo('PM',pm),campo('Sanidade',s)),h('p',{className:'fraca',textContent:'O que é uma vez por descanso e por cena volta. Condições e Barreira ficam como estão.'}))}
 
 /* ===== usos, contadores e habilidades ===== */
@@ -1076,7 +1084,7 @@ function vital(k,n,v,m,cls,men,mai,fMen,fMai,extra=''){const i=h('input',{type:'
  return h('div',{className:'vital '+cls+(k==='pv'&&v<=0?' zero':'')},h('div',{className:'vtop'},h('h3',{textContent:n}),h('button',{type:'button',className:'vnum','data-k':'vn-'+k,title:'Escrever o valor','aria-label':`${n} ${v}${m!=null?` de ${m}`:''}, escrever o valor`,onclick(){acerta(k,n)}},h('b',{textContent:din(v)}),m!=null?h('span',{textContent:' / '+din(m)}):'')),m!=null?h('div',{className:'barv','aria-hidden':'true'},h('i',{style:`width:${pc}%`})):'',h('div',{className:'vbt'},bt('− '+men,'',()=>fMen(q()),{'data-k':'vm-'+k}),i,bt('+ '+mai,'',()=>fMai(q()),{'data-k':'va-'+k})),extra)}
 function cartao(){
  const r=ult&&ult.fic===S.atual?ult:null,nv=novoR;novoR=false;
- if(!r)return h('div',{className:'rol vazio',id:'rolou'},h('p',{textContent:'Toque em uma perícia, um ataque ou um dado para rolar.'}));
+ if(!r)return h('div',{className:'rol vazio',id:'rolou'},h('p',{textContent:window.CAMP&&mestre()?'Role um dado ou o ataque de um inimigo.':'Toque em uma perícia, um ataque ou um dado para rolar.'}));
  const t=r.t,b=[];if(r.tipo==='d20'){if(t.dano&&!r.falha){const mu=2+(t.xc||0);if(r.crit)b.push(bt(`Dano crítico, dados ×${mu}`,'brasa',()=>rolaDano(t.nd||t.tit,t.dano,{vez:mu,k:t.k,tr:t.tr,cr:t.cr}),{'data-k':'r-dc'}));b.push(bt('Dano',r.crit?'bt':'brasa',()=>rolaDano(t.nd||t.tit,t.dano,{k:t.k,tr:t.tr,cr:t.cr}),{'data-k':'r-d'}));if(!r.crit)b.push(bt('Metade do dano','bt',()=>rolaDano(t.nd||t.tit,t.dano,{meio:true,k:t.k,tr:t.tr,cr:t.cr}),{'data-k':'r-m',title:'Quando o ataque iguala a Defesa'}))}
   if(r.dados.length<2&&t.dt==null&&!(situa(P(),K,t).v.length&&situa(P(),K,t).d.length)){b.push(bt('Com vantagem','bt',()=>rolaD20(t,{m:'v',r:r.r0,extra:r.extra}),{'data-k':'r-v'}),bt('Com desvantagem','bt',()=>rolaD20(t,{m:'d',r:r.r0,extra:r.extra}),{'data-k':'r-x'}))}}
  for(const[n,f]of r.acoes||[])b.push(bt(n,'brasa',f,{'data-k':'r-'+n}));if(r.tipo==='dano'&&r.cura)b.push(bt('Curar em mim','brasa',()=>cura(r.tot)));if(r.re)b.push(bt('Rolar de novo','bt',r.re,{'data-k':'r-re'}));
@@ -1086,7 +1094,7 @@ function cartao(){
   r.moedas?h('div',{className:'dds'},...r.moedas.slice(0,20).map(c=>h('span',{className:'moe '+(c?'ca':'co'),textContent:c?'Cara':'Coroa'}))):'',
   r.selo?h('p',{className:'selo',textContent:r.selo}):'',r.sub?h('p',{textContent:r.sub}):'',r.txt?h('p',{className:r.moedas?'mtx':'',textContent:r.txt}):'',r.linhas?h('ul',{},...r.linhas.map(x=>h('li',{textContent:x}))):'',r.conta&&(r.tipo!=='livre'||/[ +−,]/.test(r.conta))?h('p',{className:'rcon',textContent:r.conta}):'',r.porque?h('p',{className:'rcon',textContent:r.porque}):'',r.dicas?.length&&r.modo!=='v'?h('p',{className:'rcon',textContent:`${r.dicas.join(', ')} pode dar vantagem aqui.`}):'',b.length?h('div',{className:'lin'},...b):'')}
 function proxima(){const f=(m,t)=>bt(t,'bt',()=>{px.m=m;desenha()},{'aria-pressed':String(px.m===m),'data-k':'px-'+m}),mi=jg().mi;
- return h('div',{className:'prox','data-a':'rolar atacar poderes',role:'group','aria-label':'Próximo d20'},h('div',{className:'px3'},f('n','Normal'),f('v','Vantagem'),f('d','Desvantagem')),h('div',{className:'pxs'},h('span',{textContent:'Bônus'}),bt('−','bt',()=>{px.s=Math.max(-99,px.s-1);desenha()},{'aria-label':'Diminuir o bônus da vez','data-k':'pxm'}),h('b',{textContent:sin(px.s),title:'Bônus da vez, some na próxima rolagem'}),bt('+','bt',()=>{px.s=Math.min(99,px.s+1);desenha()},{'aria-label':'Aumentar o bônus da vez','data-k':'pxp'})),mi?bt(`Gastar Mimo, ${mi}`,'bt',()=>{if(!jg().op.semCond&&acum(P(),'Humilhado'))return recado('Humilhado: Mimos não funcionam agora.');px.m='v';joga(j=>{j.mi--});anota('Mimo','vantagem no próximo d20')},{'data-k':'mimo'}):'',h('label',{className:'ch',title:'Não volta ao normal depois de rolar'},h('input',{type:'checkbox',checked:px.fixo,'data-k':'pxf',onchange(e){px.fixo=e.target.checked}}),h('span',{textContent:'Manter'})))}
+ return h('div',{className:'prox','data-a':'rolar atacar poderes',role:'group','aria-label':'Próximo d20'},h('div',{className:'px3'},f('n','Normal'),f('v','Vantagem'),f('d','Desvantagem')),h('div',{className:'pxs'},h('span',{textContent:'Bônus'}),bt('−','bt',()=>{px.s=Math.max(-99,px.s-1);desenha()},{'aria-label':'Diminuir o bônus da vez','data-k':'pxm'}),h('b',{textContent:sin(px.s),title:'Bônus da vez, some na próxima rolagem'}),bt('+','bt',()=>{px.s=Math.min(99,px.s+1);desenha()},{'aria-label':'Aumentar o bônus da vez','data-k':'pxp'})),mi?bt(`Gastar Mimo, ${mi}`,'bt',()=>{if(!jg().op.semCond&&acum(P(),'Humilhado'))return recado('Humilhado: Mimos não funcionam agora.');px.m='v';joga(j=>{j.mi--});anota('Mimo','vantagem no próximo d20')},{'data-k':'mimo'}):'',window.CAMP?btSegredo():'',h('label',{className:'ch',title:'Não volta ao normal depois de rolar'},h('input',{type:'checkbox',checked:px.fixo,'data-k':'pxf',onchange(e){px.fixo=e.target.checked}}),h('span',{textContent:'Manter'})))}
 function linhaUso(n,d,u,k,ed,nota){const g=u?.vez&&usado(k)>=u.vez,meta=u?[u.ac,u.pm&&`${precoPM(u.pm)} PM`,u.out&&`${u.out[0]} ${u.out[1]}`,u.vez&&`${u.vez>1?`${usado(k)} de ${u.vez}`:'uma vez'} por ${u.por}`].filter(Boolean).join(' · '):nota||'';
  return h('div',{className:'uso'+(g?' gasto':'')},dobraJ('h:'+k,[h('b',{textContent:n}),meta?h('small',{textContent:' '+meta}):''],()=>[...texto(d),h('div',{className:'lin'},...chips(n,d),ed?bt('Editar','fino',ed):'')]),u?bt(g?'Devolver':'Usar',g?'fino':'cheio',()=>usaHab(n,d,u,k),{'data-k':'us-'+k,'aria-label':(g?'Devolver o uso de ':'Usar ')+n}):'')}
 function telaJogo(p,c){
@@ -1135,16 +1143,16 @@ function telaJogo(p,c){
   h('div',{className:'usl'},...its.map(i=>{const o=doItem(i),n=nomeItem(i),eq=o&&(['Arma','Armadura ou escudo','Vestimenta','Foco'].includes(o.g)&&!gst(o)||o.c==='pistola');return h('div',{className:'uso'},dobraJ('i:'+i.id,[h('b',{textContent:n}),h('small',{textContent:(mochila(i)||i.q<2?'':` ×${i.q}`)+(i.u?' em uso':'')})],()=>[...texto(o?.d),h('div',{className:'lin'},...chips(n,o?.d||''),mochila(i)?'':h('div',{className:'quant'},bt('−','fino',()=>qtdItem(i.id,-1),{'aria-label':'Menos '+n,'data-k':'im-'+i.id}),h('span',{textContent:i.q}),bt('+','fino',()=>qtdItem(i.id,1),{'aria-label':'Mais '+n,'data-k':'ip-'+i.id})),bt('Editar','fino',()=>editaItem(i.id)))]),eq?marca('Em uso',i.u,v=>muda(q=>usa(q,q.it.find(y=>y.id===i.id),v)),{'data-k':'iu-'+i.id,'aria-label':n+' em uso'}):gst(o)?bt('Usar 1','cheio',()=>usaItem(i),{'data-k':'ig-'+i.id,'aria-label':'Usar 1 '+n}):'')})),h('div',{className:'lin'},bt('Abrir a loja','fino',()=>loja(),{'data-k':'lj'}),bt('Criar um item','fino',()=>editaItem(''),{'data-k':'ni'})));
  const not=secJ('not','bolsa',txt('obs','',{em:p.tx,emk:'tx',area:6,mx:6000,ph:'Nomes, pistas, dívidas…'})),H=histo(),hist=secJ('hist','bolsa',H.length?h('ol',{className:'his'},...H.slice(0,abertos.has('hist')?80:12).map(([t,r])=>h('li',{},h('b',{textContent:t}),r?' '+r:''))):h('p',{className:'fraca',textContent:'As rolagens e mudanças aparecem aqui.'}),H.length?h('div',{className:'lin'},H.length>12?bt(abertos.has('hist')?'Mostrar menos':`Mostrar ${H.length}`,'fino',()=>{abertos.has('hist')?abertos.delete('hist'):abertos.add('hist');desenha()},{'data-k':'hm'}):'',bt('Copiar','fino',()=>copia([...H].reverse().map(([t,r])=>t+(r?': '+r:'')).join('\n'),'Histórico copiado.').catch(()=>recado('Não consegui copiar daqui.')),{'data-k':'hc'}),bt('Limpar','fino',()=>{delete RL[S.atual];try{localStorage.setItem(LSR,JSON.stringify(RL))}catch{}desenha()},{'data-k':'hl'})):'');
  const fit=(k,n,v,m)=>h('button',{type:'button',className:'f-'+k,'data-k':'ft-'+k,'aria-label':`${n} ${v}${m!=null?` de ${m}`:''}`,onclick(){abaJ='vida';desenha();scrollTo(0,0)}},h('b',{textContent:din(v)}),h('span',{textContent:n+(m!=null?' /'+m:'')}));
- return h('div',{className:'jogo','data-aba':abaJ},h('div',{className:'jtopo'},retrato(p),h('div',{},h('h2',{textContent:p.n||'Sem nome'}),h('p',{textContent:[...rotulos(p),'nível '+p.niv].join(' · ')})),h('div',{className:'lin'},bt('Desfazer','bt',desfaz,{disabled:!volta.length,'data-k':'undo'}),bt('Opções','bt',opcoesJ,{'data-k':'opj'}))),
+ return h('div',{className:'jogo','data-aba':abaJ},h('div',{className:'jtopo'},retrato(p),h('div',{},h('h2',{textContent:p.n||'Sem nome'}),h('p',{textContent:[...rotulos(p),'nível '+p.niv].join(' · ')})),h('div',{className:'lin'},window.SITE&&!window.CAMP?h('a',{className:'bt ajog',href:'../campanha/',textContent:'Jogar com a mesa'}):'',bt('Desfazer','bt',desfaz,{disabled:!volta.length,'data-k':'undo'}),bt('Opções','bt',opcoesJ,{'data-k':'opj'}))),
   h('div',{className:'fita'},semV?'':fit('pv','PV',a.pv,a.pvm),semV?'':fit('pm','PM',a.pm,a.pmm),fit('sa','San.',a.san,a.sanm),j.ba?fit('ba','Barreira',j.ba):'',fit('de','Defesa',c.v.def+M.def)),
-  h('div',{className:'jc'},vit,tur,cond,cont),h('div',{className:'jc'},cartao(),proxima(),dado,atq,cr,pod,mag),h('div',{className:'jc'},per,bol,not,hist))}
+  h('div',{className:'jc'},vit,tur,cond,cont),h('div',{className:'jc'},cartao(),proxima(),dado,atq,cr,pod,mag),h('div',{className:'jc'},window.CAMP?secMesa():'',per,bol,not,window.CAMP?'':hist))}
 function editaRol(x,f0){const n=linha(x?.n,{maxLength:60,placeholder:'Fúria, Golpe Baixo…'}),f=linha(x?.f||f0,{placeholder:'2d6 + Vigor'});janela(x?'Editar rolagem':'Guardar rolagem',h('div',{className:'campos'},campo('Nome',n),campo('O que rola',f)),h('p',{className:'fraca',textContent:'Vale dado, número, nível e atributo, como 1d8 + Força ou 2d6 + nível / 2.'}),h('div',{className:'lin'},bt('Guardar','cheio',()=>{const l=leDados(f.value,K.V);if(!l){recado('Não entendi essa rolagem. Escreva como 2d6 + Vigor.');return f.focus()}joga(j=>{const y={id:x?.id||id(),n:n.value.trim()||f.value.trim(),f:f.value.trim()},i=j.rl.findIndex(z=>z.id===y.id);if(i>=0)j.rl[i]=y;else j.rl.push(y)});fecha()}),x?bt('Apagar','perigo',()=>{joga(j=>{j.rl=j.rl.filter(z=>z.id!==x.id)});fecha()}):''));n.focus()}
 function opcoesJ(){const j=jg(),op=(k,t)=>marca(t,!j.op[k],v=>joga(q=>{if(v)delete q.op[k];else q.op[k]=true}),{'data-k':'o-'+k});
  janela('Opções do modo de jogo',h('div',{},op('semCond','Condições mudam as contas e as rolagens'),op('semSeg','Cada ataque seguido no turno sofre −5'),op('semLim','Avisar quando passar do Limite de PM')),h('div',{className:'hab pilha'},h('h3',{textContent:'O que aparece'}),h('div',{className:'campos',style:'gap:0 12px'},...SECJ.map(k=>marca(SECN[k],!j.fora.includes('sec:'+k),v=>joga(q=>{q.fora=v?q.fora.filter(x=>x!=='sec:'+k):[...q.fora,'sec:'+k]}),{'data-k':'os-'+k}))),j.fora.some(x=>!x.startsWith('sec:'))?bt('Mostrar de novo os contadores da classe','fino',()=>{joga(q=>{q.fora=q.fora.filter(x=>x.startsWith('sec:'))});opcoesJ()}):''),
   h('div',{className:'hab pilha'},h('h3',{textContent:'Recomeçar'}),h('p',{textContent:'Enche PV, PM e Sanidade e tira condições, usos e turno. As rolagens guardadas, os contadores e os seus efeitos ficam.'}),h('div',{},certeza(bt('Zerar o modo de jogo','perigo'),()=>{joga(q=>{Object.assign(q,{pv:0,pm:0,san:0,ba:0,tn:0,at:0,pt:0,ac:0,re:0,cf:false,co:'',mo:[0,0],us:{},cd:[],cx:{},cr:{}});for(const x of q.ct)if(x.z)x.v=x.ch?x.m??x.v:0});fecha();recado('Tudo cheio de novo.',true)}))))}
 function sai(){S.jogo=false;guarda()}
 function entra(v=!S.jogo){S.jogo=v;ult=null;abaJ='vida';if(!v&&passo<10)passo=10;guarda();desenha();scrollTo(0,0)}
-function tiraJogo(){const t=$('tira');t.hidden=false;t.classList.add('jog');t.replaceChildren(...ABAJ.map(([k,n])=>h('button',{type:'button','aria-pressed':String(abaJ===k),'data-k':'ab-'+k,textContent:n,onclick(){if(abaJ===k)return scrollTo({top:0});abaJ=k;desenha();scrollTo(0,0)}})))}
+function tiraJogo(){const t=$('tira');t.hidden=false;t.classList.add('jog');t.style.gridTemplateColumns=window.CAMP?'repeat(6,1fr)':'';t.replaceChildren(...(window.CAMP?[['mesa','Mesa'],...ABAJ]:ABAJ).map(([k,n])=>h('button',{type:'button','aria-pressed':String(abaJ===k),'data-k':'ab-'+k,textContent:n,onclick(){if(abaJ===k)return scrollTo({top:0});abaJ=k;desenha();scrollTo(0,0)}})))}
 /* ===== folha final, arquivos e lista de personagens ===== */
 const recCont=/Cargas|Prestígio máximo|Paradoxo|Ímpeto|Acúmulos|Tralha|Gravuras|Fios|Pinceladas|Elos/;
 function folha(p,c,ed){
@@ -1233,7 +1241,7 @@ async function abre(quente){
  let q=null;if(quente?.S)q=quente.S;else try{q=JSON.parse(localStorage.getItem(LS))}catch{}
  if(q&&Array.isArray(q.fichas)&&q.fichas.length)try{S={fichas:q.fichas.map(certa),atual:str(q.atual,40),casa:certaCasa(q.casa),casaEm:N(q.casaEm,0,0,9e15),apagados:chaves(q.apagados,v=>Number(v)||null,500),jogo:!!q.jogo};if(!S.fichas.some(f=>f.id===S.atual))S.atual=S.fichas[0].id}catch{}
  if(quente?.passo!=null)passo=N(quente.passo,0,0,10);
- junta();if(window.Casca&&!quente&&!pendencias(P(),calcula(P())).length)passo=10;desenha();nuvem()}
+ junta();if(window.CAMP)return campInicio();if(window.Casca&&!quente&&!pendencias(P(),calcula(P())).length)passo=10;desenha();nuvem()}
 /* botão de voltar do Android, e código que chega pelo Compartilhar de outro aplicativo */
 window.voltaApp=()=>{if($('dlg').open){fecha();return true}if(!L0.length)return false;if(S.jogo){if(ult){ult=null;desenha();return true}if(abaJ!=='vida'){abaJ='vida';desenha();return true}return false}if(passo){vai(passo-1);return true}return false};
 window.recebe=async t=>{try{abreJson(await leCodigo(t))}catch{recado('Esse texto não tem um código de ficha.')}};
