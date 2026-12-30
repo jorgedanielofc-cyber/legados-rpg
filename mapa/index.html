@@ -399,6 +399,8 @@ function traca(v=M().vg){const m=M(),pr=[v.de,...v.para].filter(Boolean);if(!v.d
  for(let i=s.length-1;i>=0;i--)if(s[i].km<.01)s.splice(i,1);
  const t={s,km:0,dias:0,portoes:[],bio:{},cont:s.some(e=>e.c)};let dia=0;s.forEach((e,i)=>{dia+=e.dias;t.km+=e.km;const g=ID[e.b];if(g?.tp==='portao'&&i<s.length-1&&e.k!=='a'){t.portoes.push(g);dia+=v.fila}e.ate=dia;let L=comp(e.p),pa=Math.max(1,Math.round(L/40));for(let q=0;q<pa;q++){const[x,y]=noPonto(e.p,(q+.5)/pa),b=bioma(x,y);t.bio[b]=(t.bio[b]||0)+e.km/pa}});t.dias=dia;return t}
 function noPonto(p,f){let L=comp(p)*f;for(let i=2;i<p.length;i+=2){const d=Math.hypot(p[i]-p[i-2],p[i+1]-p[i-1]);if(L<=d||i===p.length-2){const q=d?Math.min(1,L/d):0;return[p[i-2]+(p[i]-p[i-2])*q,p[i-1]+(p[i+1]-p[i-1])*q,i,q]}L-=d}return[p[0],p[1],2,0]}
+/* manda o caminho para os Encontros de Estrada */
+function paraEstrada(r){const v=M().vg,g=quemVai(),nm=i=>i==='@g'?ID[g?.em]?ID[g.em].n:'onde o grupo está':ID[i]?.n||'';try{localStorage.setItem('estrada-chega',JSON.stringify({de:nm(v.de),para:nm(v.para.at(-1)),como:v.terra==='pe'?'a pé, ritmo '+RIT[v.rit][0].toLowerCase():{carroca:'de carroça',carruagem:'de carruagem',balao:'de balão',outro:`a ${v.vt} km por dia`}[v.terra],est:M().est,dias:diasDe(r,v.fila)}));location.href='../estrada/'}catch{recado('Não consegui enviar o caminho.')}}
 const nomeP=i=>i==='@g'?`${quemVai()?.n||'O grupo'}, ${ID[quemVai()?.em]?'em '+ID[quemVai().em].n:'onde está agora'}`:i.startsWith('@')?'Cais de Asshai':ID[i]?.n||'Lugar apagado',diasT=d=>plural(Math.max(1,Math.ceil(d-1e-6)),'dia','dias');
 
 /* caixa que procura um lugar enquanto a pessoa escreve */
@@ -419,7 +421,7 @@ function pViagem(){const m=M(),v=m.vg,g=quemVai(),mv=(f,s)=>muda(x=>f(x.vg),s);i
   r.portoes.length?h('p',{className:'aviso',textContent:`Passa por ${r.portoes.map(x=>x.n).join(' e ')}. Os guardas pedem documento, motivo e destino.`}):'',
   r.cont?h('p',{className:'aviso',textContent:v.terra==='balao'?'Este voo passa por cima da Muralha, que é sempre vigiada.':'Este caminho contorna a Muralha pelo mar. O livro diz que os barcos são interceptados antes de chegar à outra Costa.'}):'',
   h('ol',{className:'trajeto'},h('li',{},h('span',{className:'fraca',textContent:'Saída'}),h('span',{className:'p',textContent:nomeP(v.de)}),''),...juntaT(r.s,v).map(e=>h('li',{},h('span',{className:'fraca',textContent:'Dia '+Math.max(1,Math.ceil(e.ate-1e-6))}),h('span',{},h('span',{className:v.para.includes(e.b)?'p':'',textContent:nomeP(e.b)}),h('small',{textContent:' '+NK[e.k]})),h('small',{textContent:din(e.km)+' km'})))),
-  h('div',{className:'lin'},bt('Ver no mapa','fino',()=>enquadra(r.s.flatMap(s=>s.p),130)),h('span',{className:'fraca',textContent:bs.map(([k,x])=>`${{K:'Kerata',N:'Nébula'}[k]||D.B[k]?.n} ${Math.round(x/r.km*100)}%`).join(', ')})));
+  h('div',{className:'lin'},window.SITE?bt('Sortear encontros','cheio',()=>paraEstrada(r),{'data-k':'enc'}):'',bt('Ver no mapa','fino',()=>enquadra(r.s.flatMap(s=>s.p),130)),h('span',{className:'fraca',textContent:bs.map(([k,x])=>`${{K:'Kerata',N:'Nébula'}[k]||D.B[k]?.n} ${Math.round(x/r.km*100)}%`).join(', ')})));
   const nd=numero(v.dias,{min:0,placeholder:'todos','aria-label':'Dias de viagem para andar agora','data-k':'nd',onchange(e){mv(z=>{z.dias=e.target.value===''?'':N(e.target.value,1,0,99999)},true)}});
   b.push(h('section',{className:'so'},h('h3',{textContent:'Pôr o pé na estrada'}),m.gr.length?h('div',{className:'campos'},m.gr.length>1?campo('Quem viaja',escolhe(m.gr.map(x=>[x.id,x.n]),g.id,x=>mv(z=>{z.quem=x}))):'',campo('Andar quantos dias',nd)):h('p',{textContent:'Coloque o grupo no mapa, na aba “Grupo e diário”, para ele andar por este caminho.'}),m.gr.length?bt('Viajar','cheio',()=>viaja(r,N(nd.value,1/0,0,1/0)),{style:'justify-self:start','data-k':'viaja'}):''))}
  const bl=(()=>{const p=g||(ID[v.de]&&noMapa(ID[v.de])?ID[v.de]:null);const k=p?bioma(p.x,p.y):'P';return D.B[k]?k:'A'})();
@@ -493,6 +495,13 @@ async function abreTudo(q){FIG=n=>Object.hasOwn(S.figs,n)?S.figs[n].d:window.FIG
  if(q&&Array.isArray(q.mesas)&&q.mesas.length)try{S.mesas=q.mesas.map(certa);S.atual=str(q.atual,40);S.apagados=chaves(q.apagados,v=>Number(v)||null,2000);if(!S.mesas.some(m=>m.id===S.atual))S.atual=S.mesas[0].id}catch{}
  junta();troca();gestos();figura('mapa.webp');IMG.get('mapa.webp').p.then(()=>{$('carrega').hidden=true});figura('limpo.webp');document.fonts?.ready.then(pede);nuvem()}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>{guarda();const{figs,...x}=S;return x});hot?.ready?hot.ready(d=>abreTudo(d)):abreTudo(hot?.data);
+/* o que há em cada dia do caminho: bioma, por onde vai, lugares que passa e os mais próximos */
+function diasDe(r,fila=0){
+ const n=Math.min(90,Math.max(1,Math.ceil(r.dias-1e-6))),l=[],s=r.s;
+ for(let d=0;d<n;d++){const t=Math.min(d+.5,Math.max(0,r.dias-.01)),i=Math.max(0,s.findIndex(e=>e.ate>=t-1e-9)),e=s[i],ini=(e.ate-(ID[e.b]?.tp==='portao'&&i<s.length-1?fila:0))-e.dias,f=Math.max(0,Math.min(1,e.dias?(t-ini)/e.dias:0)),[x,y]=noPonto(e.p,f);let b=bioma(x,y);if((e.k==='m'||e.k==='n')&&b!=='N')b='A';else if(b==='A')b=(LUG.filter(lib).map(o=>[Math.hypot(o.x-x,o.y-y),bioma(o.x,o.y)]).filter(q=>q[1]!=='A').sort((a,c)=>a[0]-c[0])[0]||[0,'P'])[1];
+  const pas=s.filter((q,j)=>q.ate>d+1e-9&&(q.ate<=d+1+1e-9||d===n-1)&&ID[q.b]).map(q=>ID[q.b].n),pe=LUG.filter(lib).map(o=>[Math.hypot(o.x-x,o.y-y),o]).sort((a,c)=>a[0]-c[0]),lu=pe.filter(([q,o])=>q<1100&&!pas.includes(o.n)&&o.tp!=='portao'&&o.id!=='a-muralha').slice(0,5).map(q=>q[1].n);
+  l.push({d:d+1,b,via:e.k,pas:[...new Set(pas)],lu,r:pe[0]?.[1].r||''})}
+ return l}
 </script>
 <script>if('serviceWorker'in navigator)navigator.serviceWorker.register('../sw.js').then(()=>navigator.serviceWorker.ready).then(r=>r.active.postMessage({guarda:["./", "fontes.css", "icone-192.png", "app.webmanifest", "dados.json", "m/mapa.webp", "m/limpo.webp", "m/p00.webp", "m/p01.webp", "m/p02.webp", "m/p03.webp", "m/p04.webp", "m/p05.webp", "m/p10.webp", "m/p11.webp", "m/p12.webp", "m/p13.webp", "m/p14.webp", "m/p15.webp", "m/p20.webp", "m/p21.webp", "m/p22.webp", "m/p23.webp", "m/p24.webp", "m/p25.webp", "m/p30.webp", "m/p31.webp", "m/p32.webp", "m/p33.webp", "m/p34.webp", "m/p35.webp"].map(x=>new URL(x,location.href).href)})).catch(()=>{});navigator.storage?.persist?.().catch(()=>{})</script>
 </body>
