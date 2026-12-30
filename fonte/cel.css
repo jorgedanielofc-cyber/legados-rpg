@@ -1,0 +1,18 @@
+/* celular: barra de baixo com voltar, números e próximo; cabeçalho curto; janelas na tela toda */
+.ct,.indice{display:none}
+@media(max-width:1020px){
+.tira{grid-template-columns:auto minmax(0,1fr) auto;gap:8px;padding:6px 10px calc(6px + env(safe-area-inset-bottom))}
+.tira .res{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;border:0;background:none;padding:0;align-items:center;line-height:1.05;min-height:46px}.tira .bt2{border:1.5px solid var(--traco);background:var(--papel2);width:46px;padding:0;font-size:24px;line-height:1}.tira .brasa{padding:8px 14px;white-space:nowrap}
+.pe{display:none}.duas{padding-bottom:110px}body.digita .tira{display:none}#recado{bottom:calc(80px + env(safe-area-inset-bottom))}
+.indice{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;position:sticky;top:0;z-index:4;background:var(--fundo);padding:8px 0;margin-bottom:6px}.indice .bt{flex:none;white-space:nowrap}.folha section,.folha .f6{scroll-margin-top:66px}}
+@media(max-width:560px){.w{width:calc(100% - 24px)}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.t1{padding:9px 0 7px;display:block}.t1 .lin{flex-wrap:nowrap}.t1 select{flex:1;max-width:none}.t1 .bt{flex:none;padding-inline:12px}.passos{padding-bottom:8px}
+.duas{padding-top:15px}.passo .guia{margin-bottom:12px}
+.lg{display:none}.ct{display:inline}.pr{grid-template-columns:minmax(0,1fr) auto 40px;gap:4px}.bol button{width:31px}.pn{min-height:48px}
+.barra>.lin{grid-column:1/-1}.barra>.lin .bt{flex:1}.op{min-height:62px}
+.li.mag>div{grid-template-columns:minmax(0,1fr) auto;align-items:start}.li.mag .lin{flex-wrap:nowrap;gap:6px}.li.mag .fino{padding-inline:10px}.li.mag details[open]{grid-column:1/-1}.li.itens .lin{justify-content:space-between;width:100%}.quant{grid-template-columns:44px 34px 44px}.quant button{min-height:44px}
+.pend button{min-height:44px}summary{min-height:44px;padding:10px 0}.mini{min-height:40px}
+.folha{padding:18px 14px 24px}.folha.ed td{padding-block:8px}.folha button.e{min-height:30px}
+dialog{width:100vw;max-width:none;height:100dvh;max-height:none;border-radius:0;margin:0;padding-bottom:calc(24px + env(safe-area-inset-bottom))}.dtop h2{font-size:25px}
+.codigo{font-size:16px}}
+@media print{.indice{display:none!important}}
