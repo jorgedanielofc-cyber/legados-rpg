@@ -5,6 +5,7 @@ Ferramentas de mesa para Legados RPG e o mundo de Choisi.
 - [Criador de Ficha](criador/): Monte seu personagem passo a passo. As contas saem prontas, e o modo de jogo rola os dados e cuida de PV, PM e condições.
 - [Roleta de Legados](roleta/): Gire a roda para sortear raça, classe, origem, divindade, magia ou o que faltar no personagem.
 - [Painel de Combate](painel/): Iniciativa, PV, PM e condições de todo mundo na mesma tela, com as regras de cada condição.
+- [Forja de Inimigos](forja/): Crie monstros, chefes e NPCs em segundos, veja o perigo do encontro e mande tudo para o Painel.
 - [Escudo do Mestre](escudo/): As regras e tabelas dos livros a um toque, para achar no meio da sessão.
 - [Mapa de Choisi](mapa/): Toque em um lugar para ler a história, trace viagens e esconda o que os jogadores não descobriram.
 
