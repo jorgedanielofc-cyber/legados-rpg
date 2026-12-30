@@ -1,0 +1,17 @@
+@media screen{
+html.escuro{--papel:#2c1a33;--papel2:#3a2543;--tinta:#f5e6d0;--vinho:#4d0a26;--vinho2:#2f0417;--mar:#0a454c;--mar2:#0f5a64;--noite:#150b1a}
+html.escuro .toldo{background:repeating-linear-gradient(90deg,#7a1035 0 44px,#a99468 44px 88px)}
+html.escuro .faixa,html.escuro .nome,html.escuro .cartao{outline-color:#000}
+html.escuro .nome small,html.escuro .cartao h2,html.escuro .mais h3{color:#f3b8a0}
+html.escuro .cartao .sub,html.escuro .seis small,html.escuro .vaga h3{color:#8fd6de}
+html.escuro dt,html.escuro .nota,html.escuro .vaga p{color:#cbb193}
+html.escuro dl div{border-color:#7d5a35}
+html.escuro .seis div,html.escuro .vaga{background:#1c1022;border-color:#7d5a35}
+html.escuro .seis .vez{background:#4b3157;border-color:#f3b8a0}
+html.escuro select,html.escuro input[type=text],html.escuro input[type=search],html.escuro textarea{background:#1c1022;color:#f5e6d0;border-color:#7d5a35;color-scheme:dark}
+html.escuro .vaga .m button{background:#3a2543;border-color:#7d5a35}
+html.escuro .vaga button.v:disabled{color:#a08a74}
+html.escuro .girar{outline-color:#000}
+html.escuro .abas button[aria-pressed=true]{background:#f6e0b0;color:#2b1420}
+}
+.tema{position:absolute!important;z-index:5;left:112px;top:7px;background:#4d0824!important;color:#fff3d9!important;border:2px solid #e2a33d!important}@media(max-width:700px){.tema{left:64px}}

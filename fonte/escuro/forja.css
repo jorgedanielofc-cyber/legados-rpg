@@ -1,0 +1,22 @@
+@media screen{
+html.escuro{--aco:#121516;--aco2:#1a1e1f;--tinta:#ece9e2;--fraca:#a9b0af;--papel:#1e2425;--traco:#3b4344;--preto:#0a0c0c}
+html.escuro body{color-scheme:dark}
+html.escuro .bt:not(:disabled):hover,html.escuro .mod:hover{background:#2a3233}
+html.escuro .bt[aria-pressed=true],html.escuro .fino[aria-pressed=true],html.escuro .seg [aria-pressed=true]{background:#ece9e2;border-color:#ece9e2;color:#161a1b}
+html.escuro .fino{background:#283031;border-color:#56605f;color:#ece9e2}
+html.escuro .fino:not(:disabled,html.escuro [aria-pressed=true]):hover{background:#343e3f}
+html.escuro .perigo{color:#ff9b91;border-color:#c25a55}
+html.escuro .forte,html.escuro .cheio{background:#b43c12;border-color:#b43c12}
+html.escuro input,html.escuro select,html.escuro textarea{background:#14191a;color:#ece9e2;border-color:#56605f;color-scheme:dark}
+html.escuro .t1 .bt:not(:disabled):hover,html.escuro .abas button:hover{background:#ffffff22}
+html.escuro .abas [aria-current],html.escuro .abas [aria-current]:hover{background:var(--aco);color:var(--tinta)}
+html.escuro .aviso{background:#3a2f12;color:#f7dfa0}
+html.escuro .pre{background:#14191a}
+html.escuro #recado{background:#2f393a}
+html.escuro #recado .fino{color:#ece9e2}
+html.escuro dialog{box-shadow:0 0 0 1px #ffffff24}
+html.escuro .emb{filter:brightness(1.5)}
+html.escuro .nf,html.escuro .cr h3,html.escuro .mod b{color:inherit}
+html.escuro .bl{background:#1a2120;color:#ece9e2;border-color:#5d6664}
+html.escuro .bl .nm,html.escuro .bl .rg{border-color:#5d6664}html.escuro .bl .at,html.escuro .bl section{border-color:#3b4544}html.escuro .bl .fraca{color:#a9b0af}html.escuro .bl .mao b{color:#ff9d78}html.escuro .bl h3{color:color-mix(in oklab,var(--c,#a5320b) 45%,#fff)}
+}

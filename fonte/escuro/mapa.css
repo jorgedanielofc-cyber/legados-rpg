@@ -1,0 +1,17 @@
+@media screen{
+html.escuro{--mar:#0b1819;--mar2:#142728;--papel:#1a2322;--papel2:#232e2c;--tinta:#efe6cf;--fraca:#b3a88f;--traco:#414d49;--neb:#f0945a;--so:#c6a5e6;--ruim:#ff9b91;--ok:#7fd3a0}
+html.escuro body{color-scheme:dark}
+html.escuro .fino[aria-pressed=true],html.escuro .cheio,html.escuro .icos [aria-pressed=true],html.escuro .cant button:hover,html.escuro .cant [aria-pressed=true]{background:#efe6cf;color:#1a2322}
+html.escuro .cheio:not(:disabled):hover{background:#f0945a;color:#1a1208}
+html.escuro .perigo:hover,html.escuro .perigo.certeza{background:#97242a;color:#fff}
+html.escuro input,html.escuro select,html.escuro textarea{background:#131b1a;color:#efe6cf;border-color:#55625d;color-scheme:dark}
+html.escuro .lug:hover{background:#2c3936}
+html.escuro .tres [aria-pressed=true]{background:#6d4a8c;color:#fff}
+html.escuro .aviso{background:#3a2a12;color:#f9d9a5}
+html.escuro header .fora[aria-pressed=true]{color:#1d1712}
+html.escuro #dica,html.escuro #recado{background:#2c3936;color:#f6ebd0}
+html.escuro #recado .fino{color:var(--tinta)}
+html.escuro #painel{border-color:#000}
+html.escuro #mapa img,html.escuro #area canvas{filter:brightness(.86)}
+}
+@media(max-width:700px){header h1{min-width:0}}

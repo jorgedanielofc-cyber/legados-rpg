@@ -1,0 +1,17 @@
+@media screen{
+html.escuro{--papel:#2c1a33!important;--papel3:#3a2543!important;--tinta:#f5e6d0!important;--fraca:#cbb193!important;--noite:#150b1a!important;--c1:#8f1a48;--c1b:#5c0f30;--ok:#7fd3a0!important;--ruim:#ff9b91!important;--risco:#7d5a35!important}
+html.escuro .fino{background:#3a2543}
+html.escuro .fino:not(:disabled,html.escuro [aria-pressed=true]):hover,html.escuro .cd:not([aria-pressed=true]):hover,html.escuro .gal button[aria-pressed=true]{background:#4b3157}
+html.escuro .fino[aria-pressed=true],html.escuro .cd[aria-pressed=true],html.escuro .esc[aria-pressed=true]{background:#8f1a48;color:#fff3d9}
+html.escuro .perigo{color:#ff9b91}
+html.escuro .perigo:not(:disabled):hover,html.escuro .perigo.certeza{background:#a51f2a;color:#fff}
+html.escuro input,html.escuro select,html.escuro textarea{background:#1c1022;color:#f5e6d0;border-color:#6b4a5e;color-scheme:dark}
+html.escuro .papel h2,html.escuro .papel h3,html.escuro .pv b,html.escuro .dtop h2{color:#f3b8a0}
+html.escuro .papel{outline-color:#000}
+html.escuro .papel .barra{background:#ffffff26}
+html.escuro .toldo{background:repeating-linear-gradient(90deg,#0b4f58 0 36px,#a99468 36px 72px)}
+html.escuro #recado{background:#4b3157;color:#fff3d9}
+html.escuro .sel{background:#3a2543;color:#f5e6d0}
+html.escuro dialog{box-shadow:0 0 0 1px #ffffff24}
+html.escuro .forte{color:#2b1420}
+}

@@ -1,0 +1,20 @@
+@media screen{
+html.escuro{--fundo:#0e1613;--papel:#18231e;--tinta:#e6ece2;--fraca:#a4b3a6;--traco:#34443a;--preto:#0a100d;--ferrugem:#c4531f;--ferrugem2:#a8441a}
+html.escuro body{color-scheme:dark}
+html.escuro .fino{background:#22302a;border-color:#4f6257;color:#e6ece2}
+html.escuro .fino:not(:disabled,html.escuro [aria-pressed=true]):hover{background:#2d3e36}
+html.escuro .fino[aria-pressed=true]{background:#3c7a63;border-color:#3c7a63;color:#fff}
+html.escuro .perigo{color:#ff9b91;border-color:#c25a55}
+html.escuro input,html.escuro select,html.escuro textarea{background:#111b17;color:#e6ece2;border-color:#4f6257;color-scheme:dark}
+html.escuro details.en>.enc0:hover{background:#22302a}
+html.escuro .leia{background:color-mix(in srgb,var(--k) 26%,#18231e)}
+html.escuro .aviso{background:#3a2f12;color:#f7dfa0}
+html.escuro .dia{background-color:transparent!important}
+html.escuro #recado{background:#2d3e36}
+html.escuro #recado .fino{color:#e6ece2}
+html.escuro main a{color:#9fd0ee}
+html.escuro dialog{box-shadow:0 0 0 1px #ffffff24}
+html.escuro .bl{background:#1a2120;color:#ece9e2;border-color:#5d6664}
+html.escuro .bl .nm,html.escuro .bl .rg{border-color:#5d6664}html.escuro .bl .at,html.escuro .bl section{border-color:#3b4544}html.escuro .bl .fraca{color:#a9b0af}html.escuro .bl .mao b{color:#ff9d78}html.escuro .bl h3{color:color-mix(in oklab,var(--c,#a5320b) 45%,#fff)}
+html.escuro .cab1 small,html.escuro .cens summary small{color:color-mix(in oklab,var(--k) 45%,#fff)}
+}

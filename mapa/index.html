@@ -65,9 +65,27 @@ dialog{border:2.5px solid var(--tinta);border-radius:0;background:var(--papel);c
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <style>.inicio{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:44px;height:44px;padding:0 13px 0 10px;border:1.5px solid color-mix(in srgb,currentColor 48%,transparent);border-radius:8px;color:inherit;text-decoration:none;font:700 17px/1 "Alegreya Sans","Trebuchet MS",sans-serif}.inicio:hover{background:color-mix(in srgb,currentColor 16%,transparent)}@media(max-width:700px){.inicio{padding:0}.inicio span{display:none}}@media print{.inicio{display:none}}</style>
-</head>
+<!--tema--><script>try{if(localStorage.getItem("legados-tema")==="escuro")document.documentElement.classList.add("escuro")}catch{}</script><style>.tema{flex:none;display:grid;place-items:center;width:44px;height:44px;min-height:44px;margin:0;padding:0;border:1.5px solid color-mix(in srgb,currentColor 48%,transparent);border-radius:8px;background:none;color:inherit;cursor:pointer}.tema:hover{background:color-mix(in srgb,currentColor 16%,transparent)}.inicio~.tema~h1{margin-right:auto}@media print{.tema{display:none!important}}</style><style>
+@media screen{
+html.escuro{--mar:#0b1819;--mar2:#142728;--papel:#1a2322;--papel2:#232e2c;--tinta:#efe6cf;--fraca:#b3a88f;--traco:#414d49;--neb:#f0945a;--so:#c6a5e6;--ruim:#ff9b91;--ok:#7fd3a0}
+html.escuro body{color-scheme:dark}
+html.escuro .fino[aria-pressed=true],html.escuro .cheio,html.escuro .icos [aria-pressed=true],html.escuro .cant button:hover,html.escuro .cant [aria-pressed=true]{background:#efe6cf;color:#1a2322}
+html.escuro .cheio:not(:disabled):hover{background:#f0945a;color:#1a1208}
+html.escuro .perigo:hover,html.escuro .perigo.certeza{background:#97242a;color:#fff}
+html.escuro input,html.escuro select,html.escuro textarea{background:#131b1a;color:#efe6cf;border-color:#55625d;color-scheme:dark}
+html.escuro .lug:hover{background:#2c3936}
+html.escuro .tres [aria-pressed=true]{background:#6d4a8c;color:#fff}
+html.escuro .aviso{background:#3a2a12;color:#f9d9a5}
+html.escuro header .fora[aria-pressed=true]{color:#1d1712}
+html.escuro #dica,html.escuro #recado{background:#2c3936;color:#f6ebd0}
+html.escuro #recado .fino{color:var(--tinta)}
+html.escuro #painel{border-color:#000}
+html.escuro #mapa img,html.escuro #area canvas{filter:brightness(.86)}
+}
+@media(max-width:700px){header h1{min-width:0}}
+</style><!--/tema--></head>
 <body>
-<header><a class="inicio" href="../" title="Voltar para a tela inicial" aria-label="Início, todas as ferramentas"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M3 11.500 12 4l9 7.500M5.500 9.800V20h4.700v-5.600h3.600V20h4.700V9.800" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Início</span></a><h1>Mapa de Choisi</h1><nav id="nav" aria-label="Partes do mapa"></nav><div class="lin" id="acoes"></div></header>
+<header><a class="inicio" href="../" title="Voltar para a tela inicial" aria-label="Início, todas as ferramentas"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M3 11.500 12 4l9 7.500M5.500 9.800V20h4.700v-5.600h3.600V20h4.700V9.800" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Início</span></a><!--bt--><button class="tema" type="button" aria-label="Modo escuro" title="Modo claro ou escuro"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M20 14.300A8.300 8.300 0 0 1 9.700 4 8.300 8.300 0 1 0 20 14.300Z" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round"/></svg></button><script>(()=>{const b=document.currentScript.previousElementSibling,r=document.documentElement,p=()=>b.setAttribute("aria-pressed",String(r.classList.contains("escuro")));p();b.onclick=()=>{const e=r.classList.toggle("escuro");p();try{localStorage.setItem("legados-tema",e?"escuro":"claro")}catch{}};addEventListener("storage",e=>{if(e.key==="legados-tema"){r.classList.toggle("escuro",e.newValue==="escuro");p()}})})()</script><!--/bt--><h1>Mapa de Choisi</h1><nav id="nav" aria-label="Partes do mapa"></nav><div class="lin" id="acoes"></div></header>
 <main id="corpo"><section id="painel" aria-label="Painel" tabindex="-1"></section><div id="area"><canvas id="mapa" tabindex="0" aria-label="Mapa de Choisi. Setas movem, mais e menos aproximam, zero mostra tudo. Para escolher um lugar pelo teclado, use a lista de lugares."></canvas><p id="carrega">Abrindo o mapa…</p><div id="faixa" role="status" hidden></div><div id="dica" hidden></div><div class="cant" id="cant"></div></div></main>
 <dialog id="dlg" aria-labelledby="dlgt"></dialog>
 <div id="recado" role="status" hidden></div>

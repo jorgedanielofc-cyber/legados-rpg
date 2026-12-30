@@ -21,9 +21,19 @@ b{display:block;font:400 27px/1.15 var(--fell);margin-bottom:3px}a span span{dis
 main .junto{grid-column:1/-1}
 footer{width:min(1080px,100% - 36px);margin:0 auto;padding:18px 0 40px;border-top:1px solid var(--traco);color:var(--fraca)}footer p{margin:0 0 6px;max-width:66ch}
 </style>
-</head>
+<!--tema--><script>try{if(localStorage.getItem("legados-tema")==="escuro")document.documentElement.classList.add("escuro")}catch{}</script><style>.tema{flex:none;display:grid;place-items:center;width:44px;height:44px;min-height:44px;margin:0;padding:0;border:1.5px solid color-mix(in srgb,currentColor 48%,transparent);border-radius:8px;background:none;color:inherit;cursor:pointer}.tema:hover{background:color-mix(in srgb,currentColor 16%,transparent)}.inicio~.tema~h1{margin-right:auto}@media print{.tema{display:none!important}}</style><style>
+@media screen{
+html.escuro{--papel:#151d1e;--papel2:#1d2829;--tinta:#efe6cf;--fraca:#b3a88f;--traco:#3a4646}
+html.escuro body{color-scheme:dark}
+html.escuro .capa{filter:none;border-color:#000}
+html.escuro a:hover{background:#243233}
+html.escuro img{filter:none}
+}
+.capa{position:relative}.capa .tema{position:absolute;top:14px;right:16px;background:#1d1712;color:#f4e7c9;border-color:#f4e7c9}
+@media screen{html.escuro .capa{background:linear-gradient(#0b1415a0,#0b1415a0),url(capa.webp) center/cover}}
+</style><!--/tema--></head>
 <body>
-<div class="capa"><div class="placa"><h1>Legados RPG</h1><p>Ferramentas de mesa para o mundo de Choisi</p></div></div>
+<div class="capa"><!--bt--><button class="tema" type="button" aria-label="Modo escuro" title="Modo claro ou escuro"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M20 14.300A8.300 8.300 0 0 1 9.700 4 8.300 8.300 0 1 0 20 14.300Z" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round"/></svg></button><script>(()=>{const b=document.currentScript.previousElementSibling,r=document.documentElement,p=()=>b.setAttribute("aria-pressed",String(r.classList.contains("escuro")));p();b.onclick=()=>{const e=r.classList.toggle("escuro");p();try{localStorage.setItem("legados-tema",e?"escuro":"claro")}catch{}};addEventListener("storage",e=>{if(e.key==="legados-tema"){r.classList.toggle("escuro",e.newValue==="escuro");p()}})})()</script><!--/bt--><div class="placa"><h1>Legados RPG</h1><p>Ferramentas de mesa para o mundo de Choisi</p></div></div>
 <main>
 <section class="junto"><h2>Para jogar junto</h2><ul><li><a href="campanha/"><img src="campanha/icone-192.png" alt="" width="76" height="76"><span><b>Campanha</b><span>A mesa ao vivo: cada jogador entra com a própria ficha, todos veem as barrinhas e as rolagens, e o Mestre rola em segredo.</span></span></a></li></ul></section>
 <section><h2>Para os jogadores</h2><ul><li><a href="criador/"><img src="criador/icone-192.png" alt="" width="76" height="76"><span><b>Criador de Ficha</b><span>Monte seu personagem passo a passo. As contas saem prontas, e o modo de jogo rola os dados e cuida de PV, PM e condições.</span></span></a></li><li><a href="roleta/"><img src="roleta/icone-192.png" alt="" width="76" height="76"><span><b>Roleta de Legados</b><span>Gire a roda para sortear raça, classe, origem, divindade, magia ou o que faltar no personagem.</span></span></a></li></ul></section>

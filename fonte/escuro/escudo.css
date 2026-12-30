@@ -1,0 +1,15 @@
+@media screen{
+html.escuro{--papel:#221d36!important;--papel2:#2c2645!important;--tinta:#ece6f2!important;--fraca:#b3a8c4!important;--traco:#4b4368!important;--forte:#7fa6e0!important;--ruim:#ff9b91!important;--ok:#7fd3a0!important;--fundo:#0e0b1c!important;--fundo2:#1a152f!important}
+html.escuro .fino[aria-pressed=true],html.escuro .cheio,html.escuro .cal [aria-current]{background:#3862a4;border-color:#3862a4;color:#fff}
+html.escuro .cheio:not(:disabled):hover{background:#4672b8}
+html.escuro .perigo:hover,html.escuro .perigo.certeza{background:#a02a2f;color:#fff}
+html.escuro input,html.escuro select,html.escuro textarea{background:#17122a;color:#ece6f2;border-color:#4b4368;color-scheme:dark}
+html.escuro .busca input,html.escuro .qual{background:#17122a}
+html.escuro .busca svg{stroke:#b3a8c4}
+html.escuro .ic:hover{background:#ffffff1c}
+html.escuro .carta{box-shadow:0 0 0 1px #ffffff17}
+html.escuro #recado{background:#322a50;color:#f4ecda}
+html.escuro .carta h2{color:color-mix(in oklab,var(--cor,var(--forte)) 45%,#fff)}
+html.escuro .tx b.r{color:color-mix(in oklab,var(--cor,var(--forte)) 45%,#fff)}
+html.escuro dialog{box-shadow:0 0 0 1px #ffffff24}
+}
