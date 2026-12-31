@@ -40,7 +40,7 @@ function certa(f){
  r.pe=chaves(f.pe,v=>N(v,0,0,5)||null);r.ofa=chaves(f.ofa,v=>ATN[v]?v:null);r.opl=vet(f.opl).map(x=>str(x,40)).filter(Boolean).slice(0,2);r.tr=vet(f.tr).map(x=>str(x,60)).filter(Boolean).slice(0,40);
  r.op=chaves(f.op,v=>vet(v).map(x=>str(x,120)).slice(0,30));r.po=chaves(f.po,v=>str(v,90));r.ex=vet(f.ex).map(x=>str(x,90)).filter(Boolean).slice(0,60);r.mg=vet(f.mg).map(x=>str(x,80)).filter(Boolean).slice(0,120);
  r.it=vet(f.it).slice(0,200).map(i=>{i=obj(i);const o={id:str(i.id,40)||id(),n:str(i.n,90)||'Item',q:N(i.q,1,1,999)};if(i.g)o.g=str(i.g,10)||'1';if(i.u)o.u=true;const e=certoEdItem(i.ed)||{};if(i.pr!=null&&e.pr==null)e.pr=N(i.pr,0,0);if(i.e!=null&&e.es==null)e.es=String(Math.max(0,Math.min(50,Number(i.e)||0)));if(i.d&&!e.d)e.d=str(i.d,3000);if(Object.keys(e).length)o.ed=e;return o});
- r.leg=chaves(f.leg,(v,k)=>['cn','cp','cv'].includes(k)?null:str(v,3000));r.tx=chaves(f.tx,v=>str(v,6000));certaMais(r,f);return r}
+ r.leg=certoLeg(f.leg);r.tx=chaves(f.tx,v=>str(v,6000));certaMais(r,f);return r}
 const certoB=b=>vet(b).slice(0,12).map(x=>[str(x?.[0],60),str(x?.[1],40)]).filter(x=>x[0]&&x[1]);
 const limpaV=o=>{for(const k in o)if(o[k]==null||o[k]===false||Array.isArray(o[k])&&!o[k].length)delete o[k];return o};
 const txN=(v,n)=>v==null?null:str(v,n);
