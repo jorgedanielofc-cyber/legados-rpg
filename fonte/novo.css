@@ -34,3 +34,4 @@ html.escuro .bol i{border-color:var(--corT)}html.escuro .bol .on i{background:va
 /* nome comprido sem espaço quebra em vez de vazar */
 b,p,small,summary,h2,dialog h3,h4,.hab h3,.papel>h3,.e,.fraca{overflow-wrap:anywhere}td b,td p,td .fraca,th{overflow-wrap:break-word}
 .soma td:first-child,.folha h3,.folha h4,.folha summary,.sece b{overflow-wrap:anywhere}
+.dtop>button{flex:none}

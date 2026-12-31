@@ -178,6 +178,7 @@ html.escuro .bol i{border-color:var(--corT)}html.escuro .bol .on i{background:va
 /* nome comprido sem espaço quebra em vez de vazar */
 b,p,small,summary,h2,dialog h3,h4,.hab h3,.papel>h3,.e,.fraca{overflow-wrap:anywhere}td b,td p,td .fraca,th{overflow-wrap:break-word}
 .soma td:first-child,.folha h3,.folha h4,.folha summary,.sece b{overflow-wrap:anywhere}
+.dtop>button{flex:none}
 </style>
 <style id="cel">
 /* celular: barra de baixo com voltar, números e próximo; cabeçalho curto; janelas na tela toda */
@@ -1354,7 +1355,7 @@ function cartao(){
  const t=r.t,b=[];if(r.tipo==='d20'){if(t.dano&&!r.falha){const mu=2+(t.xc||0);if(r.crit)b.push(bt(`Dano crítico, dados ×${mu}`,'brasa',()=>rolaDano(t.nd||t.tit,t.dano,{vez:mu,k:t.k,tr:t.tr,cr:t.cr}),{'data-k':'r-dc'}));b.push(bt('Dano',r.crit?'bt':'brasa',()=>rolaDano(t.nd||t.tit,t.dano,{k:t.k,tr:t.tr,cr:t.cr}),{'data-k':'r-d'}));if(!r.crit)b.push(bt('Metade do dano','bt',()=>rolaDano(t.nd||t.tit,t.dano,{meio:true,k:t.k,tr:t.tr,cr:t.cr}),{'data-k':'r-m',title:'Quando o ataque iguala a Defesa'}))}
   if(r.seg?.n)b.push(bt(`${r.seg.on?'Tirar':'Pôr'} o −${r.seg.pp*r.seg.n}`,'bt',()=>guardaSec(r,trocaSeg),{'data-k':'r-seg',title:'Regra dos ataques seguidos'}));
   if(r.dados.length<2&&t.dt==null&&!(situa(P(),K,t).v.length&&situa(P(),K,t).d.length)){b.push(bt('Com vantagem','bt',()=>guardaSec(r,()=>rolaD20(t,{m:'v',r:r.r0,extra:r.extra,seg:r.seg})),{'data-k':'r-v'}),bt('Com desvantagem','bt',()=>guardaSec(r,()=>rolaD20(t,{m:'d',r:r.r0,extra:r.extra,seg:r.seg})),{'data-k':'r-x'}))}}
- for(const[n,f]of r.acoes||[])b.push(bt(n,'brasa',f,{'data-k':'r-'+n}));if(r.tipo==='dano'&&r.cura)b.push(bt('Curar em mim','brasa',()=>cura(r.tot)));if(window.CAMP&&mestre()&&r.tipo==='dano'&&!r.cura&&r.tot>0)b.push(bt('Aplicar em…','brasa',()=>variosAlvos(r.tot),{'data-k':'r-ap'}));if(r.re)b.push(bt('Rolar de novo','bt',r.re,{'data-k':'r-re'}));
+ for(const[n,f]of r.acoes||[])b.push(bt(n,'brasa',f,{'data-k':'r-'+n}));if(r.tipo==='dano'&&r.cura)b.push(bt('Curar em mim','brasa',()=>cura(r.tot)));if(window.CAMP&&mestre()&&r.tipo==='dano'&&!r.cura&&r.tot>0)b.push(bt('Aplicar em…','brasa',()=>variosAlvos(r.tot,tipoEm([r.sub,r.tit,r.conta].join(' '))),{'data-k':'r-ap'}));if(r.re)b.push(bt('Rolar de novo','bt',r.re,{'data-k':'r-re'}));
  const muito=(r.dados?.length||0)>14;
  return h('div',{className:'rol'+(nv?' novo':'')+(r.crit||r.ok===true?' crit':r.falha||r.ok===false?' falha':''),id:'rolou'},h('div',{className:'rtop'},h('h2',{textContent:r.tit}),bt('Fechar','bt rx',()=>{ult=null;desenha()},{'data-k':'r-f'})),
   r.tot!=null||r.dados?h('div',{className:'rlin'},r.tot!=null?h('b',{className:'rtot',textContent:din(r.tot)}):'',r.dados?.length&&!muito?h('div',{className:'dds'},...r.dados.map(d=>h('span',{className:`dd d${[4,6,8,10,12,20,100].includes(d.f)?d.f:'x'}${d.fora?' sai':''}`,'aria-label':`d${d.f}, ${d.v}${d.fora?', descartado':''}`},h('i',{textContent:d.v})))):''):'',
