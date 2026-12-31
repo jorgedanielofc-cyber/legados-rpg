@@ -67,6 +67,8 @@ dialog{border:0;border-top:7px solid;border-image:var(--metal) 1;background:var(
 #recado{position:fixed;left:50%;bottom:18px;translate:-50% 0;z-index:50;background:var(--preto);color:#fff;border-radius:7px;padding:9px 16px;font-weight:700;max-width:min(560px,100vw - 28px);width:max-content;box-shadow:0 5px 20px #0007}#recado .fino{color:var(--tinta);margin-left:6px}
 @media(max-width:940px){.duas,.duas.enc{grid-template-columns:minmax(0,1fr)}.fixo{position:static}.so2{display:block}.duas[data-v=aj] .fic,.duas[data-v=ficha] .aj{display:none}.fb{position:sticky;top:0;z-index:4;background:var(--aco);padding:8px 0;margin:-8px 0 8px}}
 @media(max-width:560px){main{padding-top:14px}.w{width:calc(100% - 22px)}.cab h2{font-size:32px}.papel{padding:13px}.campos{grid-template-columns:repeat(auto-fit,minmax(138px,1fr))}.li>div{grid-template-columns:minmax(0,1fr)}.li>div>button,.li>div>.lin{justify-self:start}.fb .bt{padding-inline:10px}.seg button{padding-inline:13px}.crs{grid-template-columns:minmax(0,1fr)}.t1{padding:7px 0 4px}.t1 h1{font-size:31px}.abas button{padding-inline:11px}}
+/* nome comprido sem espaço quebra em vez de vazar */
+b,p,small,summary,h2,dialog h3,.fraca,.sub{overflow-wrap:anywhere}td b,td p{overflow-wrap:break-word}
 </style>
 <style id="cssb">
 .bl{background:#fffefa;color:#1b1816;border-top:6px solid #1b1816;border-bottom:6px solid #1b1816;overflow:clip}

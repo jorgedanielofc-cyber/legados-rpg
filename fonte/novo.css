@@ -31,3 +31,6 @@ html.escuro .perigo:hover,html.escuro .perigo.certeza{background:#a3282c}html.es
 .comit{display:grid;grid-template-columns:38px minmax(0,1fr);column-gap:11px;align-items:center}.comit .ico{grid-row:1/span 3;align-self:start;margin-top:3px}.comit>:not(.ico){grid-column:2}
 html.escuro .bol i{border-color:var(--corT)}html.escuro .bol .on i{background:var(--corT)}html.escuro .bol .or i{border-color:#a87411}
 .lin:has(>.campo){align-items:end}.lin:has(>.campo)>.ch{min-height:44px}
+/* nome comprido sem espaço quebra em vez de vazar */
+b,p,small,summary,h2,dialog h3,h4,.hab h3,.papel>h3,.e,.fraca{overflow-wrap:anywhere}td b,td p,td .fraca,th{overflow-wrap:break-word}
+.soma td:first-child,.folha h3,.folha h4,.folha summary,.sece b{overflow-wrap:anywhere}

@@ -46,7 +46,7 @@ const limpaV=o=>{for(const k in o)if(o[k]==null||o[k]===false||Array.isArray(o[k
 const txN=(v,n)=>v==null?null:str(v,n);
 function certoEd(v){v=obj(v);const o=limpaV({n:txN(v.n,90)||null,d:txN(v.d,9000),x:txN(v.x,9000),f:v.f?vet(v.f).slice(0,12).map(x=>[str(x?.[0],40),str(x?.[1],120)]):null,b:certoB(v.b),off:!!v.off,sb:!!v.sb,at:txN(v.at,20)||null,da:txN(v.da,60),bd:txN(v.bd,20)||null,pe:txN(v.pe,40)||null,ak:txN(v.ak,8)||null,mc:N(v.mc,0,-9,18)||null,xc:N(v.xc,0,-9,9)||null,sg:v.sg==null||v.sg===''?null:N(v.sg,5,0,30)});return Object.keys(o).length?o:null}
 function certoEdItem(v){if(!v||typeof v!=='object')return null;v=obj(v);const a=v.am&&typeof v.am==='object'?v.am:null;return limpaV({n:txN(v.n,90)||null,g:txN(v.g,40)||null,pr:v.pr==null?null:N(v.pr,0,0),es:txN(v.es,8),d:txN(v.d,4000),da:txN(v.da,60),rn:v.rn==null?null:N(v.rn,0,0,99),pe:txN(v.pe,40)||null,ak:txN(v.ak,8)||null,at:txN(v.at,20)||null,bd:txN(v.bd,20)||null,mc:N(v.mc,0,-9,18)||null,xc:N(v.xc,0,-9,9)||null,sg:v.sg==null||v.sg===''?null:N(v.sg,5,0,30),tr:['s','n'].includes(v.tr)?v.tr:null,sb:!!v.sb,lg:!!v.lg,ml:certoMl(v.ml),b:certoB(v.b),am:a?limpaV({esc:a.esc==null?null:N(a.esc,0,-20,50),b:a.b==null?null:N(a.b,0,-20,99),agi:!!a.agi,mx:N(a.mx,99,-9,99)}):null})}
-function certaCr(x){x=obj(x);const o={id:str(x.id,40)||id(),t:Object.hasOwn(MODELO,x.t)?x.t:'livre',n:str(x.n,80),a:chaves(x.a,(v,k)=>ATN[k]?N(v,0,-9,20):null),tam:str(x.tam,20),tip:str(x.tip,30),des:str(x.des,200),ak:str(x.ak,8),lg:!!x.lg,dt:str(x.dt,30),nv:N(x.nv,1,1,30),hb:vet(x.hb).slice(0,40).map(h=>str(h,90)).filter(Boolean),d:str(x.d,9000),fx:chaves(x.fx,v=>str(v,60)||null)};return o}
+function certaCr(x){x=obj(x);const o={id:str(x.id,40)||id(),t:Object.hasOwn(MODELO,x.t)?x.t:'livre',n:str(x.n,80),a:chaves(x.a,(v,k)=>ATN[k]?N(v,0,-9,20):null),tam:str(x.tam,20),tip:str(x.tip,30),des:str(x.des,200),ak:str(x.ak,8),cor:str(x.cor,12),lg:!!x.lg,dt:str(x.dt,30),nv:N(x.nv,1,1,30),hb:vet(x.hb).slice(0,40).map(h=>str(h,90)).filter(Boolean),d:str(x.d,9000),fx:chaves(x.fx,v=>str(v,60)||null)};return o}
 /* tudo o que a pessoa mudou à mão nesta ficha */
 function certaMais(r,f){
  r.ed=chaves(f.ed,certoEd,500);r.hb=vet(f.hb).slice(0,120).map(x=>({id:str(x?.id,40)||id(),...(certoEd(x)||{})})).filter(x=>x.n);
@@ -84,13 +84,13 @@ async function nuvem(){
   for(const[k,m]of Object.entries(la)){visto[k]=m.em;const i=S.fichas.findIndex(x=>x.id===k);if((S.apagados[k]||0)>=m.em)continue;if(i<0){S.fichas.push(m);mudou=true}else if(m.em>S.fichas[i].em||S.fichas[i].novo){S.fichas[i]=m;volta=[];mudou=true}}
   const n=S.fichas.length;S.fichas=S.fichas.filter(m=>!(S.apagados[m.id]&&S.apagados[m.id]>=m.em));if(S.fichas.length>1&&Object.keys(la).length)S.fichas=S.fichas.filter(m=>!m.novo);if(!S.fichas.length)S.fichas=[fichaNova()];if(n!==S.fichas.length)mudou=true;
   if(!S.fichas.some(m=>m.id===S.atual))S.atual=S.fichas[0].id;col=c;if(mudou){guarda();if(!$('dlg').open)desenha()}nuvemDepois()}catch{}}
-function nuvemDepois(){if(!col)return;clearTimeout(tN);tN=setTimeout(manda,2500)}
+function nuvemDepois(){if(!col)return;clearTimeout(tN);tN=setTimeout(mandaNuvem,2500)}
 const falta1=()=>S.fichas.some(m=>m.em&&visto[m.id]!==m.em)||S.casaEm&&visto.casa!==S.casaEm;
-async function manda(){if(!col||mandando)return;mandando=true;let ok=true;
+async function mandaNuvem(){if(!col||mandando)return;mandando=true;let ok=true;
  try{for(const m of S.fichas)if(m.em&&visto[m.id]!==m.em){const e=m.em;try{await col.doc('ficha-'+m.id).set({j:JSON.stringify(m)});visto[m.id]=e}catch{ok=false}}
   if(S.casaEm&&visto.casa!==S.casaEm){const e=S.casaEm;await col.doc('casa').set({j:JSON.stringify({l:S.casa,em:e})});visto.casa=e}
   const a=JSON.stringify(S.apagados);if(a!=='{}'&&visto['*']!==a){await col.doc('apagados').set({j:a});for(const k in S.apagados)if(visto[k]&&!S.fichas.some(m=>m.id===k)){await col.doc('ficha-'+k).delete();delete visto[k]}visto['*']=a}
- }catch{ok=false}finally{mandando=false}if(falta1()){if(ok)nuvemDepois();else{clearTimeout(tN);tN=setTimeout(manda,30000);if(!avisou){avisou=true;recado('A sua conta não aceitou a última mudança. Ela ficou neste aparelho, e vou tentar de novo.')}}}else avisou=false}
+ }catch{ok=false}finally{mandando=false}if(falta1()){if(ok)nuvemDepois();else{clearTimeout(tN);tN=setTimeout(mandaNuvem,30000);if(!avisou){avisou=true;recado('A sua conta não aceitou a última mudança. Ela ficou neste aparelho, e vou tentar de novo.')}}}else avisou=false}
 
 const estado=()=>JSON.stringify([S.atual,P()]);
 let semVolta=false;const umPasso=f=>{antes();semVolta=true;try{f()}finally{semVolta=false}};

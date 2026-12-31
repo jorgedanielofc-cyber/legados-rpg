@@ -97,6 +97,8 @@ dialog::backdrop{background:#0b0716cc}
 .catalogo{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}.catalogo button{text-align:left;padding:8px 12px;display:grid;gap:1px;align-content:start}.catalogo small{font-weight:500;font-size:15px;line-height:1.3;color:var(--fraca)}
 #recado{position:fixed;left:50%;bottom:20px;translate:-50% 0;z-index:50;background:#fff8e6;color:#241c2e;border-left:6px solid var(--ouro);border-radius:8px;padding:8px 10px 8px 16px;font-weight:700;max-width:min(560px,100vw - 28px);box-shadow:0 6px 24px #000a;display:flex;gap:14px;align-items:center;--foco:#241c2e}
 .vazio{padding:40px 0;max-width:52ch;display:grid;gap:14px;justify-items:start}
+/* nome comprido sem espaço quebra em vez de vazar */
+b,p,small,summary,h2,dialog h3,.fraca,.sub{overflow-wrap:anywhere}td b,td p{overflow-wrap:break-word}
 </style>
 <style>.inicio{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:44px;height:44px;padding:0 13px 0 10px;border:1.5px solid color-mix(in srgb,currentColor 48%,transparent);border-radius:8px;color:inherit;text-decoration:none;font:700 17px/1 "Alegreya Sans","Trebuchet MS",sans-serif}.inicio:hover{background:color-mix(in srgb,currentColor 16%,transparent)}@media(max-width:700px){.inicio{padding:0}.inicio span{display:none}}@media print{.inicio{display:none}}@media(max-width:700px){.marca{flex-wrap:wrap!important;gap:8px 12px!important}.marca h1{flex:1 1 calc(100% - 60px)}}</style>
 <!--tema--><script>try{if(localStorage.getItem("legados-tema")==="escuro")document.documentElement.classList.add("escuro")}catch{}</script><style>.tema{flex:none;display:grid;place-items:center;width:44px;height:44px;min-height:44px;margin:0;padding:0;border:1.5px solid color-mix(in srgb,currentColor 48%,transparent);border-radius:8px;background:none;color:inherit;cursor:pointer}.tema:hover{background:color-mix(in srgb,currentColor 16%,transparent)}.inicio~.tema~h1{margin-right:auto}@media print{.tema{display:none!important}}</style><style>
@@ -395,7 +397,7 @@ const MATS=['Aço Puro','Bombarda','Cobre Super Condutor','Gelo Puro','Imunita',
 const matSort=()=>{let n;do n=d(20);while(n>=17&&n<=19);return n===20?null:MATS[n-1]};
 
 Object.assign(CARTAS,{
- loja:{n:'Preços e contas',g:'Comércio',d:'Os 245 itens e serviços, com carrinho e desconto',f(c){
+ loja:{n:'Preços e contas',g:'Comércio',d:'Os 266 itens e serviços, com carrinho e desconto',f(c){
   const a=c.a;a.l??=[];a.ds??=0;const its=D.filter(o=>o.c==='equip'),cats=[...new Set(its.map(o=>o.g))],cx=h('div',{className:'itl'});
   const li=()=>{const q=limpa(a.q||''),r=its.filter(o=>(!a.g||o.g===a.g)&&o._n.includes(q)).sort((x,y)=>x.n.localeCompare(y.n,'pt'));cx.replaceChildren(...r.slice(0,80).map(o=>h('div',{},h('span',{},lig(o,o.n),h('span',{className:'fraca',textContent:' '+preco(o)})),bt('Pôr','fino',()=>{const x=a.l.find(y=>y.n===o.n);x?x.q++:a.l.push({n:o.n,q:1});salva();re(c)},{'aria-label':'Pôr '+o.n+' na conta',style:'padding:3px 11px;min-height:40px'}))),r.length>80?h('p',{className:'fraca',style:'padding:8px 0',textContent:`Mais ${r.length-80}. Escreva parte do nome.`}):r.length?'':h('p',{className:'fraca',textContent:'Nada com esse nome.'}))};li();
   const soma=a.l.reduce((s,x)=>s+(acha('equip',x.n)?.pr||0)*x.q,0),tot=Math.round(soma*(1+a.ds/100));

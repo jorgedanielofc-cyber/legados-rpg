@@ -62,6 +62,8 @@ dialog{border:0;border-radius:12px;background:var(--papel);color:var(--tinta);pa
 .dia{grid-template-columns:minmax(0,1fr);gap:8px;padding-bottom:24px}.dia::before{display:none}.mar{position:absolute;width:46px;height:50px}.mar b{font-size:22px}.mar span{font-size:12.500px}.cor>header{padding-left:58px;min-height:50px}.mio{padding:4px 14px 15px}.leia{padding:12px 14px 5px}.leia p{font-size:19px}.cab1 b{font-size:22px}
 .cens>div{grid-template-columns:42px minmax(0,1fr)}.cens>div>.lin{grid-column:2}.pes1 label{grid-template-columns:42px minmax(0,1fr) 58px;padding-block:5px}.pes1 input{grid-column:2/-1;grid-row:2}.rum>div:first-child{flex-basis:100%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* nome comprido sem espaço quebra em vez de vazar */
+b,p,small,summary,h2,dialog h3,.fraca,.sub{overflow-wrap:anywhere}td b,td p{overflow-wrap:break-word}
 </style>
 <style id="cssb">
 .bl{background:#fffefa;color:#1b1816;border-top:6px solid #1b1816;border-bottom:6px solid #1b1816;overflow:clip}

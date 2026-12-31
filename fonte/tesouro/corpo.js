@@ -4,7 +4,7 @@ const bt=(txt,cls,onclick,p={})=>h('button',{type:'button',className:cls,textCon
 const N=(v,d=0,a=-99999,b=9999999)=>{const n=parseInt(v,10);return Number.isFinite(n)?Math.max(a,Math.min(b,n)):d},str=(v,n=80)=>typeof v==='string'?v.slice(0,n):typeof v==='number'?String(v):'',vet=v=>Array.isArray(v)?v:[],obj=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};
 const din=n=>n.toLocaleString('pt-BR').replace('-','−'),plural=(n,a,b)=>`${din(n)} ${n===1?a:b}`,limpa=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const R=Math.random,rnd=(a,b)=>a+Math.floor(R()*(b-a+1)),um=l=>l[Math.floor(R()*l.length)],arr=n=>n>=60?Math.round(n/5)*5:Math.max(1,Math.round(n));
-function pesado(o){const l=Object.entries(o).filter(x=>x[1]>0);let s=R()*l.reduce((a,x)=>a+x[1],0);for(const[k,v]of l)if((s-=v)<=0)return k;return l[l.length-1]?.[0]}
+function pesado(o){const l=Object.entries(o).filter(x=>x[1]>0);let s=R()*l.reduce((a,x)=>a+x[1],0);for(const[k,v]of l)if((s-=v)<=0)return k;return l[l.length-1]?.[0]||"val"}
 
 /* livros */
 let D=[];const ACH={},acha=(c,n)=>ACH[c+'|'+n],todos=c=>D.filter(x=>x.c===c),legivel=x=>x;
@@ -88,7 +88,7 @@ function sugere(){muda(()=>{const t=S.t,tot=Object.fromEntries(S.her.map(p=>[p.i
 /* ===== janelas ===== */
 function janela(tit,...k){const J=$('dlg');J.replaceChildren(h('div',{className:'dtop'},h('h2',{id:'dlgt',textContent:tit}),bt('Fechar','fino',()=>J.close(),{'data-k':'fecha'})),h('div',{className:'pilha'},...k));if(!J.open)J.showModal();J.scrollTop=0}
 const fecha=()=>$('dlg').close();$('dlg').addEventListener('click',e=>{if(e.target===$('dlg')){const r=$('dlg').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)fecha()}});
-let tR;function recado(t,acao){const r=$('recado');($('dlg').open?$('dlg'):document.body).append(r);r.replaceChildren(h('span',{textContent:t}),...(acao?[bt('Desfazer','fino',()=>{r.hidden=true;desfaz()})]:[]));r.hidden=false;clearTimeout(tR);tR=setTimeout(()=>r.hidden=true,acao?7000:3600)}
+let tR;const rEl=$('recado');function recado(t,acao){const r=rEl;($('dlg').open?$('dlg'):document.body).append(r);r.replaceChildren(h('span',{textContent:t}),...(acao?[bt('Desfazer','fino',()=>{r.hidden=true;desfaz()})]:[]));r.hidden=false;clearTimeout(tR);tR=setTimeout(()=>r.hidden=true,acao?7000:3600)}
 function certeza(b,f){let t;b.onclick=()=>{if(b.classList.contains('certeza')){clearTimeout(t);return f()}const x=b.textContent;b.classList.add('certeza');b.textContent='Tem certeza?';t=setTimeout(()=>{b.classList.remove('certeza');b.textContent=x},3000)};return b}
 const campo=(rot,el)=>h('label',{className:'campo'},rot,el),numero=(v,p={})=>h('input',{type:'number',inputMode:'numeric',value:v??'',onfocus(){this.select()},...p}),linha=(v,p={})=>h('input',{value:v??'',maxLength:120,autocomplete:'off',...p}),area=(v,r,p={})=>h('textarea',{value:v||'',rows:r,maxLength:4000,...p});
 const escolhe=(l,v,f,p={})=>h('select',{onchange(e){f(e.target.value)},...p},...l.map(([a,b])=>h('option',{value:a,textContent:b,selected:String(a)===String(v)}))),marca=(t,v,f,p={})=>h('label',{className:'ch'},h('input',{type:'checkbox',checked:!!v,onchange(e){f(e.target.checked)},...p}),h('span',{textContent:t}));
