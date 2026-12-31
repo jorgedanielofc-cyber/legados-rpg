@@ -64,6 +64,7 @@ function escolhas(p){
  const c=acha('classe',p.classe),r=acha('raca',p.raca),o=acha('origem',p.origem),l=[...escolhasRaca(r)];
  if(c)l.push(...(CHOC[bn(c)]?.(c,p.niv)||[]).filter(x=>x.q>0).map(x=>({...x,k:'c:'+c.n+':'+x.k,de:c.n})));
  const irr=vagas(p).filter(v=>/:Irradiação$/.test(naVaga(p,v))).length;if(irr)l.push({k:'c:irradiacao',t:'Irradiação, resultados',q:2*irr,fx:1,de:'Irradiação',l:opcoes(L0.find(x=>x.n==='Feiticeiro')?.po.find(x=>x.n==='Irradiação')?.d||'').map(x=>({n:'Deturpação '+x.n,d:x.d}))});
+ const poP=(k,n)=>opcoes(L0.find(x=>x.c==='classe'&&x.n===k)?.po.find(x=>x.n===n)?.d||'');if(vagas(p).some(v=>/:Herança Desperta$/.test(naVaga(p,v))))l.push({k:'c:heranca',t:'Herança Desperta, origem do sangue',q:1,de:'Herança Desperta',l:poP('Feiticeiro','Herança Desperta')});if(vagas(p).some(v=>/:Engenharia Adaptativa$/.test(naVaga(p,v))))l.push({k:'c:adaptativa',t:'Engenharia Adaptativa, modificação do Autômato',q:1,de:'Engenharia Adaptativa',l:poP('Engenheiro','Engenharia Adaptativa')});
  if(o&&/\(conforme|a sua escolha/.test(o.ti||''))l.push({k:'o:'+o.n+':oficio',t:/conforme/.test(o.ti)?'Kit de Artesão da sua guilda':'Especialidade do Kit de Artesão',q:1,livre:/conforme/.test(o.ti)?'Alquimia, Ferraria, Culinária…':'Costura, Carpintaria, Joalheria…',de:o.n});
  return l}
 
@@ -200,6 +201,8 @@ const FIS=['Concussivo','Cortante','Perfurante'],MODELO={
  familiar:{t:'Familiar do Bruxo',at:['for','agi','vig'],pts:6,tams:['Minúsculo'],tip:'Bestial',cr:'Druida',h:[2,5,10,15,20]},
  invoc:{t:'Invocação',at:['for','agi','vig','men'],pts:8,tams:['Minúsculo','Pequeno','Médio','Grande'],tip:'Elemental',cr:'Invocador',h:[2,5,10,15,20]},
  automato:{t:'Autômato do Engenheiro',fixo:{for:3,agi:1,vig:4,int:1,men:0,car:-2},tams:['Grande'],tip:'Artificial'},
+ drone:{t:'Drone Autômato do Engenheiro',tams:['Pequeno'],tip:'Artificial'},
+ torreta:{t:'Torreta de Campo do Engenheiro',fixo:{for:0,agi:4,vig:2,int:-3,men:0,car:-3},tams:['Pequeno'],tip:'Artificial'},
  corcel:{t:'Corcel do Cavaleiro',tams:['Grande'],tip:'Bestial'},
  morto:{t:'Morto-vivo reanimado',fixo:{for:2,agi:0,vig:2,int:-3,men:-2,car:-3},tams:['Pequeno','Médio','Grande'],tip:'Morta-Viva'},
  livre:{t:'Criatura livre, tudo à mão',at:['for','agi','vig','int','men','car'],tams:['Minúsculo','Pequeno','Médio','Grande','Enorme','Colossal']}};
@@ -211,12 +214,14 @@ function criatura(p,c,x){
  if(x.t==='besta'||x.t==='familiar'){pv=8+2*n+c.a.men+6*a.vig+(tem('Vigor Selvagem')?10:0)+(nm.has('Ligação Animal')?20:0);if(x.t==='familiar')pv=Math.floor(pv/2);def=10+c.a.men+a.agi+(tem('Cascudo')?2:0);desl=`${12+ex+(tem('Veloz')?4:0)} metros, para dividir`;at=lu+(tem('Besta Mágica')?Math.max(c.a.men,a[ak]):a[ak]);dano=dd(1+faixas(n,6,12,18),ak==='for'?10:8,a[ak])}
  else if(x.t==='invoc'){pv=10+2*n+8*a.vig+(tem('Vigor Mágico')?12:0)-(tem('Vácuo de Mana')?10:0);def=10+arc+a.agi+(tem('Defensivo')?2:0)+(nm.has('Barreira Arcana')?2:0);desl=`${12+ex+(tem('Veloz')?8:0)} metros, para dividir`;const k=x.lg?(x.ak==='men'||!x.ak&&a.men>a.agi?'men':'agi'):ak;at=arc+a[k];dano=dd(1+faixas(n,5,10,15,20)+(tem('Atacante Poderoso')?1:0),x.lg?6:k==='for'?10:8,a[k])}
  else if(x.t==='automato'){pv=12+6*n+(nm.has('Energização')?10:0);def=14+arc+(nm.has('Energização')?2:0);at=lu+a.for;dano=dd(1,8,a.for);dano=''}
+ else if(x.t==='drone'){pv=5+2*n;def=12+arc;desl='12 metros de voo';at=null}
+ else if(x.t==='torreta'){pv=5+3*n;def=12+arc;desl='Não se move';at=arc+a.agi;dano=`1d6 Perfurante + ${1+faixas(n,6,12,18)}d6 Elétrico`}
  else if(x.t==='corcel'){pv=20+4*n+4*c.a.vig+(nm.has('Corcel Veterano')?2*n:0);def=10+c.a.vig+(nm.has('Corcel Veterano')?1:0);desl='14 metros';at=c.per.Luta.v;dano=dd(1+faixas(n,6,12,18),10,c.a.for)}
  else if(x.t==='morto'){pv=10+5*x.nv+(nm.has('Ossos Reforçados')?2*n:0);def=10+arc+(nm.has('Ossos Reforçados')?1:0);at=c.per.Arcanismo.v;dano=dd(1+faixas(n,5,10,15,20),8,2)}
- r.auto={pv:String(pv),def:String(def),at:sin(at),dano,desl};for(const k in r.auto)r[k]=x.fx[k]||r.auto[k];if(x.des&&!x.fx.desl)r.desl=x.des;
+ r.auto={pv:String(pv),def:String(def),at:at==null?'':sin(at),dano,desl};for(const k in r.auto)r[k]=x.fx[k]||r.auto[k];if(x.des&&!x.fx.desl)r.desl=x.des;
  r.pts=M.pts?M.at.reduce((s,k)=>s+(x.a[k]||0),0):0;r.hq=M.h?M.h[0]+faixas(n,...M.h.slice(1)):0;return r}
 /* criaturas que a classe e os poderes pedem */
-function crEspera(p,c){const l=[],b=bn(c.cl),n=p.niv;if(b==='Druida')l.push(['besta','Animal sintonizado',1+Math.floor((n-1)/2)]);if(b==='Invocador')l.push(['invoc','Invocação',2+Math.floor((n-1)/2)]);if(b==='Cavaleiro')l.push(['corcel','Corcel',1]);if(c.nm.has('Companheiro Animal'))l.push(['besta','Companheiro Animal',1]);if(c.nm.has('Familiar'))l.push(['familiar','Familiar',1]);if(c.nm.has('Autômato')&&b==='Engenheiro')l.push(['automato','Autômato',1]);const j={};for(const[t,m,q]of l){j[t]??={t,m,q:0};j[t].q+=q}return Object.values(j)}
+function crEspera(p,c){const l=[],b=bn(c.cl),n=p.niv;if(b==='Druida')l.push(['besta','Animal sintonizado',1+Math.floor((n-1)/2)]);if(b==='Invocador')l.push(['invoc','Invocação',2+Math.floor((n-1)/2)]);if(b==='Cavaleiro')l.push(['corcel','Corcel',1]);if(c.nm.has('Companheiro Animal'))l.push(['besta','Companheiro Animal',1]);if(c.nm.has('Familiar'))l.push(['familiar','Familiar',1]);if(c.nm.has('Autômato')&&b==='Engenheiro')l.push(['automato','Autômato',1]);if(c.nm.has('Drone Autômato'))l.push(['drone','Drone Autômato',1]);if(c.nm.has('Torreta de Campo'))l.push(['torreta','Torreta de Campo',1]);const j={};for(const[t,m,q]of l){j[t]??={t,m,q:0};j[t].q+=q}return Object.values(j)}
 
 /* o que ainda falta decidir */
 function pendencias(p,c){
