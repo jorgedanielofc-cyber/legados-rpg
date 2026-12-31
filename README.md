@@ -9,6 +9,7 @@ Ferramentas de mesa para Legados RPG e o mundo de Choisi.
 - [Forja de Inimigos](forja/): Crie monstros, chefes e NPCs em segundos, veja o perigo do encontro e mande tudo para o Painel.
 - [Escudo do Mestre](escudo/): As regras e tabelas dos livros a um toque, para achar no meio da sessão.
 - [Encontros de Estrada](estrada/): Escolha a viagem e sorteie o que acontece em cada dia: gente, achados, lugares, perigos, magia, lojas e lutas.
+- [Calendário de Choisi](calendario/): Os meses, as estações e as duas luas, com o que aconteceu em cada dia das campanhas.
 - [Mapa de Choisi](mapa/): Toque em um lugar para ler a história, trace viagens e esconda o que os jogadores não descobriram.
 
 Cada ferramenta guarda os dados no navegador de quem usa. Só a Campanha envia dados, criptografados com a chave da sala, por servidores MQTT públicos.

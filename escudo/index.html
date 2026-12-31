@@ -162,7 +162,7 @@ const TEMAS={luas:['Duas Luas','#17132b','#f2e9d3','#2c4f86','#dcb35f'],taverna:
 const CORES=['#2c4f86','#9c2f33','#2b6a45','#8a5a12','#5d3f92','#22636b'];
 const folha=(n,...k)=>({id:id(),n,cartas:k.map(x=>typeof x==='string'?{id:id(),k:x,a:{}}:{id:id(),a:{},...x})});
 const FOLHAS=()=>[folha('Na mesa','grupo','dts','elenco','ameaca','dados','notas'),folha('Combate','acoes','condicoes','ataque','morte','danos','chefes','terreno','queda','moral'),folha('Perícias','pericias','social','saber','especiais','estendido'),folha('Viagem','viagem','busca','calendario','descanso','biomas','luz'),folha('Comércio','loja','estoque','criar','minerar'),folha('Improviso','npc','nomes','taverna','boato','estrada','tesouro','deuruim')];
-const escudoNovo=(p={})=>{const fs=FOLHAS();return{id:id(),n:'Escudo novo',tema:'luas',cores:['#17132b','#f2e9d3','#2c4f86'],niv:1,folhas:fs,folha:fs[0].id,data:{d:1,m:1,a:24,sem:1,ff:0,fe:0},grupo:[],em:Date.now(),...p}};
+const escudoNovo=(p={})=>{const fs=FOLHAS();return{id:id(),n:'Escudo novo',tema:'luas',cores:['#17132b','#f2e9d3','#2c4f86'],niv:1,folhas:fs,folha:fs[0].id,data:{d:1,m:1,a:24,sem:2,ff:0,fe:3},grupo:[],em:Date.now(),...p}};
 function inicial(){return escudoNovo({id:'espetaculo',n:'Meu escudo',niv:1,em:0,novo:true})}
 let S={escudos:[inicial()],atual:'espetaculo',apagados:{}},arrumando=false,volta=[];
 const E=()=>S.escudos.find(e=>e.id===S.atual)||S.escudos[0],F=()=>{const e=E();return e.folhas.find(f=>f.id===e.folha)||e.folhas[0]};
@@ -274,6 +274,8 @@ function ceu(){
   h('div',{className:'lin',style:'flex-wrap:nowrap;gap:2px'},ico('ante','Voltar um dia',()=>passaDia(-1),{style:'color:inherit'}),h('button',{type:'button',className:'luas',title:'Abrir o calendário',onclick:janelaData},h('span',{className:'lua'},luaF(t.ff,19),h('span',{textContent:FASE[t.fF]})),h('span',{className:'lua'},luaE(t.fe,25),h('span',{textContent:FASE[t.fE]})),h('span',{style:'position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)',textContent:`Flamyra ${FASE[t.fF]}, Eudora ${FASE[t.fE]}. Abrir o calendário`})),ico('prox','Passar um dia',()=>passaDia(1),{style:'color:inherit'})));
  $('nivel').replaceChildren(h('span',{},'Nível',h('i',{textContent:' do grupo'})),bt('−','bt',()=>nivel(e.niv-1),{'aria-label':'Diminuir nível',disabled:e.niv<2}),h('b',{textContent:e.niv}),bt('+','bt',()=>nivel(e.niv+1),{'aria-label':'Aumentar nível'}),h('span',{style:'padding-right:9px',title:'Dificuldade de Teste de Progresso: metade do nível, arredondada para cima',textContent:'DTP '+DTP()}))}
 function nivel(n){antes();E().niv=Math.max(1,Math.min(99,n));salva();ceu();refaz()}
+/* o hoje do Calendário do site: o que a pessoa mudou nele ou, sem mudança, o que está publicado */
+async function doCalendario(){let c=null;try{const g=JSON.parse(localStorage.getItem('legados-calendario'));c=g?.cals?.find(y=>y.id===g.atual)}catch{}if(!c)try{c=(await(await fetch('../calendario/dados.json')).json()).cal}catch{}const t=c?.hoje;return t&&t.a>0&&t.m>0&&t.m<=12&&t.d>0&&t.d<=30?t:null}
 function janelaData(){
  const e=E(),t=tempo(),x=e.data,muda=f=>v=>{antes();f(v);salva();ceu();refaz('calendario','viagem','busca');janelaData()};
  const cal=[...SEM.map(s=>h('span',{textContent:s[0],title:s[1]}))],ini=tempo({...x,d:1}).sem;for(let i=0;i<ini;i++)cal.push(h('span'));
@@ -281,7 +283,7 @@ function janelaData(){
  janela('Calendário',h('div',{className:'campos'},campo('Dia',numero(x.d,{min:1,max:30,onchange:v=>muda(()=>{x.d=N(v.target.value,x.d,1,30)})()})),campo('Mês',escolhe(MES.map((m,i)=>[i+1,m]),x.m,muda(v=>{x.m=+v}))),campo('Ano da Era VI',numero(x.a,{min:1,onchange:v=>muda(()=>{x.a=N(v.target.value,x.a,1)})()}))),
   h('div',{className:'cal'},...cal),h('p',{className:'fraca',textContent:'Bolinha cheia: lua cheia. Bolinha vazada: lua nova. Vermelha é Flamyra, azul é Eudora. Borda dourada: data importante.'}),
   h('div',{className:'res'},h('p',{},h('b',{textContent:`${SEM[t.sem][0]}, dia de ${SEM[t.sem][1]}. `}),SEM[t.sem][2]),t.festa?h('p',{},h('b',{textContent:t.festa[0]+'. '}),t.festa[1]):''),
-  h('h3',{textContent:'Acertar com a sua mesa'}),h('p',{className:'fraca',textContent:'O livro diz quanto duram os ciclos, mas não em que dia cada um começa. Se na sua campanha for diferente, acerte aqui.'}),
+  h('div',{className:'lin'},bt('Usar o hoje do Calendário','fino',async()=>{const c=await doCalendario();if(!c)return recado('Não consegui ler o Calendário. Verifique a internet.');muda(()=>{Object.assign(x,{a:c.a,m:c.m,d:c.d,sem:2,ff:0,fe:3})})();recado(`Hoje é ${c.d} do ${MES[c.m-1]}, como no Calendário.`)}),h('a',{href:'../calendario/',textContent:'Abrir o Calendário'})),h('h3',{textContent:'Acertar com a sua mesa'}),h('p',{className:'fraca',textContent:'O livro diz quanto duram os ciclos, mas não em que dia cada um começa. Se na sua campanha for diferente, acerte aqui.'}),
   h('div',{className:'campos'},campo('Hoje é',escolhe(SEM.map((s,i)=>[i,s[0]]),t.sem,muda(v=>{x.sem=mod(x.sem+(+v)-t.sem,7)}))),campo('Flamyra hoje',escolhe(FASE.map((f,i)=>[i,f]),t.fF,muda(v=>{x.ff=mod(x.ff+(+v)*3+1-t.ff,12)}))),campo('Eudora hoje',escolhe(FASE.map((f,i)=>[i,f]),t.fE,muda(v=>{x.fe=mod(x.fe+(+v)*9+4-t.fe,36)})))))}
 
 /* ---------- peças das cartas ---------- */
