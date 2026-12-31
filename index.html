@@ -19,6 +19,7 @@ h2{font-size:32px;padding-bottom:10px;border-bottom:2.5px solid var(--tinta)}ul{
 a{display:grid;grid-template-columns:76px minmax(0,1fr);gap:18px;align-items:center;padding:16px 8px;color:inherit;text-decoration:none}a:hover{background:#e9d6ab}a:focus-visible{outline:3px solid #a8480c;outline-offset:-3px}
 b{display:block;font:400 27px/1.15 var(--fell);margin-bottom:3px}a span span{display:block;line-height:1.35}img{display:block}
 .hora{position:absolute;top:14px;left:16px;display:flex;align-items:center;gap:9px;min-height:44px;margin:0;padding:3px 14px 3px 7px;border:1.5px solid #f4e7c9;border-radius:22px;background:#1d1712;color:#f4e7c9;font:400 23px/1 var(--fell);font-variant-numeric:tabular-nums;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}.hora svg{display:block}
+.vulto{position:fixed;inset:0;z-index:9;display:grid;place-items:center;padding:28px;background:var(--papel);color:var(--tinta);text-align:center;font:italic 400 clamp(26px,5.4vw,46px)/1.25 var(--fell);text-wrap:balance;pointer-events:none;opacity:0;animation:vulto 1.15s linear}.vulto span{max-width:19em}@keyframes vulto{0%{opacity:0}10%,72%{opacity:.97}100%{opacity:0}}
 main .junto{grid-column:1/-1}
 footer{width:min(1080px,100% - 36px);margin:0 auto;padding:18px 0 40px;border-top:1px solid var(--traco);color:var(--fraca)}footer p{margin:0 0 6px;max-width:66ch}
 </style>
@@ -43,6 +44,7 @@ html.escuro img{filter:none}
 <footer><p>O que você cria fica guardado no seu navegador. Só a Campanha manda dados para a sua mesa, sempre criptografados. Salve em arquivo o que não quiser perder.</p><p>Legados RPG, Choisi, textos e mapa: todos os direitos reservados ao autor.</p></footer>
 <script>(()=>{const b=document.querySelector('.hora'),v=b.lastElementChild,p=b.querySelectorAll('path');
 const anda=()=>{const d=new Date,h=d.getHours(),m=d.getMinutes(),s=d.getSeconds(),x=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');if(v.textContent!==x){v.textContent=x;b.setAttribute('aria-label','Agora são '+x)}[(h%12+m/60)*30,(m+s/60)*6,s*6].forEach((a,i)=>p[i+1].setAttribute('transform',`rotate(${a} 20 20)`));setTimeout(anda,1010-d.getMilliseconds())};anda();
+document.querySelector('.tema').addEventListener('click',()=>{document.querySelector('.vulto')?.remove();const v=document.createElement('div'),f=document.createElement('span');v.className='vulto';f.textContent='Quem tem pressa de entrar nunca repara em quem está na porta.';v.append(f);document.body.append(v);setTimeout(()=>v.remove(),1150)});
 let n=0,t=0,mod;const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const treme=(e,f,g,ms)=>{const q=[];for(let i=0;i<9;i++){const k=(1-i/9)*(i%2?1:-1);q.push({transform:`translate(${f*k}px,${f*k*(i%3-1)*.6}px) rotate(${g*k}deg)`})}q.push({transform:'none'});e.animate(q,{duration:ms})};
 b.onclick=async()=>{n++;clearTimeout(t);t=setTimeout(()=>n=0,15000);mod||=import('./relogio.js').catch(()=>(mod=null));const k=n;mod.then(m=>m&&k<8&&m.toque(k));
