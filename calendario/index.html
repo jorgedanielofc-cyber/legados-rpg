@@ -225,8 +225,8 @@ function recebe(c,doArq){const v=S.cals.find(y=>y.id===c.id),poe=()=>{fecha();mu
 
 async function comeca(){
  try{const r=await fetch('dados.json');if(!r.ok)throw 0;BASE=certo((await r.json()).cal)}catch{$('app').replaceChildren(h('p',{style:'padding:40px 0',textContent:'Não consegui abrir o calendário. Verifique a internet e recarregue a página.'}));return}
- let g=null;try{g=JSON.parse(localStorage.getItem(LS))}catch{}
- S.cals=vet(g?.cals).slice(0,40).map(c=>{const r=certo(c);if(c?.link)r.link=true;return r});if(!S.cals.some(c=>c.id==='choisi'))S.cals.unshift(copia(BASE));S.atual=S.cals.some(c=>c.id===g?.atual)?g.atual:'choisi';S.off=vet(g?.off).map(x=>str(x,60));V.a=C().hoje.a;V.m=C().hoje.m;desenha();
+ const le=()=>{let g=null;try{g=JSON.parse(localStorage.getItem(LS))}catch{}
+ S.cals=vet(g?.cals).slice(0,40).map(c=>{const r=certo(c);if(c?.link)r.link=true;return r});if(!S.cals.some(c=>c.id==='choisi'))S.cals.unshift(copia(BASE));S.atual=S.cals.some(c=>c.id===g?.atual)?g.atual:'choisi';S.off=vet(g?.off).map(x=>str(x,60));V.a=C().hoje.a;V.m=C().hoje.m;desenha()};le();addEventListener('storage',e=>{if(e.key===LS&&e.newValue&&!jan)le()});
  $('bLink').onclick=copiaLink;$('bMais').onclick=ajustes;$('bMais').dataset.k='aj';
  const l=async()=>{const m=location.hash.match(/^#c=([\w-]+)$/);if(!m)return;history.replaceState(null,'',location.pathname+location.search);try{recebe(await leLink(m[1]))}catch{recado('Este link veio incompleto. Peça para mandarem de novo.')}};addEventListener('hashchange',l);l();
  addEventListener('keydown',e=>{if(jan||e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName))return;const a={ArrowLeft:'ant',ArrowRight:'pro'}[e.key];if(a){e.preventDefault();document.querySelector(`[data-k=${a}]`)?.click()}})}

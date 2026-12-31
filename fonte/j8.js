@@ -163,7 +163,7 @@ function maisInim(){const a=h('textarea',{className:'codigo',rows:3,placeholder:
 /* o que os jogadores recebem: só quem o Mestre mostra, e quem está escondido vira ??? na ordem */
 function paraMesa(){const V=x=>x&&x.ver!=='nao',c=cp.cfg.cds,inim=cp.inim.filter(x=>V(x)&&!x.fim).map(x=>({id:x.id,n:x.n,cor:x.cor,ver:x.ver,nota:x.nota,tipo:x.tipo==='aliado'?'aliado':'comum',...(x.ver==='num'?{pv:x.pv,pva:x.pva,ba:x.ba}:{pv:20,pva:x.pva<=0?0:Math.max(1,Math.ceil(x.pva/x.pv*20))}),...(x.mo?{mo:[0,0]}:{}),cd:c?cdsI(x).map(y=>({n:y.n,q:y.q})):[]}));
  const l=cp.ini.l.map((x,k)=>{const f=foraO(x)?{f:1}:{},tira={val:x.val,agi:0,j:false,...(x.er?{er:x.er}:{}),...f};if(x.j||x.sq)return{...x,m2:undefined};if(!x.g)return V(inimDe(dono(x.id)))?{...x,...f}:{id:'oc~'+k,n:'???',oc:true,...tira};const g=x.g.filter(y=>V(inimDe(y.id)));return g.length?{...tira,id:'jun~'+k,n:g.length>1?`${base1(g[0].n)} ×${g.length}`:g[0].n,g}:{id:'oc~'+k,n:'???',oc:true,...tira}});
- return{n:cp.n,pub:cp.par.pub,num:cp.cfg.num,fora:Object.keys(cp.fora),inim,ini:{on:cp.ini.on,rod:cp.ini.rod,v:cp.ini.v,l}}}
+ return{n:cp.n,pub:cp.par.pub,num:cp.cfg.num,fora:Object.keys(cp.fora),inim,ini:{on:cp.ini.on,rod:cp.ini.rod,v:cp.ini.v,l},ceu:ceuHoje()}}
 function mandaM(){clearTimeout(tM);tM=setTimeout(()=>{if(mestre()&&rede)pub('m',paraMesa(),true)},200)}
 
 /* ===== o que vem do Gerador de Tesouros: espera cada jogador estar na mesa e cai na bolsa dele ===== */

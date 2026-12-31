@@ -4,10 +4,12 @@ F=os.path.dirname(os.path.abspath(__file__))+'/'; R=F+'../'
 L=lambda n:open(F+n).read()
 JS=['j1','j2','n1','n2','n3','recorte','icones','j3','j5','j6','j9','legado']
 def faz(k,js,css,antes=''):
-    s=L(k+'-cabeca.html')+'<style>\n'+css+'</style>\n<style id="cel">\n'+L('cel.css')+'</style>\n<style id="cssf">\n'+L('folha.css')+'</style>\n'+L(k+'-corpo.html')+antes+'<script>\n'+''.join(L(x+'.js') for x in js)+'</script>\n'+L(k+'-fim.html')
+    s=L(k+'-cabeca.html')+'<style>\n'+css+'</style>\n<style id="cel">\n'+L('cel.css')+'</style>\n<style id="cssf">\n'+L('folha.css')+'</style>\n'+L(k+'-corpo.html')+antes+'<script>\n'+''.join(L(x+'.js') for x in js).replace('/*CEU*/',CEU if 'ceu' in js else '')+'</script>\n'+L(k+'-fim.html')
     open(R+k+'/index.html','w').write(s.rstrip('\n')+'\n')
 faz('criador',JS+['j4'],L('ficha.css')+L('novo.css'))
-faz('campanha',JS+['j7','j8','j10','j4'],L('ficha.css')+L('novo.css')+L('camp.css'),'<script>window.CAMP=1</script>\n')
+# o céu da Campanha usa as contas do próprio Calendário
+_c=open(R+'calendario/index.html').read(); CEU=_c[_c.index('/* ---------- conferência'):_c.index('const dataTx=')]
+faz('campanha',JS+['j7','j8','j10','ceu','j4'],L('ficha.css')+L('novo.css')+L('camp.css'),'<script>window.CAMP=1</script>\n')
 
 # ===== o Gerador de Tesouros usa os mesmos desenhos e as mesmas melhorias da ficha =====
 n3=L('n3.js'); ml=n3[n3.index('const PRML'):n3.index('const mls=')]
