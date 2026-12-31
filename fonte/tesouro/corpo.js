@@ -9,7 +9,7 @@ function pesado(o){const l=Object.entries(o).filter(x=>x[1]>0);let s=R()*l.reduc
 /* livros */
 let D=[];const ACH={},acha=(c,n)=>ACH[c+'|'+n],todos=c=>D.filter(x=>x.c===c),legivel=x=>x;
 const EQ=()=>D.filter(x=>x.c==='equip'&&x.pr>0&&(S.cfg.ch||x.l!=='CH'));
-const CAT={arma:x=>x.g==='Arma'&&!/^Munição/.test(x.n),armad:x=>x.g==='Armadura ou escudo',vest:x=>x.g==='Vestimenta'&&x.n!=='Veste Comum',av:x=>(x.g==='Item de aventura'||/^Munição/.test(x.n))&&x.n!=='Páginas Arcanas',poc:x=>x.g==='Poção',eli:x=>x.g==='Elixir',foco:x=>x.g==='Foco',kit:x=>x.g==='Kit',ani:x=>x.g==='Animal',vei:x=>x.g==='Veículo',pist:x=>x.g==='Arma de pistoleiro'};
+const CAT={arma:x=>x.g==='Arma'&&!/^Munição/.test(x.n),armad:x=>x.g==='Armadura ou escudo',vest:x=>x.g==='Vestimenta'&&x.n!=='Veste Comum',av:x=>(x.g==='Item de aventura'||x.g2==='Item de aventura'||/^Munição/.test(x.n))&&x.n!=='Páginas Arcanas',poc:x=>x.g==='Poção',eli:x=>x.g==='Elixir',foco:x=>x.g==='Foco',kit:x=>x.g==='Kit',ani:x=>x.g==='Animal',vei:x=>x.g==='Veículo',pist:x=>x.g==='Arma de pistoleiro'};
 const TAM=[['mig','Migalhas',.03,[1,2]],['peq','Pequeno',.1,[2,3]],['nor','Normal',.25,[3,5]],['gra','Grande',.5,[5,7]],['che','De chefe',1,[7,10]]],tamDe=k=>TAM.find(x=>x[0]===k)||TAM[2];
 const CFG={or:'bau',esp:'Simples',tam:'nor',niv:3,q:5,riq:100,ml:true,mat:true,cur:true,tri:true,frag:false,per:true,gan:true,ch:true};
 
