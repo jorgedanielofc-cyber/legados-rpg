@@ -1,7 +1,7 @@
 
 /* ===== tomates: o Mestre dá, o jogador arremessa =====
    O saldo mora com o Mestre. Quem joga manda um pedido fechado para ele; ele confere, desconta e só então acerta o alvo. */
-const certoTom=o=>{o=obj(o);return{on:o.on!==false,gm:!!o.gm,c:N(o.c,5,1,10000),l:chaves(o.l,v=>({q:N(v?.q,0,0,99999),n:str(v?.n,80)}),80),h:vet(o.h).slice(0,80).map(x=>({t:Number(x?.t)||0,n:str(x?.n,80),q:N(x?.q,0,-99999,99999)})),tot:N(o.tot,0,0,9999999)}},
+const certoTom=o=>{o=obj(o);return{v:2,on:o.on!==false,gm:o.v===2?!!o.gm:true,c:N(o.c,5,1,10000),l:chaves(o.l,v=>({q:N(v?.q,0,0,99999),n:str(v?.n,80)}),80),h:vet(o.h).slice(0,80).map(x=>({t:Number(x?.t)||0,n:str(x?.n,80),q:N(x?.q,0,-99999,99999)})),tot:N(o.tot,0,0,9999999)}},
 certoTomJ=o=>{o=obj(o);return{q:N(o.q,0,0,99999),on:!!o.on,gm:!!o.gm}};
 const tomM=()=>cp.tom??=certoTom(),meusT=()=>cp.tomj??=certoTomJ(),reais=c=>(c/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),tomates=n=>plural(n,'tomate','tomates');
 const tomMesa=()=>{const t=tomM();return{on:t.on,gm:t.gm,l:Object.fromEntries(Object.entries(t.l).map(([k,x])=>[k,x.q]))}};
