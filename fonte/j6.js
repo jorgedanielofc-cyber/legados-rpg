@@ -61,12 +61,12 @@ function segueRegra(x,sim){
  const v=sim?(x.sa||5):0,vale=v===x.sa?null:v;joga((_,q)=>{const poe=e=>{e={...e};if(vale==null)delete e.sg;else e.sg=vale;return e};if(x.i){const i=q.it.find(y=>y.id===x.i);i.ed=poe(i.ed);if(!Object.keys(i.ed).length)delete i.ed}else if(x.k)guardaEd(q,x.k,poe(q.ed[x.k]));else{const i=q.aq.findIndex(y=>y.id===x.aq);if(i>=0)q.aq[i]=poe(q.aq[i])}})}
 const contaAtq=j=>{const t=j.at+j.al;return j.op.semSeg||!j.at?`${plural(t,'ataque','ataques')} neste turno, sem perda.`:j.al?`${plural(t,'ataque','ataques')} neste turno, ${j.al} fora da regra.`:`${plural(t,'ataque','ataques')} neste turno.`};
 function rolaD20(t,junta){
- const p=P(),c=K,j=jg(p),s=situa(p,c,t),v=[...s.v],d=[...s.d];if(junta?.m==='v')v.push('à mão');else if(junta?.m==='d')d.push('à mão');else if(!junta){if(px.m==='v')v.push('à mão');if(px.m==='d')d.push('à mão')}
+ const p=P(),c=K,j=jg(p),s=situa(p,c,t),v=[...s.v],d=[...s.d,...(t.md||[])];if(junta?.m==='v')v.push('à mão');else if(junta?.m==='d')d.push('à mão');else if(!junta){if(px.m==='v')v.push('à mão');if(px.m==='d')d.push('à mão')}
  const modo=v.length&&d.length?'':v.length?'v':d.length?'d':'',r=[junta?.r??sorte(20)];if(modo)r.push(sorte(20));
  const seg=junta?junta.seg:t.atq&&!t.cr&&!j.op.semSeg?{n:j.at,pp:t.sg||t.sa||5,on:t.sg!==0,tn:j.tn}:null;
  const extra=junta?junta.extra:(()=>{const l=[...s.m];if(px.s)l.push(['Bônus da vez',px.s]);if(seg?.on&&seg.n)l.push(parteSeg(seg));return l})();
  let nat=modo==='v'?Math.max(...r):modo==='d'?Math.min(...r):r[0];const real=nat;if(s.az&&nat===20)nat=1;
- const partes=[...(t.partes||[]),...extra],soma=partes.reduce((x,y)=>x+y[1],0),tot=nat+soma,mg=20-(t.mc||0),crit=nat!==1&&(nat===20||!!t.atq&&nat>=mg),falha=nat===1;
+ const partes=[...(t.partes||[]),...extra],soma=partes.reduce((x,y)=>x+y[1],0),tot=nat+soma,mg=20-(t.mc||0),crit=nat!==1&&!t.sc&&(nat===20||!!t.atq&&nat>=mg),falha=nat===1;
  if(!junta){if(t.atq&&!t.cr){semVolta=true;joga(q=>{if(seg&&!seg.on)q.al++;else q.at++},true);semVolta=false}limpaPx()}
  let selo=crit?t.atq?'Acerto crítico':'20 natural, sucesso':falha?s.az&&real===20?'Azarado: o 20 virou 1':t.atq?'Falha crítica':'1 natural, falha':'',ok=null;
  if(t.dt!=null){ok=crit||!falha&&tot>=t.dt;selo=(ok?'Passou':'Não passou')+` na DT ${t.dt}`+(crit?', 20 natural':falha?', 1 natural':'')}
@@ -215,7 +215,7 @@ function cartao(){
  const t=r.t,b=[];if(r.tipo==='d20'){if(t.dano&&!r.falha){const mu=2+(t.xc||0);if(r.crit)b.push(bt(`Dano crítico, dados ×${mu}`,'brasa',()=>rolaDano(t.nd||t.tit,t.dano,{vez:mu,k:t.k,tr:t.tr,cr:t.cr}),{'data-k':'r-dc'}));b.push(bt('Dano',r.crit?'bt':'brasa',()=>rolaDano(t.nd||t.tit,t.dano,{k:t.k,tr:t.tr,cr:t.cr}),{'data-k':'r-d'}));if(!r.crit)b.push(bt('Metade do dano','bt',()=>rolaDano(t.nd||t.tit,t.dano,{meio:true,k:t.k,tr:t.tr,cr:t.cr}),{'data-k':'r-m',title:'Quando o ataque iguala a Defesa'}))}
   if(r.seg?.n)b.push(bt(`${r.seg.on?'Tirar':'Pôr'} o −${r.seg.pp*r.seg.n}`,'bt',()=>guardaSec(r,trocaSeg),{'data-k':'r-seg',title:'Regra dos ataques seguidos'}));
   if(r.dados.length<2&&t.dt==null&&!(situa(P(),K,t).v.length&&situa(P(),K,t).d.length)){b.push(bt('Com vantagem','bt',()=>guardaSec(r,()=>rolaD20(t,{m:'v',r:r.r0,extra:r.extra,seg:r.seg})),{'data-k':'r-v'}),bt('Com desvantagem','bt',()=>guardaSec(r,()=>rolaD20(t,{m:'d',r:r.r0,extra:r.extra,seg:r.seg})),{'data-k':'r-x'}))}}
- for(const[n,f]of r.acoes||[])b.push(bt(n,'brasa',f,{'data-k':'r-'+n}));if(r.tipo==='dano'&&r.cura)b.push(bt('Curar em mim','brasa',()=>cura(r.tot)));if(r.re)b.push(bt('Rolar de novo','bt',r.re,{'data-k':'r-re'}));
+ for(const[n,f]of r.acoes||[])b.push(bt(n,'brasa',f,{'data-k':'r-'+n}));if(r.tipo==='dano'&&r.cura)b.push(bt('Curar em mim','brasa',()=>cura(r.tot)));if(window.CAMP&&mestre()&&r.tipo==='dano'&&!r.cura&&r.tot>0)b.push(bt('Aplicar em…','brasa',()=>variosAlvos(r.tot),{'data-k':'r-ap'}));if(r.re)b.push(bt('Rolar de novo','bt',r.re,{'data-k':'r-re'}));
  const muito=(r.dados?.length||0)>14;
  return h('div',{className:'rol'+(nv?' novo':'')+(r.crit||r.ok===true?' crit':r.falha||r.ok===false?' falha':''),id:'rolou'},h('div',{className:'rtop'},h('h2',{textContent:r.tit}),bt('Fechar','bt rx',()=>{ult=null;desenha()},{'data-k':'r-f'})),
   r.tot!=null||r.dados?h('div',{className:'rlin'},r.tot!=null?h('b',{className:'rtot',textContent:din(r.tot)}):'',r.dados?.length&&!muito?h('div',{className:'dds'},...r.dados.map(d=>h('span',{className:`dd d${[4,6,8,10,12,20,100].includes(d.f)?d.f:'x'}${d.fora?' sai':''}`,'aria-label':`d${d.f}, ${d.v}${d.fora?', descartado':''}`},h('i',{textContent:d.v})))):''):'',

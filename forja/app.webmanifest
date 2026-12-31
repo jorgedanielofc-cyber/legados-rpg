@@ -2,7 +2,7 @@
  "id": "./",
  "name": "Forja de Inimigos",
  "short_name": "Forja de Inimigos",
- "description": "Crie monstros, chefes e NPCs em segundos, veja o perigo do encontro e mande tudo para o Painel.",
+ "description": "Crie monstros, chefes e NPCs em segundos, veja o perigo do encontro e mande tudo para a Campanha.",
  "lang": "pt-BR",
  "start_url": "./",
  "scope": "./",

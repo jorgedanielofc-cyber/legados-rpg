@@ -26,3 +26,14 @@
 .jogo.gm{grid-template-columns:minmax(0,1fr)}.jogo[data-aba=mesa] [data-a~=mesa],.jogo[data-aba=ordem] [data-a~=ordem],.jogo[data-aba=inim] [data-a~=inim]{display:grid}.jogo[data-aba=mesa] .fita{display:none!important}.feed{max-height:none}.jogo:not([data-aba=vida]) .jtopo{display:none}.jogo .jtopo h2{font-size:24px}.jtopo .ret{width:42px;height:42px}
 .tira.jog button{font-size:15.500px}.jogando .cab{padding:7px 0}.cab h1{font-size:23px}.cab .lin{gap:6px}.cab .bt,.cab .brasa{padding-inline:11px}}
 @media(max-width:560px){.cab{gap:4px 10px}.cab .lin{width:100%}.cab .lin>*{flex:1;justify-content:center;text-align:center}.inm .entre{flex-wrap:nowrap}.inm select{max-width:150px}}
+
+/* batalha */
+.f-bat{grid-template-columns:minmax(0,1fr)!important;padding-block:5px!important}.f-bat p{color:var(--fraca);font-size:16px}.f-bat time{font-size:14px;margin-left:7px}
+.ord .nome{border:0;background:none;color:inherit;font:inherit;text-align:left;min-height:44px;padding:0}.ord .nome:hover{text-decoration:underline;text-underline-offset:3px}.ord small{display:block;font-size:15px;font-weight:400;line-height:1.25;overflow-wrap:anywhere}.ord.le li{grid-template-columns:minmax(0,1fr) 44px}.ord.le li>:nth-child(2):last-child{grid-column:auto}
+.agora{display:grid;gap:4px;border-left:5px solid var(--brasa);padding-left:11px}.tempo{min-width:66px;font-variant-numeric:tabular-nums}.tempo.acaba{border-color:var(--ruim);color:var(--ruim)}.fino.tempo.acaba[aria-pressed=true]{background:#a3282c!important;color:#fff!important}
+.inm small{display:block}.inm.vez{background:color-mix(in srgb,var(--brasa) 16%,transparent);border-radius:0 7px 7px 0;padding:10px 9px 10px 11px;border-left-width:8px}.inm .mais{gap:6px}.inm .mais .fino{padding-inline:11px}@media(prefers-reduced-motion:no-preference){.olha{animation:chega 1.4s}}
+.icd{display:flex;flex-wrap:wrap;gap:4px;align-items:center}.icd button{position:relative;min-width:44px;height:44px;border:0;background:none;padding:3px;display:grid;place-items:center;font-weight:700}.icd img{width:36px;height:36px}.icd sup{position:absolute;right:0;bottom:0;top:auto;background:var(--tinta);color:var(--papel);border-radius:9px;font-size:13px;line-height:17px;padding:0 5px;font-weight:800}
+.b-in.ali i{background:#2f7d4c}.alvos .tl .lin{flex-wrap:nowrap}.alvos small{color:var(--fraca)}.cel{display:none!important}
+@media(max-width:1020px){.cel{display:inline-block!important}}
+.ord .vez,.ord .vez small{color:#2a1c02}.ord .vez input,.ord .vez .fino{color:var(--tinta)}.agora .tl,.alvos .tl{margin:0!important;padding-block:5px}
+.hab.pilha{gap:10px}

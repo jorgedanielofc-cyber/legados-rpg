@@ -89,6 +89,7 @@ html.escuro .forte{color:#2b1420}
     <nav class="abas" id="abas" role="tablist" aria-label="Partes do painel"></nav>
   </div>
 </header>
+<aside class="w mudou"><p><b>O Painel agora faz parte da Campanha.</b> Lá ficam a ordem, os turnos, os inimigos, o dano e as condições, junto com as fichas dos jogadores. Para levar os inimigos ou a batalha salva, abra a Campanha neste navegador como Mestre, toque em Pôr inimigos e procure “Do antigo Painel de Combate”.</p><a href="../campanha/">Abrir a Campanha</a></aside>
 <main id="tela" class="w" role="tabpanel"><p>Abrindo a tenda…</p></main>
 <p id="voz" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
 <dialog id="dlg" aria-labelledby="dlgt"></dialog>
@@ -198,6 +199,7 @@ dialog :focus-visible{outline-color:#1b0d1f;box-shadow:none}
 #recado{position:fixed;left:50%;bottom:22px;translate:-50% 0;z-index:50;background:#fff3d2;color:#2b1420;border:3px solid var(--ouro);border-radius:10px;padding:10px 18px;font-weight:700;max-width:min(520px,100vw - 32px);text-align:center}
 .temas{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}.temas button{padding:0;overflow:hidden;border:3px solid var(--risco);background:var(--papel3);color:var(--tinta);font-weight:700}.temas button[aria-pressed=true]{border-color:var(--c1);outline:2px solid var(--c1)}
 .temas i{display:block;height:30px}
+.mudou{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-block:16px}.mudou p{flex:1 1 320px;margin:0;background:#fff3d2;color:#2b1420;border-left:8px solid #c98a12;border-radius:8px;padding:12px 16px}.mudou a{display:inline-grid;place-items:center;min-height:48px;padding:0 20px;border-radius:8px;background:#f0b545;color:#2a1c02;font-weight:800;text-decoration:none}
 </style>
 <script>
 'use strict';

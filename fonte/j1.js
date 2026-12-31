@@ -97,7 +97,7 @@ let semVolta=false;const umPasso=f=>{antes();semVolta=true;try{f()}finally{semVo
 function antes(){if(semVolta)return;volta.push(estado());if(volta.length>30)volta.shift()}
 function muda(f,sem){antes();f(P());salva();if(!sem)desenha()}
 function desfaz(){while(volta.length){const[i,f]=JSON.parse(volta.pop()),k=S.fichas.findIndex(x=>x.id===i);if(k<0||i!==S.atual)continue;S.fichas[k]=f;salva();desenha();return recado('Desfeito.')}recado('Nada para desfazer.')}
-let tR;const rEl=$('recado');function recado(t,acao){const r=rEl;($('dlg').open?$('dlg'):document.body).append(r);r.replaceChildren(h('span',{textContent:t+' '}),...(acao?[bt('Desfazer','fino',()=>{r.hidden=true;desfaz()})]:[]));r.hidden=false;clearTimeout(tR);tR=setTimeout(()=>r.hidden=true,acao?7000:3600)}
+let tR;const rEl=$('recado');function recado(t,acao){const r=rEl;($('dlg').open?$('dlg'):document.body).append(r);r.replaceChildren(h('span',{textContent:t+' '}),...(acao?[bt('Desfazer','fino',()=>{r.hidden=true;typeof acao==='function'?acao():desfaz()})]:[]));r.hidden=false;clearTimeout(tR);tR=setTimeout(()=>r.hidden=true,acao?7000:3600)}
 
 /* texto das regras, sempre como texto e nunca como código */
 function texto(t){return String(t||'').split('\n').filter(Boolean).map(l=>{if(l.startsWith('# '))return h('h4',{className:'tit4'},...fmtIn(l.slice(2)));const s=/^[→➤•]/.test(l);if(s)l=l.slice(1).trim();const m=!temFmt(l)&&l.match(/^((?:\(Passiva\) )?[^:.]{2,64}(?:\([^)]*\))?[:.])\s+(.*)$/s);return s&&m?h('p',{className:'sub'},h('b',{textContent:m[1]+' '}),m[2]):h('p',{className:s?'sub':''},...fmtIn(l))})}

@@ -7,7 +7,7 @@ def faz(k,js,css,antes=''):
     s=L(k+'-cabeca.html')+'<style>\n'+css+'</style>\n<style id="cel">\n'+L('cel.css')+'</style>\n<style id="cssf">\n'+L('folha.css')+'</style>\n'+L(k+'-corpo.html')+antes+'<script>\n'+''.join(L(x+'.js') for x in js)+'</script>\n'+L(k+'-fim.html')
     open(R+k+'/index.html','w').write(s.rstrip('\n')+'\n')
 faz('criador',JS+['j4'],L('ficha.css')+L('novo.css'))
-faz('campanha',JS+['j7','j4'],L('ficha.css')+L('novo.css')+L('camp.css'),'<script>window.CAMP=1</script>\n')
+faz('campanha',JS+['j7','j8','j4'],L('ficha.css')+L('novo.css')+L('camp.css'),'<script>window.CAMP=1</script>\n')
 
 # ===== em todas as páginas: o modo escuro, com a mesma escolha para o site inteiro =====
 import re
