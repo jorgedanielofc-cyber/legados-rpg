@@ -45,7 +45,7 @@ html.escuro img{filter:none}
 const anda=()=>{const d=new Date,h=d.getHours(),m=d.getMinutes(),s=d.getSeconds(),x=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');if(v.textContent!==x){v.textContent=x;b.setAttribute('aria-label','Agora são '+x)}[(h%12+m/60)*30,(m+s/60)*6,s*6].forEach((a,i)=>p[i+1].setAttribute('transform',`rotate(${a} 20 20)`));setTimeout(anda,1010-d.getMilliseconds())};anda();
 let n=0,t=0,mod;const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const treme=(e,f,g,ms)=>{const q=[];for(let i=0;i<9;i++){const k=(1-i/9)*(i%2?1:-1);q.push({transform:`translate(${f*k}px,${f*k*(i%3-1)*.6}px) rotate(${g*k}deg)`})}q.push({transform:'none'});e.animate(q,{duration:ms})};
-b.onclick=async()=>{n++;clearTimeout(t);t=setTimeout(()=>n=0,15000);mod||=import('./relogio.js').catch(()=>(mod=null));
+b.onclick=async()=>{n++;clearTimeout(t);t=setTimeout(()=>n=0,15000);mod||=import('./relogio.js').catch(()=>(mod=null));const k=n;mod.then(m=>m&&k<8&&m.toque(k));
 if(calmo)b.animate([{outline:`${n}px solid #d9a035`},{outline:'0 solid #d9a035'}],600);else{treme(b,1+n*1.5,1+n*1.7,300+n*70);if(n>4)for(const e of document.querySelectorAll('.placa,main'))treme(e,(n-4)*2,(n-4)*.18,300+n*70)}
 if(n>7){n=0;const m=await mod;m?m.default(b):0}}})()</script>
 <script>if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
