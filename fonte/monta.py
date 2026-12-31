@@ -9,7 +9,7 @@ def faz(k,js,css,antes=''):
 faz('criador',JS+['j4'],L('ficha.css')+L('novo.css'))
 # o céu da Campanha usa as contas do próprio Calendário
 _c=open(R+'calendario/index.html').read(); CEU=_c[_c.index('/* ---------- conferência'):_c.index('const dataTx=')]
-faz('campanha',JS+['j7','j8','j10','ceu','carroca','j4'],L('ficha.css')+L('novo.css')+L('camp.css'),'<script>window.CAMP=1</script>\n')
+faz('campanha',JS+['j7','j8','j10','ceu','carroca','tomate','j4'],L('ficha.css')+L('novo.css')+L('camp.css'),'<script>window.CAMP=1</script>\n')
 
 # ===== o Gerador de Tesouros usa os mesmos desenhos e as mesmas melhorias da ficha =====
 n3=L('n3.js'); ml=n3[n3.index('const PRML'):n3.index('const mls=')]
