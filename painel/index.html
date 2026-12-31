@@ -216,7 +216,7 @@ const COND={},TOK={};
 const TEMAS={tenda:['Tenda','#7a1038','#4d0824','#0f7480','#e2a33d','#f6e0b0','#231329'],floresta:['Floresta','#24562f','#12301b','#7a5420','#cfae55','#eee6c4','#16211a'],abismo:['Abismo','#352a7d','#19133f','#6a2484','#b9a6ff','#e6e1f7','#120f22'],nevasca:['Nevasca','#1d4f79','#10293f','#3f7c93','#b8d3e2','#e9f0f3','#101c28'],brasa:['Brasa','#7a2012','#3c0d08','#a5521a','#f0a63e','#f4dfbd','#1f100d']};
 const TIPO={heroi:'Herói',aliado:'Aliado',comum:'Inimigo',lacaio:'Lacaio',horda:'Horda',chefe:'Chefe'};
 const LADO={heroi:'#1a98a6',aliado:'#3fae62',comum:'#d0344a',lacaio:'#b0707a',horda:'#c46a1c',chefe:'#ffcf5c'};
-const DOTIPO={comum:'Uma criatura normal.',lacaio:'Cai com qualquer dano igual ou maior que o nível do grupo. Não causa críticos nem usa ↩︎.',horda:'De cinco a dez lacaios agindo juntos. Os PV são 10 × o nível do grupo.',chefe:'Ganha PV e turnos extras conforme o número de heróis.'};
+const DOTIPO={comum:'Uma criatura normal.',lacaio:'Cai com qualquer dano igual ou maior que o nível do grupo. Não causa críticos nem usa ↩︎.',horda:'De cinco a dez lacaios agindo juntos. Os PV são 20 × o nível do grupo.',chefe:'Ganha PV e turnos extras conforme o número de heróis.'};
 const amigo=g=>g.tipo==='heroi'||g.tipo==='aliado';
 const GRUPOS=[['Física','Físicas'],['Mágica','Mágicas'],['Mental','Mentais'],['Benéfica','Benéficas'],['De campo','De campo'],['Mista','Mistas']];
 const OBJETIVOS=['Um ritual em andamento, que precisa ser interrompido em três rodadas.','Reféns ou feridos que devem ser levados para longe.','Um portão por onde chegam reforços a cada rodada.','Uma máquina, balista ou cristal que fortalece o inimigo.','Um segundo inimigo, que só cai se for separado do primeiro.','O chão, o teto ou o navio está desabando aos poucos.','Um objeto que os dois lados querem e que alguém está levando embora.','Um aliado importante lutando sozinho do outro lado do mapa.'];
@@ -574,10 +574,10 @@ function telaMonta(){
   Object.values(b.q).some(q=>q>1)?h('label',{className:'ch'},h('input',{type:'checkbox',checked:b.jun,onchange(e){b.jun=e.target.checked;desenha()}}),'Inimigos iguais agem juntos'):'',
   ...linhas,h('div',{style:'margin-top:16px'},bt('Começar a batalha','forte',()=>{comeca(P,niv)},{disabled:!P.length,style:'width:100%;min-height:54px;font-size:20px'})));
  return[h('div',{className:'monta'},esq1,lado)]}
-function resumoIn(g,niv,nh,aj){if(g.tipo==='lacaio')return`Lacaio: cai com ${niv} ou mais de dano`;if(g.tipo==='horda')return`Horda: ${10*niv} ${nome('PV')}`;if(g.tipo==='chefe'){const f=aj?PVCHEFE(nh):1;return`Chefe: ${Math.floor(g.pv*f)} ${nome('PV')}${f>1?` (${g.pv} × ${String(f).replace('.',',')}), ${TURNOSCHEFE(nh).length} turnos por rodada`:''}`}return`${TIPO[g.tipo]}: ${g.pv} ${nome('PV')}`+(g.def!=null?`, Defesa ${g.def}`:'')}
+function resumoIn(g,niv,nh,aj){if(g.tipo==='lacaio')return`Lacaio: cai com ${niv} ou mais de dano`;if(g.tipo==='horda')return`Horda: ${20*niv} ${nome('PV')}`;if(g.tipo==='chefe'){const f=aj?PVCHEFE(nh):1;return`Chefe: ${Math.floor(g.pv*f)} ${nome('PV')}${f>1?` (${g.pv} × ${String(f).replace('.',',')}), ${TURNOSCHEFE(nh).length} turnos por rodada`:''}`}return`${TIPO[g.tipo]}: ${g.pv} ${nome('PV')}`+(g.def!=null?`, Defesa ${g.def}`:'')}
 function combatente(f,n,niv,nh,aj,entra=1){
  const g={...certaFicha(f),id:id(),fid:f.id,n,bar:0,ac:0,acm:0,rea:1,ream:1,gasto:0,atq:0,conc:'',cond:[],mo:null,acordou:0,fase:1,imu:[],entra,fim:'',res:[]};
- if(g.tipo==='lacaio')g.pv=g.pva=niv;else if(g.tipo==='horda')g.pv=g.pva=10*niv;else if(g.tipo==='chefe')g.pv=g.pva=Math.floor(g.pv*(aj?PVCHEFE(nh):1));else if(!amigo(g))g.pva=g.pv;
+ if(g.tipo==='lacaio')g.pv=g.pva=niv;else if(g.tipo==='horda')g.pv=g.pva=20*niv;else if(g.tipo==='chefe')g.pv=g.pva=Math.floor(g.pv*(aj?PVCHEFE(nh):1));else if(!amigo(g))g.pva=g.pv;
  if(!amigo(g))g.pma=g.pm;return g}
 function comeca(P,niv){
  const m=M(),b=montagem,nh=P.filter(p=>p.f.tipo==='heroi').length;antes();
@@ -654,7 +654,7 @@ function telaRegras(){
   s('Quando pedir teste',[['Concentração','Empenho, DT 10 ou o dano sofrido, o que for maior.'],['Moral',`Vontade, DT ${10+q}: metade do grupo caiu, o líder caiu ou algo assustador aconteceu. Falha foge. Por 5 ou mais, se rende.`],['Voar concentrado',`Empenho, DT ${10+q}, no início do turno.`],['Queda','1d6 Real por metro, a partir de 3 metros. Acrobacia, DT 5 + metros, reduz à metade.']]),
   s('Ataque em Bando',[['Quem','De dois a quatro personagens, ● cada um, no mesmo alvo.'],['Rolagem','Só o maior bônus rola, com +1 por participante extra.'],['Resultado','Acertou, todos causam dano. Errou, todos erram. O crítico é só de quem rolou.'],['Limite','Uma vez por rodada para cada personagem.']]),
   tab('Chefes contra multidões',['Heróis',nome('PV'),'Turnos'],[['Até 5','normal','●●●'],['6 e 7','× 1,5','●●● e ●●'],['8 e 9','× 2','●●● e ●●●'],['10 ou mais','× 2,5','●●●, ●● e ●●']],'O painel faz essa conta quando a batalha começa.'),
-  s('Lacaios e Hordas',[['Lacaio',`Cai com ${niv} ou mais de dano. Sem críticos, sem ↩︎, sempre Dano Médio.`],['Horda',`${10*niv} ${nome('PV')}. Um ataque contra cada herói ao alcance. Com metade dos ${nome('PV')}, ataca com desvantagem. Dano em área vale o dobro.`]]),
+  s('Lacaios e Hordas',[['Lacaio',`Cai com ${niv} ou mais de dano. Sem críticos, sem ↩︎, sempre Dano Médio.`],['Horda',`${20*niv} ${nome('PV')}. Um ataque contra cada herói ao alcance. Com metade dos ${nome('PV')}, ataca com desvantagem. Dano em área vale o dobro.`]]),
   tab('Dano médio',['d4','d6','d8','d10','d12'],[['2,5','3,5','4,5','5,5','6,5']],'Some tudo e arredonde para baixo.'),
   tab('Mais de um problema',['1d8','Objetivo'],OBJETIVOS.map((x,i)=>[i+1,x])),
   s('Mesa grande',[['Turno Relâmpago','Um minuto por jogador. Acabou o tempo, usa Esquivar.'],['Uma Reação por Gatilho','Cada lado responde a um acontecimento com uma só ↩︎.'],['Tarefas','Arauto cuida da ordem, Escriba anota o dano, Guardião acompanha as condições, Consultor procura as regras.']]))]}

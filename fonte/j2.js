@@ -64,7 +64,7 @@ function escolhas(p){
  const c=acha('classe',p.classe),r=acha('raca',p.raca),o=acha('origem',p.origem),l=[...escolhasRaca(r)];
  if(c)l.push(...(CHOC[bn(c)]?.(c,p.niv)||[]).filter(x=>x.q>0).map(x=>({...x,k:'c:'+c.n+':'+x.k,de:c.n})));
  const irr=vagas(p).filter(v=>/:Irradiação$/.test(naVaga(p,v))).length;if(irr)l.push({k:'c:irradiacao',t:'Irradiação, resultados',q:2*irr,fx:1,de:'Irradiação',l:opcoes(L0.find(x=>x.n==='Feiticeiro')?.po.find(x=>x.n==='Irradiação')?.d||'').map(x=>({n:'Deturpação '+x.n,d:x.d}))});
- if(o&&/\(conforme|a sua escolha/.test(o.ti||''))l.push({k:'o:'+o.n+':oficio',t:/conforme/.test(o.ti)?'Kit de Trabalho da sua guilda':'Especialidade do Kit de Artesão',q:1,livre:/conforme/.test(o.ti)?'Alquimia, Ferraria, Culinária…':'Costura, Carpintaria, Joalheria…',de:o.n});
+ if(o&&/\(conforme|a sua escolha/.test(o.ti||''))l.push({k:'o:'+o.n+':oficio',t:/conforme/.test(o.ti)?'Kit de Artesão da sua guilda':'Especialidade do Kit de Artesão',q:1,livre:/conforme/.test(o.ti)?'Alquimia, Ferraria, Culinária…':'Costura, Carpintaria, Joalheria…',de:o.n});
  return l}
 
 /* vagas de poder e de talento */
@@ -177,7 +177,7 @@ function ataques(p,c){
  for(const x of c.uso){const o=x.o;if(!o||!(o.g==='Arma'||o.c==='pistola'||dado(o,'Dano')&&dado(o,'Dano')!=='—'))continue;const lg=longe(o),fi=/Finesse/.test(o.d),k=lg?'agi':fi&&c.a.agi>c.a.for?'agi':'for';faz({n:nomeItem(x.i),e:x.i.ed,per:lg?'Pontaria':'Luta',k,d:dado(o,'Dano'),tr:treinoArma(p,c,o,x.i),i:x.i.id,mat:mls(x.i).reduce((s,y)=>s+valor(y.at,c.V),0),mbd:mls(x.i).reduce((s,y)=>s+valor(y.bd,c.V),0),mda:mls(x.i).map(y=>y.da?' + '+y.da:'').join(''),mmc:mls(x.i).reduce((s,y)=>s+(y.mc||0),0),xc:multip(o)+mls(x.i).reduce((s,y)=>s+(y.xc||0),0),sg:/consecutivos com esta arma é reduzida em 1/.test(o.d)?4:5})}
  const extra=(n,x)=>{const key='ataque|'+n,e=p.ed[key];if(!e?.off)faz({...x,n:e?.n||n,key,e})};
  for(const e of escolhas(p))if(e.k.endsWith(':pistola'))for(const n of(p.op[e.k]||[]).filter(Boolean).slice(0,e.q)){const o=acha('pistola',n);if(o&&!c.uso.some(x=>x.i.n===n))extra(n,{per:'Pontaria',k:'agi',d:dado(o,'Dano'),xc:multip(o)})}
- const b=bn(c.cl);if(b==='Pugilista'||b==='Monstruoso')extra(b==='Pugilista'?'Desarmado':'Garras e presas',{sg:0,per:'Luta',k:c.a.agi>c.a.for?'agi':'for',d:`${c.cl.tb[p.niv-1][2]} ${b==='Pugilista'?'Concussivo':'Cortante ou Perfurante'}`});
+ const b=bn(c.cl);if(b==='Pugilista'||b==='Monstruoso')extra(b==='Pugilista'?'Desarmado':'Garras e presas',{sg:0,per:'Luta',k:b==='Monstruoso'&&c.a.agi>c.a.for?'agi':'for',d:`${c.cl.tb[p.niv-1][2]} ${b==='Pugilista'?'Concussivo':'Cortante ou Perfurante'}`});
  for(const x of p.aq)faz({aq:x.id,n:x.n,per:x.pe,k:x.ak,d:x.da,e:{at:x.at,bd:x.bd,mc:x.mc,xc:x.xc,sg:x.sg},tx:x.d});
  return l}
 

@@ -246,7 +246,7 @@ function conta(c,G=S.regras){
  const n=c.niv,K=CAT[c.cat],R=PAP[c.pap],T=TIPO[c.tip],L={},v={},add=(k,t,x)=>{if(x)(L[k]??=[]).push([t,x])},fim=k=>{v[k]=Math.round((L[k]||[]).reduce((s,x)=>s+x[1],0));if(c.fx[k]!=null){(L[k]??=[]).push(['Escrito à mão',c.fx[k]-v[k]]);v[k]=c.fx[k]}return v[k]};
  const kv=3+(n>=7)+(n>=14)+(n>=19),vals=[kv,kv-1,Math.max(1,kv-2),0,0,-1],a={};R.o.forEach((k,i)=>{add('a_'+k,'Papel de '+R.n,vals[i]);if(T.a[k])add('a_'+k,'Tipo '+c.tip,T.a[k]);a[k]=fim('a_'+k)});for(const[k]of AT)a[k]??=0;
  const conj=['int','men','car'].sort((x,y)=>a[y]-a[x])[0],g=heroi(n);
- if(c.cat==='lacaio')add('pv','Cai com dano igual ou maior que o nível do grupo',n);else if(c.cat==='horda')add('pv','10 × nível do grupo',10*n);
+ if(c.cat==='lacaio')add('pv','Cai com dano igual ou maior que o nível do grupo',n);else if(c.cat==='horda')add('pv','10 × nível do grupo',20*n);
  else{const b=12+6*n,cc=b*K.pv,pp=cc*R.pv,rr=pp*G.pv/100;add('pv',`Base do nível ${n}`,b);add('pv',K.n,Math.round(cc)-b);add('pv','Papel de '+R.n,Math.round(pp)-Math.round(cc));add('pv','Regras da mesa',Math.round(rr)-Math.round(pp))}fim('pv');v.pv=Math.max(1,v.pv);
  add('def',`Base do nível ${n}`,Math.round(12+.5*n));add('def',K.n,K.df);add('def','Papel de '+R.n,R.df);add('def','Regras da mesa',G.def);fim('def');
  const lt=letDe(c);add('dt','Letalidade '+LET[lt][0],LET[lt][1]);add('dt','DTP, metade do nível',DTPd(n));if(c.cat==='lacaio')add('dt','Ameaça Menor',-3);add('dt','Regras da mesa',G.dt);fim('dt');
@@ -271,7 +271,7 @@ const turnosChefe=n=>n>=10?[3,2,2]:n>=8?[3,3]:n>=6?[3,2]:[3],pvChefe=n=>n>=10?2.
 function forca(c,k,q,niv){const g=heroi(niv),l=c.atq.length?c.atq.map(x=>ataque(c,k,x)):[{at:k.v.at,med:k.A}],m=l.reduce((a,b)=>a.med*chance(a.at,g.def)>=b.med*chance(b.at,g.def)?a:b),p=chance(m.at,g.def),ac=c.cat==='chefe'?turnosChefe(q):[3],n=c.cat==='horda'?Math.min(3,q):1;let s=0;if(n>1||c.cat==='horda')s=n*m.med*p;else for(const x of ac){s+=m.med*p;if(x>2)s+=m.med*Math.max(.05,p-.25)}return s*(1+Math.min(.4,.08*c.hab.length))}
 function encontro(e){
  const g=heroi(e.niv),f=S.regras.grupo/100,H=g.pv*e.q*f;let hp=H,rod=0;const ini=[];
- for(const x of e.l){const c=S.cr.find(y=>y.id===x.id);if(!c)continue;const k=conta(c);for(let i=0;i<x.q;i++)ini.push({lac:c.cat==='lacaio',hor:c.cat==='horda',pv:c.cat==='horda'?10*e.niv:c.cat==='chefe'?k.v.pv*pvChefe(e.q):k.v.pv,def:k.v.def,d:forca(c,k,e.q,e.niv)})}
+ for(const x of e.l){const c=S.cr.find(y=>y.id===x.id);if(!c)continue;const k=conta(c);for(let i=0;i<x.q;i++)ini.push({lac:c.cat==='lacaio',hor:c.cat==='horda',pv:c.cat==='horda'?20*e.niv:c.cat==='chefe'?k.v.pv*pvChefe(e.q):k.v.pv,def:k.v.def,d:forca(c,k,e.q,e.niv)})}
  if(!ini.length)return null;const tot=ini.reduce((s,x)=>s+(x.lac?0:x.pv),0);ini.sort((a,b)=>a.lac-b.lac||a.pv-b.pv);let v=ini;
  while(v.length&&hp>0&&rod<30){rod++;const forte=Math.max(.35,Math.min(1,hp/H+.35));let ac=e.q*2*forte;const eu=e.q*g.dano*f*forte;let sobra=eu;
   hp-=v.reduce((s,x)=>s+x.d,0)*(rod===1?.5:1);
