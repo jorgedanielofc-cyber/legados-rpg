@@ -34,7 +34,7 @@ const FIGURA=/^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+/=]+$/;
 /* as fichas guardadas com o nome antigo das raças passam para o do livro */
 function certa(f){
  f=obj(f);{const t=JSON.stringify(f);if(/Genasis de (Água|Fogo)/.test(t))f=JSON.parse(t.replace(/Genasis de (Água|Fogo)/g,(_,a)=>a==='Água'?'Genasis da Água':'Genasis do Fogo'))}const r=fichaNova({id:str(f.id,40)||id(),em:Number(f.em)||0});if(f.novo)r.novo=true;
- for(const k of['n','jog','raca','classe','origem','deus'])r[k]=str(f[k]);r.conc=str(f.conc,300);r.niv=N(f.niv,1,1,20);r.pd=N(f.pd,0,0,6);r.cap=N(f.cap,0,0,99);r.prx=N(f.prx,0,-999999,9999999);
+ for(const k of['n','jog','raca','classe','origem','deus'])r[k]=str(f[k]);r.conc=str(f.conc,300);r.niv=N(f.niv,1,1,20);r.pd=N(f.pd,0,0,6);r.cap=N(f.cap,0,0,99);r.prx=N(f.prx,0,-999999,9999999);if(N(f.nd,0,0,20))r.nd=N(f.nd,0,0,20);
  r.cor=/^#[0-9a-f]{6}$/i.test(f.cor)?f.cor:'';r.img=typeof f.img==='string'&&f.img.length<400000&&FIGURA.test(f.img)?f.img:'';r.livre=!!f.livre;r.solto=!!f.solto;
  r.at=chaves(f.at,(v,k)=>ATN[k]&&Number.isFinite(v)?N(v,0,-9,12):null);r.mais=vet(f.mais).filter(k=>ATN[k]).slice(0,2);r.sobe=chaves(f.sobe,(v,k)=>NAT.includes(+k)?vet(v).filter(x=>ATN[x]).slice(0,2):null);
  r.pe=chaves(f.pe,v=>N(v,0,0,5)||null);r.ofa=chaves(f.ofa,v=>ATN[v]?v:null);r.opl=vet(f.opl).map(x=>str(x,40)).filter(Boolean).slice(0,2);r.tr=vet(f.tr).map(x=>str(x,60)).filter(Boolean).slice(0,40);

@@ -2,7 +2,7 @@
 import os
 F=os.path.dirname(os.path.abspath(__file__))+'/'; R=F+'../'
 L=lambda n:open(F+n).read()
-JS=['j1','j2','n1','n2','n3','recorte','icones','j3','j5','j6']
+JS=['j1','j2','n1','n2','n3','recorte','icones','j3','j5','j6','j9']
 def faz(k,js,css,antes=''):
     s=L(k+'-cabeca.html')+'<style>\n'+css+'</style>\n<style id="cel">\n'+L('cel.css')+'</style>\n<style id="cssf">\n'+L('folha.css')+'</style>\n'+L(k+'-corpo.html')+antes+'<script>\n'+''.join(L(x+'.js') for x in js)+'</script>\n'+L(k+'-fim.html')
     open(R+k+'/index.html','w').write(s.rstrip('\n')+'\n')

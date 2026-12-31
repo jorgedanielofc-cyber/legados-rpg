@@ -144,7 +144,7 @@ function calcula(p){
  if(esc[0]){const e=esc.reduce((s,x)=>x.a.esc>s.a.esc?x:s);m('def',e.a.esc,nomeItem(e.x.i))}
  m('desl',N(p.tc.desl||dado(r,'Deslocamento'),10),r?r.n:'Padrão');m('san',20,'Todo personagem');m('vest',3,'Todo personagem');m('carga',8,'Base');m('carga',a.for,'Força');if(usa('Bolsa de Campanha'))m('carga',a.vig,'Vigor, Bolsa de Campanha');
  const moc=its.filter(x=>mochila(x.i)).sort((x,y)=>y.i.q-x.i.q)[0];if(moc)m('carga',Math.min(8,moc.i.q),'Mochila');
- m('din',p.niv*250,`Nível ${p.niv} × 250`);if(p.prx)m('din',p.prx,'Ganhos e gastos');if(arm?.rn)m('rn',arm.rn,nomeItem(arv.x.i));
+ m('din',(p.nd||p.niv)*250,p.nd&&p.nd!==p.niv?`Nível ${p.nd}, na criação × 250`:`Nível ${p.niv} × 250`);if(p.prx)m('din',p.prx,'Ganhos e gastos');if(arm?.rn)m('rn',arm.rn,nomeItem(arv.x.i));
  const deTexto=(t,n)=>{for(const[rx,k]of RXCASA){const z=t.match(rx);if(z&&!/enquanto|até o|se você|quando/i.test(t.slice(0,z.index+z[0].length).split(/[.\n]/).pop()))m(k,z[1]==='uma'?1:+(z[1]||z[2]),n)}};
  for(const x of tem){if(x.sb||x.hid)continue;if(!x.casa){if(Object.hasOwn(BON,x.n0))BON[x.n0](c,x.n,x)}else deTexto(x.d0,x.n)}
  for(const x of uso){if(x.i.ed?.sb)continue;if(x.o?.l==='CASA')deTexto(x.o.d,nomeItem(x.i));const n=x.i.n;if(n==='Botas Velozes')m('desl',2,nomeItem(x.i));if(n==='Veste Ártica'&&a.for<3)m('desl',-2,nomeItem(x.i));if(/^Tatuagem/.test(n))m('pm',1,nomeItem(x.i));if(n==='Veste de Couro'&&!arm?.rn)m('rn',1,nomeItem(x.i));if(n==='Veste Tecida em Mana')m('pm',1,nomeItem(x.i));if(n==='Colete Trançado'&&!['média','pesada'].includes(arm?.t))m('def',1,nomeItem(x.i));if(n==='Sobretudo Acolchoado')m('rn',2,nomeItem(x.i))}
