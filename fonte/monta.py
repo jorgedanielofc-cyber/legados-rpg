@@ -9,11 +9,16 @@ def faz(k,js,css,antes=''):
 faz('criador',JS+['j4'],L('ficha.css')+L('novo.css'))
 faz('campanha',JS+['j7','j8','j4'],L('ficha.css')+L('novo.css')+L('camp.css'),'<script>window.CAMP=1</script>\n')
 
+# ===== o Gerador de Tesouros usa os mesmos desenhos e as mesmas melhorias da ficha =====
+n3=L('n3.js'); ml=n3[n3.index('const PRML'):n3.index('const mls=')]
+t=L('tesouro/pagina.html').replace('/*PARTES*/',L('icones.js')+ml+L('tesouro/textos.js')+L('tesouro/corpo.js'))
+open(R+'tesouro/index.html','w').write(t)
+
 # ===== em todas as páginas: o modo escuro, com a mesma escolha para o site inteiro =====
 import re
 CEDO='<!--tema--><script>try{if(localStorage.getItem("legados-tema")==="escuro")document.documentElement.classList.add("escuro")}catch{}</script><style>.tema{flex:none;display:grid;place-items:center;width:44px;height:44px;min-height:44px;margin:0;padding:0;border:1.5px solid color-mix(in srgb,currentColor 48%%,transparent);border-radius:8px;background:none;color:inherit;cursor:pointer}.tema:hover{background:color-mix(in srgb,currentColor 16%%,transparent)}.inicio~.tema~h1{margin-right:auto}@media print{.tema{display:none!important}}</style>%s<!--/tema-->'
 BOTAO='<!--bt--><button class="tema" type="button" aria-label="Modo escuro" title="Modo claro ou escuro"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M20 14.300A8.300 8.300 0 0 1 9.700 4 8.300 8.300 0 1 0 20 14.300Z" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round"/></svg></button><script>(()=>{const b=document.currentScript.previousElementSibling,r=document.documentElement,p=()=>b.setAttribute("aria-pressed",String(r.classList.contains("escuro")));p();b.onclick=()=>{const e=r.classList.toggle("escuro");p();try{localStorage.setItem("legados-tema",e?"escuro":"claro")}catch{}};addEventListener("storage",e=>{if(e.key==="legados-tema"){r.classList.toggle("escuro",e.newValue==="escuro");p()}})})()</script><!--/bt-->'
-for k in ['','criador/','campanha/','roleta/','painel/','forja/','escudo/','estrada/','mapa/','calendario/']:
+for k in ['','criador/','campanha/','roleta/','painel/','forja/','escudo/','estrada/','mapa/','calendario/','tesouro/']:
     a=R+k+'index.html'; s=open(a).read(); s=re.sub('<!--(tema|bt)-->.*?<!--/\\1-->','',s,flags=re.S)
     css=F+'escuro/'+(k[:-1] or 'inicio')+'.css'; css='<style>\n'+open(css).read()+'</style>' if os.path.exists(css) else ''
     s=s.replace('</head>',CEDO%css+'</head>',1)

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Gerador de Tesouros</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="fontes.css">
+<meta name="description" content="Sorteie o que o grupo encontrou, com pratas, itens, melhorias e curiosidades na medida do nível, reparta e entregue direto nas fichas.">
+<meta name="theme-color" content="#4a0d1d">
+<link rel="manifest" href="app.webmanifest">
+<link rel="icon" href="icone-192.png">
+<link rel="apple-touch-icon" href="icone-192.png">
+<meta name="apple-mobile-web-app-title" content="Tesouros">
+<script>window.SITE=1</script>
+<style>
+:root{--tit:"Pirata One","Palatino Linotype",Georgia,serif;--fundo:#e7e4ea;--papel:#fbfafc;--tinta:#231a26;--fraca:#625768;--traco:#cdc6d2;--acao:#8a1a35;--acao2:#6c1127;--topo:#2c0a14;--v1:#6d1429;--v2:#4a0b1a;--nicho:#380814;--claro:#fff1ec;--mudo:#eebfc0;--ouro:#f3c251}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:12px}
+body{margin:0;color-scheme:light;background:var(--fundo);color:var(--tinta);font:17px/1.4 "Alegreya Sans","Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2,h3,h4,p,ul,dl,dd{margin:0}ul{list-style:none;padding:0}h1,h2{font-family:var(--tit);font-weight:400;line-height:1.04;letter-spacing:.01em}h2{font-size:31px}h3{font-size:19px;font-weight:800;line-height:1.2}
+button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;border-radius:7px}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #1b62b8;outline-offset:2px}[hidden]{display:none!important}
+.w{width:min(1440px,100% - 32px);margin-inline:auto}
+.fino{border:1.5px solid #93879a;background:#fff;color:var(--tinta);padding:6px 13px;font-weight:700}.fino:not(:disabled,[aria-pressed=true]):hover{border-color:var(--tinta);background:#f3eff5}.fino[aria-pressed=true]{background:var(--topo);border-color:var(--topo);color:#fff}
+.cheio{border:2px solid var(--acao);background:var(--acao);color:#fff;font-weight:800;padding:6px 16px}.cheio:not(:disabled):hover{background:var(--acao2);border-color:var(--acao2)}a.cheio,a.fino{display:inline-grid;place-items:center;min-height:44px;border-radius:7px;text-decoration:none}
+.perigo{border:1.5px solid #9b1c1c;background:none;color:#9b1c1c;padding:6px 13px;font-weight:700}.perigo:hover,.perigo.certeza{background:#9b1c1c;color:#fff}
+.liga{border:0;background:none;padding:0 4px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+input,select,textarea{background:#fff;border:1.5px solid #93879a;border-radius:7px;min-height:44px;padding:6px 11px;width:100%;font-size:17px;font-weight:500}textarea{display:block;resize:vertical;line-height:1.4}select{text-overflow:ellipsis}
+input[type=checkbox]{width:22px;height:22px;min-height:0;flex:none;margin:0;padding:0;accent-color:var(--acao)}
+.lin{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.entre{justify-content:space-between}.pilha{display:grid;gap:13px;align-content:start}.fraca{color:var(--fraca)}
+.campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:11px 13px;align-items:end}.campo{display:grid;gap:3px;font-weight:700;font-size:15.500px;line-height:1.2}
+.ch{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer;line-height:1.25}
+.topo{background:var(--topo);color:var(--claro)}.t1{display:flex;gap:10px 14px;align-items:center;padding:11px 0;flex-wrap:wrap}h1{font-size:clamp(29px,4vw,42px)}.topo :focus-visible,.bandeja :focus-visible{outline-color:#ffd98a}
+.inicio{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:4px 13px 4px 10px;border:1.5px solid #ffffff70;border-radius:8px;color:inherit;text-decoration:none;font-weight:700;flex:none}.inicio:hover{background:#ffffff22}
+.t1 .bt{border:1.5px solid #ffffff70;background:none;padding:6px 14px;font-weight:700}.t1 .bt:hover{background:#ffffff22}
+.corpo{display:grid;grid-template-columns:344px minmax(0,1fr);gap:22px;padding:20px 0 70px;align-items:start}.lado{display:grid;gap:18px}.meio{display:grid;gap:20px}
+.papel{background:var(--papel);border-radius:12px;padding:16px 17px 18px}
+/* de onde vem */
+.ors{display:grid;grid-template-columns:1fr 1fr;gap:6px}.ors button{display:grid;grid-template-columns:24px 1fr;gap:8px;align-items:center;text-align:left;border:1.5px solid transparent;background:#ece7f0;padding:5px 9px;font-weight:700;font-size:16px;line-height:1.1}.ors svg{width:24px;height:24px}.ors button:hover{border-color:var(--acao)}.ors button[aria-pressed=true]{background:var(--acao);color:#fff}
+.tams{display:grid;grid-template-columns:repeat(5,1fr)}.tams button{border:1.5px solid #93879a;background:#fff;border-radius:0;margin-left:-1.5px;padding:3px 1px;font-weight:700;font-size:14.500px}.tams button:first-child{border-radius:7px 0 0 7px;margin:0}.tams button:last-child{border-radius:0 7px 7px 0}.tams button[aria-pressed=true]{background:var(--topo);color:#fff;border-color:var(--topo)}.tams button:not([aria-pressed=true]):hover{background:#f3eff5}
+.sorteia{min-height:58px;font-size:21px;width:100%}summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;gap:8px}summary::before{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(-45deg);flex:none;margin-left:2px}details[open]>summary::before{transform:rotate(45deg)}
+/* a bandeja de veludo */
+.bandeja{color:var(--claro);border-radius:14px;padding:clamp(16px,2.4vw,28px);background:radial-gradient(120% 90% at 20% 0,var(--v1),var(--v2) 78%);box-shadow:inset 0 0 0 5px var(--topo),inset 0 0 0 6.500px #c08a2e;display:grid;gap:18px}
+.bandeja .fala{font:400 clamp(25px,3.2vw,37px)/1.1 var(--tit);max-width:27ch;text-wrap:balance}.bandeja .fino{background:none;border-color:#ffffff66;color:inherit}.bandeja .fino:not(:disabled,[aria-pressed=true]):hover{background:#ffffff1f;border-color:#fff}
+.cimat{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 24px;align-items:end}.pratas{display:flex;gap:14px;align-items:center;text-align:left;border:0;background:none;padding:0;color:inherit}.pratas:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}.pratas b{display:block;font:400 54px/.9 var(--tit);color:var(--ouro);font-variant-numeric:lining-nums}.pratas span{line-height:1.2}
+.moedas{width:62px;height:56px;flex:none}
+.nichos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,268px),1fr));gap:11px}
+.nicho{background:var(--nicho);border-radius:10px;box-shadow:inset 0 3px 9px #0009,inset 0 -1px 0 #ffffff24;padding:13px 13px 11px;display:flex;flex-direction:column;gap:6px}.nt{display:grid;grid-template-columns:50px minmax(0,1fr);gap:4px 12px;align-items:start}
+.nicho .ico{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;color:#fff;grid-row:1/3}.nicho .ico svg{width:33px;height:33px}
+.nicho .nm{border:0;background:none;padding:0;min-height:26px;text-align:left;font-weight:800;font-size:19px;line-height:1.14;overflow-wrap:anywhere}.nicho .nm:hover{text-decoration:underline;text-underline-offset:3px}.nicho .val{color:var(--mudo);font-size:16px;line-height:1.25}.nicho .val b{color:var(--ouro)}
+.nicho p{font-size:16px;line-height:1.32}.nicho .hi{color:var(--mudo);font-style:italic}.nicho .pe{margin-top:auto;padding-top:4px;display:grid;grid-template-columns:minmax(0,1fr) 44px 44px 44px;gap:6px}
+.nicho select{background:#22040c;border-color:#ffffff55;color:var(--claro);font-weight:700;padding-inline:8px}.nicho .q{border:1.5px solid #ffffff55;background:none;padding:0;display:grid;place-items:center}.nicho .q:hover{background:#ffffff22}.nicho .q[aria-pressed=true]{background:var(--ouro);border-color:var(--ouro);color:#2c0a14}
+.nicho.ent{opacity:.62}.nicho.raro{box-shadow:inset 0 3px 9px #0009,inset 0 0 0 2px #e0a93b}
+.nicho.mostra{animation:surge .38s both;animation-delay:calc(var(--k)*45ms)}@keyframes surge{from{opacity:0;transform:translateY(12px) scale(.97)}}@media(prefers-reduced-motion:reduce){.nicho.mostra{animation:none}}
+.avis{display:grid;gap:8px}.avis>div{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:11px;align-items:center;border-top:1px solid #ffffff33;padding-top:8px;line-height:1.3}.avis svg{width:28px;height:28px}
+.vazio{min-height:340px;place-content:center;text-align:center;justify-items:center}.vazio svg{width:110px;height:110px;color:var(--ouro)}
+.regua{height:9px;border-radius:5px;background:#d9d2de;overflow:hidden}.regua i{display:block;height:100%;background:var(--acao)}
+/* repartir */
+.div{display:grid;gap:0}.div>div{display:grid;grid-template-columns:minmax(120px,1fr) minmax(0,2.2fr) 128px 108px;gap:6px 14px;align-items:center;border-top:1px solid var(--traco);padding:8px 0}.div>div:first-child{border-top:0}.div .cabd{font-weight:700;font-size:15px;color:var(--fraca);padding:0 0 4px}.div b{overflow-wrap:anywhere}.div .tot{font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.li{display:grid}.li>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;align-items:center;border-top:1px solid var(--traco);padding:9px 0}.li>div:first-child{border-top:0}.li small{display:block;color:var(--fraca);font-size:15px;line-height:1.3}
+dialog{border:0;border-top:7px solid var(--acao);border-radius:12px;background:var(--papel);color:var(--tinta);padding:20px clamp(16px,3vw,26px) 24px;width:min(740px,100vw - 24px);max-height:min(880px,100dvh - 24px);overflow-y:auto;overscroll-behavior:contain}dialog::backdrop{background:#170409b8}
+.dtop{display:flex;gap:12px;justify-content:space-between;align-items:start;margin-bottom:14px}.dtop h2{overflow-wrap:anywhere;color:var(--acao)}.sub{padding-left:15px;text-indent:-15px}.sub::before{content:"→ "}
+#recado{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));translate:-50% 0;z-index:50;background:#fff;color:#231a26;border-left:7px solid #c08a2e;border-radius:9px;box-shadow:0 8px 30px #0006;padding:10px 17px;font-weight:700;max-width:min(540px,100vw - 32px);display:flex;gap:12px;align-items:center;width:max-content}#recado button{flex:none}
+.so{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:940px){.corpo{grid-template-columns:minmax(0,1fr);padding-top:14px}.lado{display:contents}.lado>.guard{order:3}.meio{order:2}.ors{grid-template-columns:repeat(auto-fill,minmax(158px,1fr))}}
+@media(max-width:600px){.w{width:calc(100% - 22px)}.cimat{grid-template-columns:minmax(0,1fr)}.div>div{grid-template-columns:minmax(0,1fr) 104px}.div .cabd{display:none}.div>div>:nth-child(2){grid-column:1/-1;order:3;color:var(--fraca)}.div .tot{display:none}.t1 .bt{padding-inline:11px;margin-left:auto}h1{order:3;width:100%}.ors{grid-template-columns:1fr 1fr}.ors button{font-size:15.500px;padding-inline:7px}}
+@media print{body{background:#fff}.topo,.lado,.pe,.lin,.semp{display:none!important}.corpo{display:block}.bandeja{background:none;color:#000;box-shadow:none}.nicho{background:none;box-shadow:none;border:1px solid #999;break-inside:avoid}.pratas b,.nicho .val,.nicho .val b,.nicho .hi{color:#000}}
+</style>
+</head>
+<body>
+<header class="topo"><div class="w t1"><a class="inicio" href="../" title="Voltar para a tela inicial" aria-label="Início, todas as ferramentas"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M3 11.500 12 4l9 7.500M5.500 9.800V20h4.700v-5.600h3.600V20h4.700V9.800" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Início</span></a><h1>Gerador de Tesouros</h1><button class="bt" id="bCopia" type="button">Copiar em texto</button></div></header>
+<main class="w" id="tela"><p style="padding:40px 0">Procurando a chave do baú…</p></main>
+<dialog id="dlg" aria-labelledby="dlgt"></dialog><div id="recado" role="status" hidden></div>
+<script>
+'use strict';
+/*PARTES*/
+</script>
+<script>if('serviceWorker'in navigator)navigator.serviceWorker.register('../sw.js').then(()=>navigator.serviceWorker.ready).then(r=>r.active.postMessage({guarda:["./","fontes.css","icone-192.png","app.webmanifest","dados.json"].map(x=>new URL(x,location.href).href)})).catch(()=>{})</script>
+</body>
+</html>
