@@ -424,7 +424,7 @@ function liga(){
  const ro=new ResizeObserver(()=>{const t=document.querySelector('.tenda'),a=t.getBoundingClientRect(),b=cv.getBoundingClientRect();t.style.setProperty('--rx',b.x-a.x+b.width/2+'px');t.style.setProperty('--ry',b.y-a.y+b.height/2+'px');girando||desenha()});ro.observe(cv);document.fonts?.ready.then(()=>girando||desenha());
 }
 async function comeca(d){
- let g=d?.S;if(!g)try{g=JSON.parse(localStorage.getItem(CHAVE))}catch{}
+ let g=d?.S;if(!g)try{g=JSON.parse((localStorage.getItem(CHAVE)||'null').replace(/Genasis de (Água|Fogo)/g,(_,a)=>a==='Água'?'Genasis da Água':'Genasis do Fogo'))}catch{}
  if(g&&typeof g==='object')S={...S,...g};if(!CAT[S.cat])S.cat='raca';
  try{let l=window.DADOS;if(!l){const r=await fetch('dados.json');if(!r.ok)throw 0;l=await r.json()}for(const o of l)(D[o.c]??=[]).push(o)}
  catch{$('pergunta').textContent='As listas não carregaram.';$('ponta').textContent='Recarregue a página';return}

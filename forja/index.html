@@ -637,7 +637,7 @@ const TELAS={forja:telaForja,lista:telaLista,enc:telaEnc,pessoas:telaPessoas,reg
 $('desf').onclick=desfaz;$('dlg').addEventListener('click',e=>{if(e.target===$('dlg')){const r=$('dlg').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)fecha()}});
 async function abre(q){
  try{D=window.DADOS||await(await fetch('dados.json')).json()}catch{return $('tela').replaceChildren(h('p',{textContent:'Não consegui abrir os livros. Verifique a internet e recarregue a página.'}))}
- let v=q?.S||null;if(!v)try{v=JSON.parse(localStorage.getItem(LS))}catch{}if(v)try{S={...S,...certoS(v)}}catch{}if(q?.aba&&TELAS[q.aba])aba=q.aba;if(q?.vista)vista=q.vista;if(!S.cr.some(x=>x.id===S.atual))S.atual='';desenha();nuvem()}
+ let v=q?.S||null;if(!v)try{v=JSON.parse((localStorage.getItem(LS)||'null').replace(/Genasis de (Água|Fogo)/g,(_,a)=>a==='Água'?'Genasis da Água':'Genasis do Fogo'))}catch{}if(v)try{S={...S,...certoS(v)}}catch{}if(q?.aba&&TELAS[q.aba])aba=q.aba;if(q?.vista)vista=q.vista;if(!S.cr.some(x=>x.id===S.atual))S.atual='';desenha();nuvem()}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,aba,vista}));hot?.ready?hot.ready(abre):abre(hot?.data);
 </script>
 <script>if('serviceWorker'in navigator)navigator.serviceWorker.register('../sw.js').then(()=>navigator.serviceWorker.ready).then(r=>r.active.postMessage({guarda:["./", "fontes.css", "icone-192.png", "app.webmanifest", "dados.json"].map(x=>new URL(x,location.href).href)})).catch(()=>{});navigator.storage?.persist?.().catch(()=>{})</script>

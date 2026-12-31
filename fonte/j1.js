@@ -31,8 +31,9 @@ const P=()=>fichaV||S.fichas.find(f=>f.id===S.atual)||S.fichas[0];
 const str=(v,n=80)=>typeof v==='string'?v.slice(0,n):typeof v==='number'?String(v):'',vet=v=>Array.isArray(v)?v:[],obj=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};
 const chaves=(o,f,mx=80)=>{const r={};for(const[k,v]of Object.entries(obj(o)).slice(0,mx)){if(/^(__proto__|constructor|prototype)$/.test(k))continue;const x=f(v,k);if(x!=null&&x!=='')r[k.slice(0,170)]=x}return r};
 const FIGURA=/^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+/=]+$/;
+/* as fichas guardadas com o nome antigo das raças passam para o do livro */
 function certa(f){
- f=obj(f);const r=fichaNova({id:str(f.id,40)||id(),em:Number(f.em)||0});if(f.novo)r.novo=true;
+ f=obj(f);{const t=JSON.stringify(f);if(/Genasis de (Água|Fogo)/.test(t))f=JSON.parse(t.replace(/Genasis de (Água|Fogo)/g,(_,a)=>a==='Água'?'Genasis da Água':'Genasis do Fogo'))}const r=fichaNova({id:str(f.id,40)||id(),em:Number(f.em)||0});if(f.novo)r.novo=true;
  for(const k of['n','jog','raca','classe','origem','deus'])r[k]=str(f[k]);r.conc=str(f.conc,300);r.niv=N(f.niv,1,1,20);r.pd=N(f.pd,0,0,6);r.cap=N(f.cap,0,0,99);r.prx=N(f.prx,0,-999999,9999999);
  r.cor=/^#[0-9a-f]{6}$/i.test(f.cor)?f.cor:'';r.img=typeof f.img==='string'&&f.img.length<400000&&FIGURA.test(f.img)?f.img:'';r.livre=!!f.livre;r.solto=!!f.solto;
  r.at=chaves(f.at,(v,k)=>ATN[k]&&Number.isFinite(v)?N(v,0,-9,12):null);r.mais=vet(f.mais).filter(k=>ATN[k]).slice(0,2);r.sobe=chaves(f.sobe,(v,k)=>NAT.includes(+k)?vet(v).filter(x=>ATN[x]).slice(0,2):null);

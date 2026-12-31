@@ -467,7 +467,7 @@ async function trazPainel(v){const a=v.target.files[0];if(!a)return;try{const j=
 /* começo */
 async function inicio(v){
  try{let l=window.DADOS;if(!l){const r=await fetch('dados.json');if(!r.ok)throw 0;l=await r.json()}D=l;for(const o of D){o._n=limpa(o.n);o._t=o._n+' '+limpa([o.d,...(o.x||[]).flat(),...(o.f||[]).flat(),o.g].filter(Boolean).join(' '));ACH[o.c+'|'+o.n]??=o}}catch{return $('tela').replaceChildren(h('p',{textContent:'O escudo não carregou por inteiro. Recarregue a página.'}))}
- let g=v?.S;if(!g)try{g=JSON.parse(localStorage.getItem(LS))}catch{}
+ let g=v?.S;if(!g)try{g=JSON.parse((localStorage.getItem(LS)||'null').replace(/Genasis de (Água|Fogo)/g,(_,a)=>a==='Água'?'Genasis da Água':'Genasis do Fogo'))}catch{}
  if(g&&Array.isArray(g.escudos)&&g.escudos.length){S.escudos=g.escudos.map(certo);S.atual=g.atual;S.apagados=g.apagados&&typeof g.apagados==='object'?g.apagados:{}}
  if(!S.escudos.some(e=>e.id===S.atual))S.atual=S.escudos[0].id;arrumando=!!v?.arrumando;
  $('qual').onchange=e=>{const x=e.target.value;if(x==='+'||x==='*'){e.target.value=E().id;x==='+'?novoEscudo():ajustes()}else troca(x)};
