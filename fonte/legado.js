@@ -26,7 +26,31 @@ function partesLeg(p,c){const L=p.leg,hab=vet(L.hab),asm=vet(L.asm),mx=limAsm(c)
   papel('Itens Legados assimilados',h('p',{className:'fraca',textContent:'Itens menores ligados à alma. Cada um dá a habilidade original dele, em uma versão mais fraca.'}),
    ...asm.map((x,i)=>lista('asm',x,{item:true,tit:x.i||`Item assimilado ${i+1}`,sub:[x.n,x.t&&x.t.toLowerCase()].filter(Boolean).join(', '),rd:'O que ela faz, na versão enfraquecida'})),
    h('div',{className:'lin'},bt('Assimilar um item','fino',poe('asm'),{'data-k':'lg-asm'}),h('span',{className:asm.length>mx?'passou':'fraca',textContent:`${asm.length} de ${mx} assimilados`})))]}
-/* no Modo de Jogo */
-function jogoLeg(p){const l=habsLeg(p),R={o:'Habilidade original',d:'Desbloqueadas',a:'Assimiladas'};return Object.keys(R).flatMap(g=>{const q=l.filter(x=>x.g===g);return q.length?[h('h3',{className:'legt',textContent:g==='o'?(p.leg.n||R.o):R[g]}),...q.map(x=>{const e=linhaUso(x.n,x.d||'',leUso(x.d||''),x.k,()=>{poeAberta('lg-'+(x.id||'o'),true);entra(false);vai(9)},[x.t,x.de].filter(Boolean).join(', '));if(!x.v&&!x.a)return e;return h('div',{className:'usoL'},e,...LUAS.filter(k=>x[k[0]]).map(([k,c,n])=>h('div',{className:'luav '+c},h('p',{},h('b',{textContent:n+'. '}),h('span',{},...fmtBloco(x[k]))),(z=>z.length?h('div',{className:'lin'},...z):'')(chips(`${x.n}, ${n}`,x[k])))))})]:[]})}
+/* no Modo de Jogo: com uma lua desperta, só a parte dela aparece, e a original vira Ativa */
+function jogoLeg(p){const l=habsLeg(p),lu=jg(p).lu,R={o:'Habilidade original',d:'Desbloqueadas',a:'Assimiladas'},ed=x=>window.CAMP?null:()=>{poeAberta('lg-'+(x.id||'o'),true);entra(false);vai(9)};return Object.keys(R).flatMap(g=>{const q=l.filter(x=>x.g===g);return q.length?[h('h3',{className:'legt',textContent:g==='o'?(p.leg.n||R.o):R[g]}),...q.map(x=>{const e=linhaUso(x.n,x.d||'',leUso(x.d||''),x.k,ed(x),[g==='o'&&lu?'Ativa agora':x.t,x.de].filter(Boolean).join(', ')),m=(lu?[lu]:['v','a']).filter(k=>x[k]);return m.length?h('div',{className:'usoL'},e,...m.map(k=>luaJ(x,k))):e})]:[]})}
 /* a barra de formatação das luas só aparece em uso, e fica, para nada pular na hora do toque */
 document.addEventListener('focusin',e=>e.target.closest?.('.lua')?.classList.add('usa'));
+
+/* ===== Despertar das Luas =====
+   ● para despertar, 2 de Sanidade no início de cada turno; acaba no fim do combate, quando o sentimento passa
+   ou com ●● e Lucidez contra 14 + DTP. Sanidade zerada deixa Ensandecido (Flamyra) ou Melancólico (Eudora) */
+const NLUA=k=>k==='v'?{n:'Flamyra',l:'Lua Vermelha',c:'fla',cd:'Ensandecido',fim:'até cair Inconsciente ou ser contido'}:{n:'Eudora',l:'Lua Azul',c:'eud',cd:'Melancólico',fim:'até receber tratamento ou recuperar a mente'};
+const bolaL=c=>h('i',{className:'lbola '+c,'aria-hidden':'true'});
+function desperta(k){const a=agora(),L=NLUA(k),x=habsLeg(P()).filter(y=>y[k]).map(y=>y.n);if(a.sanm>0&&a.san<=0)return recado('Com a Sanidade zerada não dá para despertar.');
+ joga(j=>{j.lu=k;if(j.tn)j.ac=Math.min(20,j.ac+1)},true);if($('dlg').open)fecha();
+ mostra({tipo:'lua',lua:k,tit:`${L.l} desperta`,linhas:['A habilidade original agora é Ativa.',...(x.length?[`${L.n} muda: ${x.join(', ')}.`]:[]),'No início de cada turno seu, 2 de Sanidade.']},[`Despertar de ${L.n}`,k==='v'?'A Lua Vermelha responde à fúria.':'A Lua Azul responde à melancolia.']);desenha();try{navigator.vibrate?.([60,40,160])}catch{}}
+function encerraLua(m){const k=jg().lu;if(!k)return;joga(j=>{j.lu=''},true);anota('Despertar encerrado',m);desenha();recado(`${NLUA(k).l}: despertar encerrado.`,true)}
+function querEncerrar(){const L=NLUA(jg().lu),dt=14+Math.ceil(P().niv/2),x=K.per.Lucidez;
+ janela('Encerrar o Despertar',h('p',{textContent:`O despertar de ${L.n} termina sozinho no fim do combate ou quando o sentimento passa. Antes disso, dá para tentar com ●● e Lucidez, DT ${dt}.`}),h('div',{className:'lin'},
+  bt('Tentar agora, Lucidez '+sin(x.v),'cheio',()=>{fecha();joga(j=>{if(j.tn)j.ac=Math.min(20,j.ac+2)},true);rolaD20({tit:'Lucidez, encerrar o Despertar',per:'Lucidez',k:x.k,partes:[['de Lucidez',x.v]],dt,fim(ok){if(ok&&jg().lu){joga(j=>{j.lu=''},true);anota('Despertar encerrado','voltou a si')}}})},{'data-k':'lufr'}),
+  bt('O combate acabou','fino',()=>{fecha();encerraLua('fim do combate')},{'data-k':'lufc'}),bt('Superei o sentimento','fino',()=>{fecha();encerraLua('superou o que sentia')},{'data-k':'lufs'})))}
+/* chamado sempre que a Sanidade cai; devolve o aviso quando ela zera com a lua desperta */
+function zeraLua(j,p){const a=agora(p,K);if(!j.lu||a.sanm<=0||a.san>0)return'';const L=NLUA(j.lu);if(j.cd.some(x=>x.n===L.cd))return'';j.cd.push({n:L.cd,q:1});j.lz=j.lu;return`Sanidade zerada sob ${L.n}: ${L.cd} ${L.fim}`}
+function luaJ(x,k){const L=NLUA(k),on=jg().lu===k,d=x[k],ky=x.k+':'+k,u=on?leUso(d):null,g=u?.vez&&usado(ky)>=u.vez,b=[...(u?[bt(g?'Devolver':'Usar',g?'fino':'cheio',()=>usaHab(`${x.n}, ${L.n}`,d,u,ky),{'data-k':'us-'+ky,'aria-label':`${g?'Devolver o uso de':'Usar'} ${x.n}, ${L.n}`})]:[]),...chips(`${x.n}, ${L.n}`,d)];
+ return h('div',{className:`luav ${L.c}${on?' on':''}`},h('p',{},h('b',{textContent:L.n+'. '}),h('span',{},...fmtBloco(d))),b.length?h('div',{className:'lin'},...b):'')}
+const faixaLua=j=>{const L=NLUA(j.lu);return h('div',{className:'luaon '+L.c},h('p',{},bolaL(L.c),h('b',{textContent:`${L.l} desperta`}),h('span',{textContent:' Habilidade original Ativa, −2 de Sanidade por turno'})),bt('Encerrar','fino',querEncerrar,{'data-k':'lue'}))};
+function secLeg(p){const j=jg(p),vz=!temLeg(p);return secJ('leg','poderes',j.lu?faixaLua(j):h('div',{className:'desp'},h('span',{textContent:'Despertar, ●'}),...['v','a'].map(k=>h('button',{type:'button',className:'bl '+NLUA(k).c,'data-k':'lu-'+k,'aria-label':'Despertar '+NLUA(k).n,onclick(){desperta(k)}},bolaL(NLUA(k).c),NLUA(k).n))),
+  vz?h('p',{className:'fraca',textContent:'O Item Legado ainda não está escrito.'}):'',...jogoLeg(p),vz&&!window.CAMP?h('div',{},bt('Escrever o Item Legado','fino',()=>{entra(false);vai(9)})):'')}
+
+/* o dano que sai junto do ataque de um inimigo; na Campanha, um toque aplica */
+const cartaoDn=r=>h('div',{className:'rdn'},h('b',{textContent:din(r.dn.tot)}),h('span',{},`de dano${r.dn.sub?' '+r.dn.sub:''}`,h('small',{textContent:r.dn.conta+(r.t.alvo?.def!=null?`. Defesa de ${r.t.alvo.n}: ${r.t.alvo.def}`:'')})));

@@ -59,8 +59,8 @@ function certaMais(r,f){
  r.cr=vet(f.cr).slice(0,40).map(certaCr);r.sec=chaves(f.sec,v=>{v=obj(v);const o=limpaV({n:txN(v.n,60)||null,off:!!v.off});return Object.keys(o).length?o:null});r.sc=vet(f.sc).slice(0,20).map(x=>({id:str(x?.id,40)||id(),n:str(x?.n,60)||'Seção',d:str(x?.d,9000)}));
  for(const k in r.op)for(const[z,t]of[[':animal','besta'],[':criatura','invoc'],[':corcel','corcel']])if(k.endsWith(z)){for(const n of r.op[k])if(n)r.cr.push(certaCr({t,n}));delete r.op[k]}}
 /* o estado da sessão: o que gastou, condições, contadores e rolagens guardadas */
-const RES=['','turno','cena','descanso'],SECJ=['vit','tur','cond','cont','dado','per','atq','cr','pod','mag','bol','not','hist'];
-function certoJg(j){j=obj(j);if(!Object.keys(j).length)return{};const n=(v,a=-99999,b=99999)=>N(v,0,a,b),o={pv:n(j.pv),pm:n(j.pm),san:n(j.san),ba:n(j.ba,0),mi:n(j.mi,0,99),tn:n(j.tn,0),at:n(j.at,0,99),al:n(j.al,0,99),pt:n(j.pt,0),ac:n(j.ac,0,20),re:n(j.re,0,9),cf:!!j.cf,co:str(j.co,90),mo:[0,1].map(i=>N(j.mo?.[i],0,0,9))};
+const RES=['','turno','cena','descanso'],SECJ=['vit','tur','cond','cont','dado','per','atq','cr','leg','pod','mag','bol','not','hist'];
+function certoJg(j){j=obj(j);if(!Object.keys(j).length)return{};const n=(v,a=-99999,b=99999)=>N(v,0,a,b),o={pv:n(j.pv),pm:n(j.pm),san:n(j.san),ba:n(j.ba,0),mi:n(j.mi,0,99),tn:n(j.tn,0),at:n(j.at,0,99),al:n(j.al,0,99),pt:n(j.pt,0),ac:n(j.ac,0,20),re:n(j.re,0,9),cf:!!j.cf,co:str(j.co,90),lu:['v','a'].includes(j.lu)?j.lu:'',lz:['v','a'].includes(j.lz)?j.lz:'',mo:[0,1].map(i=>N(j.mo?.[i],0,0,9))};
  o.us=chaves(j.us,v=>{const q=N(v?.[0],0,0,99),d=str(v?.[1],20);return q?[q,d]:null},300);o.cd=vet(j.cd).slice(0,60).map(x=>({n:str(x?.n,60),q:N(x?.q,1,1,99)})).filter(x=>x.n);
  o.cp=vet(j.cp).slice(0,60).map(x=>({id:str(x?.id,40)||id(),n:str(x?.n,60)||'Efeito',d:str(x?.d,3000),q:N(x?.q,1,1,99),rv:['v','d'].includes(x?.rv)?x.rv:'',re:str(x?.re,60)||'tudo',mo:str(x?.mo,20),on:x?.on!==false}));
  o.ct=vet(j.ct).slice(0,60).map(x=>({id:str(x?.id,40)||id(),n:str(x?.n,60)||'Contador',v:n(x?.v),m:x?.m==null||x.m===''?null:n(x.m),z:RES.includes(x?.z)?x.z:'',ch:!!x?.ch}));

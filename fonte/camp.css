@@ -37,3 +37,4 @@
 @media(max-width:1020px){.cel{display:inline-block!important}}
 .ord .vez,.ord .vez small{color:#2a1c02}.ord .vez input,.ord .vez .fino{color:var(--tinta)}.agora .tl,.alvos .tl{margin:0!important;padding-block:5px}
 .hab.pilha{gap:10px}
+.gp.lunar{background:#5c1713;box-shadow:0 0 0 2px #e0554b,0 0 16px #e0554b88}.gp.lunar.eud{background:#12305c;box-shadow:0 0 0 2px #4e8fe0,0 0 16px #4e8fe088}button.gp.lunar:hover{background:#74201a}button.gp.lunar.eud:hover{background:#1a4079}.gt small.gl{color:#fff;font-weight:700}.objl.ok>h3{color:var(--ok)}.frl{font:italic 400 21px/1.35 Almendra,Georgia,serif}
