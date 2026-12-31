@@ -1,0 +1,9 @@
+@media screen{
+html.escuro{--fundo:#10181b;--papel:#1a2428;--tinta:#e8efef;--fraca:#a3b4b8;--traco:#33434a;--linha:#62767d;--acao:#c2521f;--acao2:#a54317;--topo:#0a2029;--mesa:#113d49;--op:#26343a}
+html.escuro body{color-scheme:dark}
+html.escuro .fino{background:#26343a}html.escuro .fino:not([aria-pressed=true]):hover{background:#31434a}html.escuro .fino[aria-pressed=true],html.escuro .emb[aria-pressed=true]{background:#e8efef;border-color:#e8efef;color:#10181b}
+html.escuro input:not([type=range],[type=checkbox]),html.escuro select{background:#12191c}
+html.escuro .abas button:hover{background:#ffffff14}
+html.escuro .perigo{color:#ff9d9d;border-color:#c25a5a}html.escuro .perigo:hover{background:#97242a;color:#fff}
+html.escuro .aviso{background:#4a3413;color:#ffe9c2}html.escuro #recado{background:#e8efef;color:#10181b}
+}
