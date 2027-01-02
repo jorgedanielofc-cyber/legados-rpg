@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Gerador de Nomes</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="fontes.css">
+<meta name="description" content="Nomes para as 78 raças de Choisi, com os costumes de cada povo, e para cidades, tavernas, guildas, armas e criaturas.">
+<meta name="theme-color" content="#2a2458">
+<link rel="manifest" href="app.webmanifest">
+<link rel="icon" href="icone-192.png">
+<link rel="apple-touch-icon" href="icone-192.png">
+<meta name="apple-mobile-web-app-title" content="Nomes">
+<style>
+:root{--fundo:#dcd9ea;--ficha:#fff;--tinta:#221d3f;--fraca:#5c5778;--traco:#bcb6d6;--anil:#2a2458;--anil2:#3c3480;--carimbo:#b5281c;--ouro:#e3b23c;--campo:#fff;--mq:"Special Elite","Courier New",monospace}
+html.escuro{--fundo:#15122a;--ficha:#231e42;--tinta:#eceaf8;--fraca:#b0aacd;--traco:#453e70;--anil:#0f0c22;--anil2:#5a4fc0;--carimbo:#ff8d7e;--campo:#1b1735}
+*{box-sizing:border-box;min-width:0}body{margin:0;color-scheme:light;background:var(--fundo);color:var(--tinta);font:18px/1.4 "Alegreya Sans","Trebuchet MS",sans-serif;overflow-x:clip}html.escuro body{color-scheme:dark}
+h1,h2,p,ul{margin:0}ul{list-style:none;padding:0}[hidden]{display:none!important}button,input,select{font:inherit;color:inherit}button{cursor:pointer;min-height:44px}:focus-visible{outline:3px solid #2f6fe0;outline-offset:2px}html.escuro :focus-visible,header :focus-visible,.carimbar:focus-visible{outline-color:var(--ouro)}
+.w{width:min(1160px,100% - 28px);margin-inline:auto}header{background:var(--anil);color:#f4f2ff}header .w{display:flex;align-items:center;gap:10px;padding:10px 0}h1{font:400 clamp(21px,4vw,30px)/1.05 var(--mq);padding-top:5px}
+.inicio{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:44px;height:44px;padding:0 13px 0 10px;border:1.5px solid color-mix(in srgb,currentColor 48%,transparent);border-radius:8px;color:inherit;text-decoration:none;font-weight:700}.inicio:hover{background:#ffffff26}@media(max-width:700px){.inicio{padding:0}.inicio span{display:none}}
+.abas{background:var(--anil);color:#f4f2ff}.abas .w{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}.abas button{flex:1 0 auto;border:0;background:none;padding:9px 15px 11px;font-weight:700;border-radius:9px 9px 0 0;color:#cfc9ee}.abas button:hover{color:#fff}.abas [aria-pressed=true]{background:var(--fundo);color:var(--tinta)!important}
+main{display:grid;grid-template-columns:330px minmax(0,1fr);gap:26px;padding:24px 0 60px;align-items:start}
+.ped{display:grid;gap:17px;position:sticky;top:18px}.cp{display:grid;gap:5px}.cp>span,legend{font-weight:700;padding:0}fieldset{border:0;margin:0;padding:0;display:grid;gap:5px}
+select,.ini{width:100%;min-height:48px;border:1.5px solid var(--traco);border-radius:8px;background:var(--campo);padding:6px 12px;font-size:18px}.ini{font-family:var(--mq);padding-top:10px}
+.tres{display:grid;grid-template-columns:repeat(3,1fr)}.tres button{border:1.5px solid var(--traco);background:var(--campo);padding:4px 6px;font-weight:600}.tres button+button{border-left:0}.tres button:first-child{border-radius:8px 0 0 8px}.tres button:last-child{border-radius:0 8px 8px 0}
+.tres [aria-pressed=true],.tps [aria-pressed=true]{background:var(--anil2);border-color:var(--anil2);color:#fff}.tps{display:flex;flex-wrap:wrap;gap:7px}.tps button{border:1.5px solid var(--traco);border-radius:8px;background:var(--campo);padding:4px 13px;font-weight:600}.tps button:hover,.tres button:hover{border-color:var(--anil2)}
+.ch{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}.ch input{width:23px;height:23px;margin:0;accent-color:var(--anil2)}
+.carimbar{border:0;border-radius:10px;background:var(--anil2);color:#fff;font:400 22px/1 var(--mq);padding:16px 14px 11px;min-height:58px;width:100%}.carimbar:hover{filter:brightness(1.14)}.carimbar:active{transform:translateY(2px)}
+.cost{border-left:4px solid var(--carimbo);padding:2px 0 2px 13px;line-height:1.35}
+.fs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,262px),1fr));gap:13px}
+.fx{position:relative;background:var(--ficha);border-radius:4px;display:grid;grid-template-rows:1fr auto;box-shadow:0 1px 0 var(--traco),0 5px 14px #2a245817;-webkit-mask:radial-gradient(circle 9px at 0 calc(100% - 50px),#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 9px at 100% calc(100% - 50px),#0000 98%,#000) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle 9px at 0 calc(100% - 50px),#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 9px at 100% calc(100% - 50px),#0000 98%,#000) 100% 0/51% 100% no-repeat}
+.nm{border:0;background:none;text-align:left;padding:15px 17px 11px;display:grid;gap:5px;align-content:start;border-radius:4px}.nm b{font:400 23px/1.16 var(--mq);overflow-wrap:anywhere}.nm:hover b{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}.nm small{font-size:16px;line-height:1.3;color:var(--fraca);overflow-wrap:anywhere}.nm i{font:700 14.500px/1.2 "Alegreya Sans",sans-serif;color:var(--carimbo)}
+.ac{display:grid;grid-template-columns:1fr 1fr;border-top:2px dashed var(--traco);margin:0 13px}.ac button{border:0;background:none;padding:3px 4px;min-height:48px;font-size:16.500px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:7px}.ac button:hover{color:var(--carimbo)}.ac svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}.ac [aria-pressed=true] svg{fill:var(--ouro);stroke:#8f6203}
+.vz{grid-column:1/-1;padding:34px 12px;text-align:center;color:var(--fraca)}
+.gu{margin-top:34px;border-top:2px solid var(--traco);padding-top:16px}.gu .tt{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-bottom:8px}h2{font:400 24px/1.1 var(--mq);padding-top:5px}.fino{border:1.5px solid var(--traco);border-radius:8px;background:none;padding:4px 14px;font-weight:600}.fino:hover{border-color:var(--tinta)}
+.gl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border-top:1px solid var(--traco);padding:3px 0}.gl li:first-child{border-top:0}.gl .nm{padding:8px 0}.gl .nm b{font-size:20px}
+dialog{border:0;border-radius:12px;background:var(--fundo);color:var(--tinta);padding:20px;width:min(520px,100% - 24px);max-height:86vh}dialog::backdrop{background:#0f0c22b8}.dt{display:flex;gap:12px;justify-content:space-between;align-items:center;margin-bottom:12px}.pr{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.pr>div{display:grid;grid-template-columns:minmax(0,1fr) 46px;background:var(--ficha);border-radius:8px}.pr .nm{padding:12px 4px 8px 13px}.pr .nm b{font-size:20px}.es{border:0;background:none;display:grid;place-items:center}.es svg{width:21px;height:21px;fill:none;stroke:var(--fraca);stroke-width:2;stroke-linejoin:round}.es[aria-pressed=true] svg{fill:var(--ouro);stroke:#8f6203}
+#rec{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));translate:-50%;z-index:9;background:#14102e;color:#fff;border-radius:9px;padding:11px 18px;font-weight:600;box-shadow:0 6px 24px #0007;max-width:calc(100% - 28px)}
+.soh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr);gap:20px;padding:18px 0 110px}.ped{position:static;gap:14px}.carimbar{position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));width:auto;z-index:5;box-shadow:0 5px 22px #0f0c2270}#rec{bottom:calc(86px + env(safe-area-inset-bottom))}body.digita .carimbar{position:static}}
+@media(prefers-reduced-motion:no-preference){.cai .fx{animation:cai .26s both;animation-delay:calc(var(--i)*22ms)}@keyframes cai{from{opacity:0;transform:translateY(-9px) scale(1.03)}}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="w"><a class="inicio" href="../" title="Voltar para a tela inicial" aria-label="Início, todas as ferramentas"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M3 11.500 12 4l9 7.500M5.500 9.800V20h4.700v-5.600h3.600V20h4.700V9.800" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Início</span></a><h1>Gerador de Nomes</h1></div></header>
+<nav class="abas" aria-label="Nome de quê"><div class="w" id="abas"></div></nav>
+<main class="w"><section class="ped" id="ped" aria-label="O que você quer"></section><div><ul class="fs" id="fs" aria-label="Nomes sorteados"></ul><section class="gu" id="gu" hidden></section></div></main>
+<dialog id="dlg" aria-labelledby="dlt"></dialog><div id="rec" role="status" hidden></div>
+<script>
+'use strict';
+/*NOMES*/
+(()=>{
+const $=i=>document.getElementById(i),h=(t,p={},...k)=>{const e=document.createElement(t);for(const[a,v]of Object.entries(p)){if(v==null||v===false)continue;if(a in e&&!a.includes('-'))e[a]=v;else e.setAttribute(a,v===true?'':v)}for(const c of k.flat(3))if(c!=null&&c!==false&&c!=='')e.append(c);return e};
+const LS='legados-nomes',ABAS=[['gente','Gente'],...Object.keys(NOMEG.CAT).map(c=>[c,c])],s9=(v,n)=>typeof v==='string'?v.slice(0,n):'';
+const S={aba:'gente',raca:'',g:'',sob:true,tp:{},gu:[]};
+const certo=j=>{if(!j||typeof j!=='object')return;if(ABAS.some(x=>x[0]===j.aba))S.aba=j.aba;if(NOMEG.RACAS.includes(j.raca))S.raca=j.raca;if(['f','m'].includes(j.g))S.g=j.g;S.sob=j.sob!==false;for(const c in NOMEG.CAT)if(Object.hasOwn(NOMEG.CAT[c],j.tp?.[c]||''))S.tp[c]=j.tp[c];S.gu=(Array.isArray(j.gu)?j.gu:[]).slice(0,300).map(x=>({n:s9(x?.n,120),s:s9(x?.s,200),t:s9(x?.t,40)})).filter(x=>x.n)};
+try{certo(JSON.parse(localStorage.getItem(LS)))}catch{}
+const guarda=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch{}};addEventListener('storage',e=>{if(e.key===LS&&e.newValue)try{const g=JSON.parse(e.newValue).gu;certo({...S,gu:g});veGu();pintaE()}catch{}});
+let ini='',lote=[],tR;const rec=t=>{const r=$('rec');($('dlg').open?$('dlg'):document.body).append(r);r.textContent=t;r.hidden=false;clearTimeout(tR);tR=setTimeout(()=>r.hidden=true,2600)};
+async function copia(t,m){try{await navigator.clipboard.writeText(t)}catch{const a=h('textarea',{value:t,style:'position:fixed;opacity:0'});($('dlg').open?$('dlg'):document.body).append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch{}a.remove();if(!ok)return rec('Não consegui copiar daqui.')}rec(m||`${t}: copiado.`)}
+const N9='http://www.w3.org/2000/svg',svg=d=>{const s=document.createElementNS(N9,'svg'),p=document.createElementNS(N9,'path');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');p.setAttribute('d',d);s.append(p);return s},ESTR='M12 2.800l2.800 5.900 6.400.8-4.700 4.500 1.200 6.400L12 17.200l-5.700 3.200 1.200-6.400L2.800 9.500l6.400-.8Z',PARE='M4 8h11.500M12 4.500 15.500 8 12 11.500M20 16H8.500M12 12.500 8.500 16l3.500 3.500';
+const tem=n=>S.gu.some(x=>x.n===n),poe=x=>{if(tem(x.n))S.gu=S.gu.filter(y=>y.n!==x.n);else{if(S.gu.length>299)return rec('A lista encheu com 300 nomes. Tire alguns antes.');S.gu.unshift({n:x.n,s:x.s||'',t:x.t||''})}guarda();veGu();pintaE()};
+const pintaE=()=>{for(const b of document.querySelectorAll('[data-e]')){const on=tem(b.dataset.e);b.setAttribute('aria-pressed',String(on));const t=b.querySelector('span');if(t)t.textContent=on?'Guardado':'Guardar'}};
+const estrela=(x,cls,txt)=>h('button',{type:'button',className:cls,'data-e':x.n,'aria-pressed':String(tem(x.n)),'aria-label':`Guardar ${x.n}`,onclick(){poe(x)}},svg(ESTR),txt?h('span',{textContent:tem(x.n)?'Guardado':'Guardar'}):'');
+const nomeB=x=>h('button',{type:'button',className:'nm',title:'Copiar','aria-label':`Copiar ${x.n}`,onclick(){copia(x.n)}},h('b',{textContent:x.n}),x.s?h('small',{textContent:x.s}):'',x.t?h('i',{textContent:x.t}):'');
+function ficha(x,i){return h('li',{className:'fx',style:'--i:'+i},nomeB(x),h('div',{className:'ac'},estrela(x,'',true),h('button',{type:'button','aria-label':'Nomes parecidos com '+x.n,onclick(){parec(x)}},svg(PARE),h('span',{textContent:'Parecidos'}))))}
+/* variações: em nome próprio, mexe nas letras; em nome de coisa ou lugar, sorteia outros do mesmo tipo */
+const proprio=x=>x.r?!NOMEG.SEMINI.has(x.r):['Cidade','Invocação','Espécie de monstro','Casa nobre'].includes(x.t);
+function parec(x){const D=$('dlg'),cx=h('div',{className:'pr'}),faz=()=>{const pre=x.t==='Casa nobre'?'Casa ':'',l=proprio(x)?NOMEG.parecidos(x.n.replace(/^Casa |^(Rainha|Sacerdotisa|Princesa|Grã-Vizir|Regente|Rei|Sacerdote|Príncipe|Grão-Vizir) /,'')).map(n=>({n:pre+n,t:x.t})):mesmos(x,8);cx.replaceChildren(...l.map(y=>h('div',{},h('button',{type:'button',className:'nm','aria-label':'Copiar '+y.n,onclick(){copia(y.n)}},h('b',{textContent:y.n}),y.s?h('small',{textContent:y.s}):''),estrela(y,'es'))))};faz();
+ D.replaceChildren(h('div',{className:'dt'},h('h2',{id:'dlt',textContent:'Parecidos com '+x.n.split(/, /)[0]}),h('button',{type:'button',className:'fino',onclick(){D.close()}},'Fechar')),cx,h('p',{style:'margin-top:14px'},h('button',{type:'button',className:'fino',onclick:faz},'Mais variações')));D.showModal()}
+const mesmos=(x,q)=>{const l=[],v=new Set([x.n]);for(let i=0;i<90&&l.length<q;i++){const y=x.r?NOMEG.gente(x.r,{g:x.g,sob:S.sob}):NOMEG.outro(x.c,x.t);if(y&&!v.has(y.n)){v.add(y.n);l.push({...y,t:x.t})}}return l};
+const um1=()=>{if(S.aba==='gente'){const r=S.raca||NOMEG.RACAS[Math.floor(Math.random()*NOMEG.RACAS.length)],x=NOMEG.gente(r,{g:S.g,sob:S.sob,ini});return x&&{...x,r,t:r}}const c=S.aba,ts=Object.keys(NOMEG.CAT[c]),t=S.tp[c]||ts[Math.floor(Math.random()*ts.length)],x=NOMEG.outro(c,t,{ini,g:S.g});return x&&{...x,c,t}};
+function sorteia(){const l=[],v=new Set(lote.map(x=>x.n)),fim={};for(let i=0;i<160&&l.length<12;i++){const x=um1();if(!x){if(i>30&&!l.length)break;continue}if(v.has(x.n)&&i<110)continue;if(l.some(y=>y.n===x.n))continue;const q=x.n.split(' ').slice(1).join(' ');if(q&&fim[q]&&i<100)continue;if(q)fim[q]=1;v.add(x.n);l.push(x)}lote=l;ve(true)}
+function ve(novo){const f=$('fs');f.classList.remove('cai');f.replaceChildren(...(lote.length?lote.map(ficha):[h('li',{className:'vz'},S.aba==='gente'&&S.raca==='Drakins'?'Nome de Drakin sempre começa com T. Apague a letra ou comece com T.':`Nenhum nome começa com “${ini}” aqui. Tente uma letra só, ou outra escolha.`)]));if(novo){void f.offsetWidth;f.classList.add('cai')}}
+const liga=(t,on,f)=>h('button',{type:'button','aria-pressed':String(on),onclick:f},t);
+function pede(){const c=S.aba;$('abas').replaceChildren(...ABAS.map(([k,n])=>liga(n,k===c,()=>{S.aba=k;guarda();pede();sorteia();scrollTo(0,0)})));const muda=()=>{guarda();pede();sorteia()};
+ const gen=h('fieldset',{},h('legend',{textContent:'Nome'}),h('div',{className:'tres'},...[['','Tanto faz'],['f','Feminino'],['m','Masculino']].map(([k,n])=>liga(n,S.g===k,()=>{S.g=k;muda()}))));
+ const li=h('input',{className:'ini',maxLength:6,value:ini,placeholder:'Qualquer letra',autocomplete:'off',spellcheck:false,oninput(e){ini=e.target.value.replace(/[^\p{L}']/gu,'');clearTimeout(tI);tI=setTimeout(sorteia,350)},onkeydown(e){if(e.key==='Enter'){clearTimeout(tI);sorteia();e.target.blur()}}});
+ const foco=document.activeElement,era=foco?.closest?.('#ped,#abas')&&foco.tagName!=='INPUT'?foco.textContent:'';
+ $('ped').replaceChildren(...(c==='gente'?[h('label',{className:'cp'},h('span',{textContent:'Raça'}),h('select',{onchange(e){S.raca=e.target.value;muda();$('ped').querySelector('select').focus()}},h('option',{value:'',textContent:'Qualquer raça'}),...NOMEG.RACAS.map(r=>h('option',{value:r,textContent:r,selected:r===S.raca})))),NOMEG.COST[S.raca]?h('p',{className:'cost',textContent:NOMEG.COST[S.raca]}):'',gen,h('label',{className:'ch'},h('input',{type:'checkbox',checked:S.sob,onchange(e){S.sob=e.target.checked;guarda();sorteia()}}),'Com sobrenome ou apelido')]:
+  [h('fieldset',{},h('legend',{textContent:'Nome de quê'}),h('div',{className:'tps'},...['',...Object.keys(NOMEG.CAT[c])].map(t=>liga(t||'Tudo',(S.tp[c]||'')===t,()=>{if(t)S.tp[c]=t;else delete S.tp[c];muda()})))),S.tp[c]==='Chefe'?gen:'']).filter(x=>x!==''),h('label',{className:'cp'},h('span',{textContent:'Começa com'}),li),h('button',{type:'button',className:'carimbar',onclick(){sorteia();if(innerWidth<861)$('fs').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}},'Carimbar 12 nomes'));
+ if(era)[...document.querySelectorAll('#ped button,#abas button')].find(b=>b.textContent===era)?.focus({preventScroll:true})}
+let tI,apaga;
+function veGu(){const g=$('gu');g.hidden=!S.gu.length;if(!S.gu.length)return g.replaceChildren();const ls=h('button',{type:'button',className:'fino',onclick(){if(ls.textContent==='Tem certeza?'){S.gu=[];guarda();veGu();pintaE();return}ls.textContent='Tem certeza?';clearTimeout(apaga);apaga=setTimeout(()=>ls.textContent='Limpar',3000)}},'Limpar');
+ g.replaceChildren(h('div',{className:'tt'},h('h2',{textContent:`Guardados, ${S.gu.length}`}),h('div',{style:'display:flex;gap:8px'},h('button',{type:'button',className:'fino',onclick(){copia(S.gu.map(x=>x.n+(x.t?` (${x.t})`:'')+(x.s?`: ${x.s}`:'')).join('\n'),'Lista copiada.')}},'Copiar todos'),ls)),h('ul',{className:'gl'},...S.gu.map(x=>h('li',{},nomeB(x),h('button',{type:'button',className:'fino','aria-label':'Tirar '+x.n,onclick(){poe(x)}},'Tirar')))))}
+$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
+addEventListener('focusin',e=>document.body.classList.toggle('digita',e.target.className==='ini'));addEventListener('focusout',()=>document.body.classList.remove('digita'));
+pede();veGu();sorteia()})()
+</script>
+<script>if('serviceWorker'in navigator)navigator.serviceWorker.register('../sw.js').then(()=>navigator.serviceWorker.ready).then(r=>r.active.postMessage({guarda:["./","fontes.css","icone-192.png","app.webmanifest"].map(x=>new URL(x,location.href).href)})).catch(()=>{})</script>
+</body>
+</html>

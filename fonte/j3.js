@@ -84,6 +84,7 @@ const persDe=(p,c)=>h('div',{className:'pers'},...Object.entries(c.per).map(([n,
 const TELAS=[
 /* 1 */(p,c)=>[h('h2',{textContent:'Quem é?'}),h('p',{className:'guia',textContent:'Comece pela pessoa. O resto da ficha se ajusta ao nível que você marcar aqui.'}),
  papel('',h('div',{className:'campos'},txt('n','Nome do personagem'),txt('jog','Jogador'),campo('Nível',escolhe(Array.from({length:20},(_,i)=>i+1),p.niv,v=>muda(q=>{q.niv=+v;if(q.nd>q.niv)delete q.nd}),{'data-k':'niv'})),campo('Capítulos concluídos',numero(p.cap,{min:0,'data-k':'cap',onchange(e){muda(q=>{q.cap=N(e.target.value,0,0,99)})}}))),
+  h('div',{className:'lin'},bt(p.raca?'Sortear um nome da raça':'Sortear um nome','fino',()=>muda(q=>{q.n=nomeNovo(q)}),{'data-k':'snome'}),window.SITE?h('a',{className:'liga',href:'../nomes/',target:'_blank',rel:'noopener',textContent:'Abrir o Gerador de Nomes'}):''),
   p.classe&&p.niv<20?h('div',{className:'lin'},btSobe('fino'),h('span',{className:'fraca',textContent:'Para quem já joga: mostra só o que mudou e o que escolher.'})):'',
   txt('conc','Conceito em uma frase',{mx:300,ph:'Uma ex-guarda que ouve os mortos e finge que não'}),
   h('div',{className:'lin rlinha'},retrato(p),h('label',{className:'fino arquivo'},p.img?'Trocar retrato':'Pôr retrato',h('input',{type:'file',accept:'image/*','data-k':'img',onchange(e){figura(e.target.files[0]);e.target.value=''}})),p.img?bt('Ajustar recorte','fino',ajusta,{'data-k':'ajr'}):'',p.img?bt('Tirar imagem','fino',()=>muda(q=>{q.img=''})):'',campo('Cor da ficha',h('input',{type:'color',value:p.cor||corDe(p),'data-k':'cor',onchange(e){muda(q=>{q.cor=e.target.value})}}),'width:110px'),p.cor?bt('Usar a cor da classe','fino',()=>muda(q=>{q.cor=''})):'')),
@@ -168,7 +169,7 @@ function compra(o,gr){muda(p=>{if(/^Mochila/.test(o.n)){const m=p.it.find(mochil
 /* sorteio que respeita as regras */
 function sorteia(p){const{id:_i,em:_e,novo:_n,n:_m,niv:_v,jog:_j,cap:_c,img:_g,cor:_o,solto:_s,conc:_k,...zero}=fichaNova();Object.assign(p,zero,{raca:um(todos('raca')).n,classe:um(todos('classe')).n,origem:'',at:{},mais:[],sobe:{},pe:{},tr:[],op:{},po:{},ex:[],mg:[],it:[],prx:0,deus:'',pd:0,livre:false,opl:[]});if(Math.random()<.35){p.deus=um(todos('deus')).n;p.pd=3}completa(p)}
 function completa(p){
- if(!p.n)p.n=um(PRE)+um(SUF);if(!p.raca)p.raca=um(todos('raca')).n;if(!p.classe)p.classe=um(todos('classe')).n;
+ if(!p.raca)p.raca=um(todos('raca')).n;if(!p.n)p.n=nomeNovo(p,false);if(!p.classe)p.classe=um(todos('classe')).n;
  if(!p.origem){const o=um(todos('origem'));p.origem=o.n;p.it.push(...o.it.map(itemDe));if(!p.it.some(i=>i.g==='inicio'))p.it.push(...inicio());veste(p)}
  const og=acha('origem',p.origem);if(og&&!og.pe.length&&p.opl.filter(Boolean).length<2)p.opl=embaralha(Object.keys(PER).filter(x=>x!=='Ofício')).slice(0,2);
  const enche=()=>{for(let g=0;g<3;g++)for(const e of escolhas(p)){const l=(p.op[e.k]||[]).filter(Boolean);if(!e.l){const of=/Artesão/.test(e.t)?['Costura','Carpintaria','Joalheria']:['Alquimia','Ferraria','Culinária'];while(l.length<e.q)l.push(um(of));p.op[e.k]=l;continue}for(const x of embaralha(e.l))if(l.length<e.q&&!l.includes(x.n)&&!(e.po&&falta(p,calcula(p),x)))l.push(x.n);p.op[e.k]=l}};enche();
@@ -178,6 +179,8 @@ function completa(p){
  for(const e of crEspera(p,calcula(p)))while(p.cr.filter(x=>x.t===e.t).length<e.q){const M=MODELO[e.t],a={};if(M.pts){for(const k of M.at)a[k]=0;for(let i=0;i<M.pts;){const k=um(M.at);if(a[k]<4){a[k]++;i++}}}const x=certaCr({t:e.t,n:um(BICHO)+' '+um(PRE)+um(SUF),a,tam:um(M.tams),tip:M.tip,dt:um(M.dn||FIS),cor:M.cor?um(M.cor):''});if(M.cr)x.hb=embaralha(criaHb(e.t)).filter(y=>!/Necessita|Requer/.test(y.d)).slice(0,criatura(p,calcula(p),x).hq).map(y=>y.n);p.cr.push(x)}
  completaMg(p);gastaPP(p);
  if(!p.leg.n){const t=um(todos('item')).n;p.leg.t=t;p.leg.n='A definir: '+t.toLowerCase()}}
+/* o mesmo sorteio do Gerador de Nomes, no jeito da raça escolhida */
+const nomeNovo=(p,sob=true)=>{const r=acha('raca',p.raca),rs=NOMEG.RACAS;return(NOMEG.gente(rs.includes(p.raca)?p.raca:r?r.base||r.n:um(rs),{sob,tipo:r?.g})?.n||um(PRE)+um(SUF)).slice(0,80)};
 const BICHO=['Lobo','Urso','Falcão','Raposa','Pantera','Coruja','Javali','Serpente','Cervo','Lince'],PRE=['Al','Bra','Cor','Dar','El','Fen','Gal','Hes','Il','Jor','Kae','Lin','Mar','Nor','Or','Pel','Quin','Ros','Sal','Tar','Ul','Ves','Yas','Zel'],SUF=['ana','bert','cia','dric','ella','fina','gar','ian','isa','lor','mir','nara','olin','rick','sandra','thas','uel','vina','wen','ya'];
 
 const ORIG=new Map;function figura(a){if(!a)return;const u=URL.createObjectURL(a),p=P().id;recorta(u,d=>{ORIG.set(p,u);muda(q=>{q.img=d})},{fundo:corDe(P())})}
