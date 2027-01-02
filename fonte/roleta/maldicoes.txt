@@ -1,0 +1,154 @@
+# Nome (sem "Maldição") | tipo | quem (1, 2, T) | dura (C cena, D dia, S sessão) | o que faz | como quebrar
+@TZ
+do Sim e Não|Fala|1|S|Não pode falar "sim" nem "não". Cada vez que escapa, leva um peteleco invisível na testa e todos ouvem o estalo.|Responder dez perguntas seguidas sem escorregar.
+da Garota de Anime|Corpo|1|S|Vira uma garota de anime toda kawaii: olhos enormes, cabelo colorido, brilhinhos no ar e uma pose com grito para cada golpe.|Fazer um discurso sobre o poder da amizade e alguém chorar de verdade.
+das Mortes|Azar|1|S|Morre três vezes na sessão, sempre do jeito mais bobo possível, e volta logo depois como se nada tivesse acontecido. Só o grupo lembra.|Chegar na terceira. Na quarta, a morte já está de saco cheio e não vem buscar.
+da Troca|Corpo|2|S|Dois personagens trocam de corpo. Cada jogador passa a mandar na ficha do outro e precisa imitar o jeito dele.|Um elogiar de coração o corpo em que está.
+do Implante|Corpo|1|S|Acorda com peito e traseiro gigantescos. Nenhuma armadura fecha, nenhuma porta é larga o bastante e o equilíbrio virou lembrança.|Passar por um corredor estreito sem encostar em nada.
+da Lista de Palavras|Fala|1|S|Só pode falar as palavras de uma lista que o Mestre entrega na hora. O resto sai como silêncio.|Conseguir convencer alguém de alguma coisa usando só a lista.
+da História de I.A.|Mesa|1|C|Quem decide como o personagem age é uma inteligência artificial. O jogador pergunta, lê em voz alta e cumpre.|A I.A. se contradizer, o que costuma levar uns cinco minutos.
+do Michael Jackson|Jeito|1|S|Autoexplicativa. Só anda deslizando de costas, solta gritinhos agudos, perde uma das luvas e toda luta vira coreografia.|Fazer o grupo inteiro dançar junto, no passo.
+da Velha|Corpo|1|S|Vira uma velhinha meio surda. Entende tudo errado, chama todo mundo de "meu filho" e tem uma dor diferente para cada clima.|Alguém comer o prato inteiro que ela ofereceu e repetir.
+do Nordestino|Fala|1|S|Vira um nordestino das novelas da Globo: um sotaque que nenhum nordestino do mundo reconhece, um drama por cena e um coronel com quem acertar as contas.|Um nordestino de verdade corrigir o sotaque.
+da Discordância|Fala|1|S|Discorda de tudo. Até do que ele mesmo acabou de dizer, se alguém repetir.|Alguém discordar de que ele está amaldiçoado. Ele vai ter que discordar.
+do Gordo e do Magro|Corpo|2|S|Um fica redondo como um barril, o outro fino como um cabo de vassoura. Um rola ladeira abaixo, o outro voa com o vento.|Os dois se abraçarem até a média se acertar.
+da Voz|Mesa|1|S|O personagem escuta tudo que um jogador fala na mesa: comandos, piadas, planos e reclamações. Para ele, é uma voz vinda do céu.|Convencer a voz a ficar calada por cinco minutos.
+do Chihuahua|Corpo|1|S|Vira um chihuahua. Continua achando que tem dois metros de altura e treme de ódio sem motivo.|Alguém muito maior recuar de medo dele.
+do Amigo Secreto|Fala|1|S|Só fala das pessoas em mistério de amigo secreto: "a pessoa que eu vou chamar é alta, teimosa e me deve dinheiro".|Todos adivinharem de primeira três vezes seguidas.
+@NV
+do Narrador|Fala|1|S|Narra em voz alta tudo o que faz, na terceira pessoa. "Ele se aproxima em silêncio", grita ele.|Passar despercebido por alguém enquanto narra.
+da Rima|Fala|1|S|Tudo o que fala precisa rimar. Se não rimar, a frase sai de novo, mais alta, até dar certo.|Alguém responder com uma rima melhor.
+do Sussurro Invertido|Fala|1|D|Quando quer gritar, sussurra. Quando quer sussurrar, berra.|Contar um segredo para a praça inteira, sem querer.
+do Papagaio|Fala|1|C|Repete a última frase de quem falou antes dele, com a mesma voz, antes de dizer a sua.|Alguém falar com ele só por gestos durante a cena toda.
+da Sinceridade|Fala|1|D|Diz em voz alta a primeira coisa que pensa de cada pessoa que encontra.|Ser perdoado por três pessoas ofendidas no mesmo dia.
+do Vendedor|Fala|1|S|Tenta vender tudo que está perto, inclusive o que não é dele. Inclusive os amigos.|Fechar uma venda de verdade por um preço absurdo.
+do Poliglota Errado|Fala|1|D|Jura que fala a língua de qualquer pessoa. Traduz com toda a confiança e erra tudo.|Uma tradução inventada acabar sendo a certa.
+da Pergunta|Fala|1|S|Só consegue falar em forma de pergunta. Será que alguém vai aguentar?|Alguém responder a tudo com paciência por uma cena inteira.
+do Comentarista|Fala|1|C|Comenta a cena como se fosse uma partida: escalação, replay, tabela e um patrocinador que ninguém conhece.|Gritar "gol" na hora exata em que algo der certo.
+do Spoiler|Fala|1|D|Conta o final de toda história, piada e plano antes da hora.|Alguém conseguir surpreendê-lo.
+da Dublagem|Fala|1|S|A boca mexe, e a voz chega três segundos depois, com uma entonação que não combina com nada.|Cantar uma música inteira e a voz alcançar a boca.
+do Apelido|Fala|1|S|Esquece todos os nomes e inventa apelidos piores a cada vez. O apelido pega no resto do mundo.|Alguém agradecer pelo apelido.
+do Advogado|Fala|1|S|Só fala em juridiquês. Pedir água vira petição, e dar bom dia exige testemunha.|Perder uma causa para uma criança.
+da Plateia|Fala|1|S|Risadas, palmas e suspiros de uma plateia invisível acompanham tudo o que ele faz. Elas aparecem nas piores horas.|Fazer uma cena tão boa que a plateia peça bis e vá embora satisfeita.
+do Bilhete|Fala|1|D|Perdeu a voz. Cada frase cai do teto escrita num bilhete, com um erro de ortografia constrangedor.|Um bilhete sair sem erro nenhum.
+da Conversa Fiada|Fala|1|D|Toda conversa precisa passar antes pelo clima, pela família e pela coluna do outro. Só depois vem o assunto.|Alguém gostar tanto da conversa que esqueça o que queria.
+do Sotaque Viajante|Fala|1|S|O sotaque muda a cada cena, para o de um povo diferente. Ele não percebe e se ofende se comentarem.|Encontrar alguém com o mesmo sotaque na mesma hora.
+da Última Palavra|Fala|1|S|Precisa ter a última palavra em toda conversa. Se alguém falar depois, ele volta. Mesmo que já tenha ido embora.|Encontrar outra pessoa com a mesma mania e empatar.
+do Elogio Torto|Fala|1|D|Todo elogio sai como ofensa, e toda ofensa sai como elogio.|Um inimigo ficar emocionado com um xingamento.
+da Fofoca|Fala|1|D|Não guarda nada. O que lhe contarem chega na cidade antes dele, e chega aumentado.|Uma fofoca inventada virar verdade.
+do Duplo Sentido|Fala|1|C|Tudo o que fala soa como indireta. As pessoas riem, coram ou pedem para conversar lá fora.|Ler uma lista de compras sem ninguém rir.
+do Soluço|Fala|1|D|Soluça no meio da palavra importante. "Ataquem o... hic... pela direita!"|Um susto de verdade. Os de mentira só pioram.
+da Galinha|Corpo|1|S|Vira uma galinha com todas as lembranças, toda a dignidade e nenhum polegar.|Botar um ovo e alguém agradecer.
+do Gigante Pequeno|Corpo|1|S|Encolhe até caber num bolso. A voz continua do mesmo tamanho.|Vencer uma briga contra um bicho de estimação.
+da Cabeça de Balão|Corpo|1|C|A cabeça incha e fica leve. Sem uma corda amarrada na cintura, ele vai embora com a brisa.|Uma humilhação pública, que murcha qualquer um.
+do Cabelo Vivo|Corpo|1|S|O cabelo tem vontade própria. Aponta para quem está mentindo, abraça estranhos e odeia pente. Careca ganha um cabelo só para isso.|Um corte bonito o bastante para deixá-lo vaidoso e quieto.
+do Nariz de Cheiro|Corpo|1|D|O nariz triplica de tamanho e sente tudo num raio de um quilômetro. Inclusive os companheiros.|Achar uma flor e espirrar até o nariz desistir.
+da Barba|Corpo|1|D|Nasce uma barba que cresce um palmo por hora, não importa quem seja a vítima. À noite, ela já tem moradores.|Trançar a barba inteira com ajuda do grupo.
+do Bebê|Corpo|1|C|Volta a ter um ano de idade. A mente continua adulta, mas o corpo só sabe chorar, babar e agarrar dedos.|Dormir no colo de quem menos gosta dele.
+das Mãos Trocadas|Corpo|1|D|A mão direita virou esquerda, e a esquerda virou direita. Cumprimentar alguém é um acidente.|Amarrar os próprios sapatos.
+do Pescoço de Girafa|Corpo|1|D|O pescoço cresce dois metros. Vê longe, fala com quem está no andar de cima e descobre todos os lustres.|Ser útil para espiar por cima de um muro sem ser visto.
+do Espelho|Corpo|1|S|O reflexo dele saiu de férias. No lugar, aparece um desconhecido muito mais bonito, que dá conselhos.|Seguir um conselho do reflexo e se dar mal.
+da Sombra Atrasada|Corpo|1|S|A sombra chega cinco minutos depois e repete tudo o que ele fez, inclusive o que ele negou ter feito.|Dançar com a própria sombra.
+do Arco-íris|Corpo|1|S|Muda de cor conforme o que sente. Mentir fica roxo, paixão fica amarela e fome brilha no escuro.|Sentir três coisas ao mesmo tempo e travar num tom só.
+da Gelatina|Corpo|1|C|Os ossos tiram folga. Ele balança, treme, não cai direito e passa por baixo das portas.|Ficar em pé por um minuto inteiro.
+do Pé Rebelde|Corpo|1|D|Um dos pés quer ir para outro lugar e defende a ideia com muita convicção.|Ir aonde o pé quer. Geralmente é uma padaria.
+do Gato|Corpo|1|S|Corpo de gente, alma de gato. Derruba coisas da mesa olhando nos olhos dos outros e só entra em caixas.|Alguém aceitar o rato morto que ele trouxe de presente.
+do Cacto|Corpo|1|D|Cria espinhos no corpo todo sempre que alguém chega perto com carinho.|Ganhar um abraço mesmo assim.
+do Bigode|Corpo|T|D|Todos do grupo ganham bigodes magníficos. Quem tiver o menor passa a ser tratado como criança pelos outros.|Um barbeiro elogiar os bigodes em público.
+da Caveira Faladeira|Corpo|1|S|A caveira dentro dele ganha voz e opinião. Discute com ele no meio da noite e quer sair para ver o mundo.|Prometer à caveira um passeio, um dia, com calma.
+do Sono Trocado|Corpo|1|D|Dorme no meio de qualquer frase importante e acorda no meio de qualquer silêncio.|Alguém contar uma história tão boa que ele não queira dormir.
+do Umbigo|Corpo|1|D|O umbigo fala. É educado, culto e discorda das decisões do dono em público.|Pedir desculpas ao umbigo.
+da Centopeia|Corpo|1|C|Ganha mais quatro pares de pernas e nenhum treino. Correr exige coreografia.|Descer uma escada inteira sem tropeçar.
+do Duende do Sapato|Azar|1|D|Um duende mora no sapato dele e cobra aluguel. Se não receber, muda os móveis de lugar.|Encontrar uma casa melhor para o duende.
+do Arrepio Musical|Corpo|1|D|O corpo faz barulho de instrumento. Joelho é castanhola, estômago é tuba e espirro é prato.|Tocar uma música reconhecível.
+do Peixe|Corpo|1|D|Fora da água, sente falta de ar e reclama. Dentro da água, sente falta de ar e reclama também.|Achar o aquário do tamanho certo para a cabeça.
+da Estátua|Corpo|1|C|Quando ninguém olha, ele se mexe. Quando alguém olha, congela na pose em que estava.|Um pombo pousar e se sentir em casa.
+do Ímã|Corpo|1|D|Atrai metal. Talheres, moedas e a espada do colega vêm voando, com carinho e velocidade.|Ficar uma refeição inteira sem levar uma garfada.
+da Casquinha|Corpo|1|D|Derrete devagar no sol e congela na sombra. Deixa pegadas doces e é seguido por crianças e formigas.|Uma criança dizer que não gosta do sabor.
+do Cavalheiro|Jeito|1|S|Não consegue passar por uma porta antes de ninguém. Diante de outro educado, os dois ficam ali para sempre.|Empurrar alguém e pedir desculpas depois.
+do Vilão|Jeito|1|S|Precisa rir de forma maligna depois de toda boa ação e explicar o plano antes de executar.|O plano explicado dar certo mesmo assim.
+do Protagonista|Jeito|1|S|Está convencido de que o mundo gira em torno dele. Para no meio da rua, olha o horizonte e espera a música começar.|Passar uma cena inteira como figurante.
+do Figurante|Jeito|1|D|Ninguém lembra dele. Os amigos se apresentam de novo a cada encontro, com simpatia.|Fazer algo tão vergonhoso que ninguém esqueça.
+do Detetive|Jeito|1|S|Acusa alguém de um crime a cada cena, com toda a lógica e nenhuma prova. Reúne todo mundo na sala para isso.|Acertar uma acusação sem querer.
+da Mãe|Jeito|1|S|Vira a mãe do grupo. Pergunta se comeram, manda levar casaco e limpa rosto de guerreiro com cuspe no dedo.|Alguém ligar para ela de volta. Ou, na falta disso, escrever.
+da Paixonite|Jeito|1|D|Se apaixona pela primeira coisa que vê ao acordar. Coisa mesmo: cadeira conta.|Levar um fora. A cadeira também consegue.
+do Cachorro Interior|Jeito|1|D|Mantém a pose até alguém jogar um graveto.|Resistir a três gravetos. Ninguém passou do segundo.
+do Contador|Jeito|1|D|Anota cada favor, cada moeda e cada mordida do lanche dos outros. No fim do dia, apresenta a conta.|Alguém pagar tudo com juros.
+do Medo Ridículo|Jeito|1|S|Morre de medo de uma coisa inofensiva que o Mestre escolhe: colheres, patos, a cor bege.|Salvar a vida de alguém usando justamente aquilo.
+do Herói Aposentado|Jeito|1|S|Toda situação lembra uma história do tempo dele, que é longa, tem quatro primos e não chega a lugar nenhum.|A história, enfim, ter uma moral útil.
+da Superstição|Jeito|1|S|Cria uma regra nova por cena e obriga todos a cumprir: bater na madeira, não pisar em linha, girar antes de sentar.|Quebrar todas as regras de uma vez e nada acontecer.
+do Imitador|Jeito|1|D|Copia os gestos de quem está na frente. Quem percebe costuma se ofender.|Ficar na frente de um espelho até cansar.
+do Crítico de Comida|Jeito|1|D|Avalia tudo o que come, em voz alta, com nota. Inclusive poções, rações e um pouco de terra.|Comer algo tão bom que fique sem palavras.
+do Gastador|Jeito|1|D|Não consegue sair de uma loja de mãos vazias. Já tem três chapéus e um remo.|Uma das tralhas salvar o grupo.
+do Pombo|Jeito|1|D|Anda balançando a cabeça, mergulha em qualquer migalha e foge em bando, mesmo sozinho.|Ser aceito por pombos de verdade e recusar.
+da Dança|Jeito|1|S|Toda música o obriga a dançar. Assovio conta. Goteira com ritmo também.|Conduzir um inimigo numa dança até o fim.
+do Coveiro Animado|Jeito|1|D|Fica feliz em enterro e triste em festa. Ninguém o convida para nenhum dos dois.|Uma festa num cemitério.
+do Turista|Jeito|1|D|Para em cada esquina para admirar o lugar, pede indicação a todo mundo e anda em fila.|Um morador confundi-lo com alguém dali.
+da Educação Mortal|Jeito|1|S|Precisa se apresentar, com nome e título, antes de atacar qualquer pessoa.|O inimigo se apresentar também e os dois gostarem da conversa.
+da Concorrência|Jeito|2|S|Dois personagens disputam tudo: quem acorda primeiro, quem come mais rápido, quem pede desculpas melhor.|Um empate perfeito.
+do Mordomo|Jeito|1|D|Passa a servir o primeiro que der uma ordem. Serve muito bem e julga em silêncio.|Receber uma folga remunerada.
+do Influente|Jeito|1|S|Precisa contar tudo para os seus seguidores. Eles não existem, mas fazem perguntas.|Ganhar um seguidor de verdade, que o siga pela rua.
+da Coragem Burra|Jeito|1|C|Aceita qualquer desafio que comece com "duvido".|Alguém duvidar que ele consiga ficar quieto.
+do Colecionador|Jeito|1|D|Precisa guardar um objeto de cada lugar por onde passa. A maçaneta já foi.|Devolver tudo, com um pedido de desculpas para cada porta.
+do Bocejo|Jeito|T|C|Um boceja, todos bocejam. No meio do discurso do vilão é quando pega mais.|O vilão bocejar também.
+do Piso de Lava|Jeito|T|C|Todos têm certeza absoluta de que o chão é lava. Móveis viram ilhas, e colegas também.|Um corajoso pisar no chão e sobreviver.
+da Pedra no Sapato|Azar|1|D|Há uma pedrinha no sapato. Tirou? Tem outra. Descalço? Ela se adapta.|Dar um nome à pedrinha.
+da Torrada|Azar|1|S|Tudo que ele derruba cai do pior lado, na pior hora e no pé de alguém importante.|Uma coisa cair em pé.
+da Nuvem Particular|Azar|1|D|Uma nuvenzinha chove só nele, dentro de casa também. Ela fica triste se for ignorada.|Contar uma piada que faça a nuvem rir.
+do Ganso|Azar|1|S|Um ganso o persegue. Sempre o mesmo ganso. Ele atravessa oceanos, abre portas e nunca explica o motivo.|Descobrir o que o ganso perdeu e devolver.
+da Porta|Azar|1|D|Toda porta que ele empurra é de puxar. Toda porta que ele puxa é de empurrar.|Sair pela janela, que também estava trancada.
+da Música Presa|Azar|T|D|Uma música horrível gruda na cabeça de todos. Quem cantarolar passa para quem ainda não tinha.|Cantar inteira, com emoção, até o final.
+do Recibo|Azar|1|S|Tudo o que ele faz gera uma taxa. Um fiscal minúsculo aparece para cobrar, com carimbo.|Achar um erro na papelada do fiscal.
+do Sósia|Azar|1|S|Um sósia dele anda uma cidade à frente fazendo dívidas, promessas e inimigos.|Encontrar o sósia e descobrir que ele é mais querido.
+da Colher|Azar|1|D|Toda arma que ele saca vira uma colher. O dano é o mesmo, mas a dignidade não.|Derrotar um inimigo que peça desculpas à colher.
+do Gênio Literal|Azar|1|D|Um espírito realiza tudo o que ele diz, ao pé da letra. "Estou morto de fome" quase acabou mal.|Dizer algo tão vago que o espírito se demita.
+da Sorte Emprestada|Azar|2|S|Tudo que dá certo para um dá errado para o outro. Eles ainda não sabem quem é quem.|Os dois torcerem um pelo outro na mesma hora.
+do Trovão Dramático|Azar|1|S|Trovoa sempre que ele diz algo importante. Planos secretos deixaram de existir.|Dizer algo sem importância nenhuma e mesmo assim trovejar.
+da Meia|Azar|1|D|As meias dele somem uma por vez. As meias de todo mundo, aliás, estão no bolso dele.|Formar um par com duas meias achadas.
+do Convite|Azar|1|S|É convidado para todo casamento, batizado e enterro da região, e todos esperam um discurso.|Fazer um discurso tão ruim que o convite seja retirado.
+do Mapa|Azar|1|D|Qualquer mapa que ele segure mostra o caminho para a casa da avó dele.|Visitar a avó. Ela estava com saudade.
+do Cheiro|Azar|1|D|Cheira à comida preferida de quem está por perto. Os elogios começam bem e terminam com garfos.|Oferecer um lanche melhor do que ele.
+do Relógio|Azar|1|D|Chega atrasado em tudo, mesmo saindo na véspera. O mundo combina os horários pelas costas dele.|Chegar atrasado a algo que também atrasou.
+da Cadeira|Azar|1|D|Toda cadeira em que ele senta range, quebra ou pertencia a alguém muito maior que acabou de voltar.|Fazer a própria cadeira.
+da Vela de Aniversário|Azar|1|D|Todo mundo acha que é aniversário dele. Há bolo, cantoria e uma cobrança velada pelo presente do ano passado.|Ser mesmo o aniversário de alguém ali perto.
+do Autógrafo|Azar|1|S|É confundido com um artista famosíssimo. Pedem a música. Aquela. Ele não conhece.|Inventar a música e ela fazer sucesso.
+da Bagagem|Azar|1|D|A mochila dele fica com ciúme e morde quem chega perto. À noite, quer colo.|Comprar outra mochila para fazer companhia.
+da Estrada|Mundo|T|D|Toda estrada leva de volta à mesma taverna, onde o taverneiro já preparou a mesa.|Pagar a conta que ficou aberta da primeira vez.
+do Musical|Mundo|T|C|A cena virou um musical. Tudo que for dito precisa ser cantado, e os desconhecidos da rua já sabem a coreografia.|Um número final com todos no palco.
+do Teatro|Mundo|T|C|Aparece uma cortina, e uma plateia de sombras avalia a cena. Se ela vaiar, a cena recomeça.|Arrancar aplausos.
+dos Objetos Educados|Mundo|T|D|Portas pedem licença, baús dão bom dia e espadas perguntam se é mesmo necessário.|Agradecer a todos eles até o fim do dia.
+da Gravidade Distraída|Mundo|T|C|A gravidade às vezes esquece o grupo. Quando lembra, lembra com força.|Todos pularem na mesma hora para chamar a atenção dela.
+do Dia Repetido|Mundo|T|D|O dia recomeça sempre que alguém do grupo reclama dele.|Passar um dia inteiro sem uma reclamação.
+das Crianças|Mundo|T|S|Uma turma de crianças adota o grupo. Elas perguntam "por quê?" a tudo e contam segredos ao inimigo.|Deixar as crianças entediadas.
+do Nome Trocado|Mundo|T|S|O mundo embaralhou os nomes do grupo. Todos os chamam pelo nome errado, e os documentos confirmam.|Assinar com o nome errado algo importante.
+do Sonho Comum|Mundo|T|D|Todos sonham o mesmo sonho, em que um deles passa vergonha. No dia seguinte, ninguém consegue olhar para ele.|O envergonhado contar o sonho primeiro.
+da Fila|Mundo|T|D|Em todo lugar que chegam já existe uma fila. Ninguém sabe para quê, mas furar é imperdoável.|Chegar ao começo da fila e descobrir.
+da Feira|Mundo|T|C|Um feirante aparece em qualquer lugar, até em masmorra, e a barraca sempre bloqueia a saída.|Comprar três por dez, mesmo sem precisar.
+dos Animais Opinativos|Mundo|T|D|Os bichos falam, e só falam mal do grupo.|Um bicho fazer um elogio. O pombo está quase cedendo.
+do Silêncio Constrangedor|Mundo|T|C|Toda vez que alguém termina de falar, vem um silêncio enorme, e uma tosse ao longe.|Alguém conseguir puxar assunto.
+do Tamanho Errado|Mundo|T|C|O mundo encolheu, ou o grupo cresceu. As casas batem no joelho, e os guardas estão furiosos com a voz fina deles.|Pedir desculpas à vila, abaixado.
+do Final Feliz|Mundo|T|C|Todo inimigo derrotado revela um passado triste, um filho pequeno e uma carta não enviada.|Entregar uma das cartas.
+do Abraço|Grupo|2|C|Dois personagens ficam grudados num abraço. Lutar, comer e fugir, só em dupla.|Resolverem uma briga antiga.
+da Corda Invisível|Grupo|2|D|Os dois não conseguem se afastar mais de três metros. A corda puxa quem for mais leve.|Darem um nó na corda e tropeçarem juntos.
+do Casamento|Grupo|2|S|Para o mundo todo, os dois são casados há vinte anos. Até eles começam a discutir a louça.|Comemorar as bodas com uma festa.
+do Eco|Grupo|2|D|O que um sente, o outro sente. Dor, cócega, fome e vergonha.|Os dois rirem da mesma coisa ao mesmo tempo.
+da Marionete|Grupo|2|C|Um fala, o outro mexe a boca. Um decide, o outro anda. Nenhum está satisfeito.|Enganarem alguém com a apresentação.
+da Trouxa Trocada|Grupo|T|D|As bolsas do grupo trocaram de dono. Cada um só consegue abrir a que está com ele e comenta o que acha lá dentro.|Devolver tudo sem fazer nenhum comentário.
+do Líder|Grupo|T|D|A liderança passa para quem estiver usando o chapéu. O chapéu muda de cabeça sozinho.|O chapéu escolher a si mesmo.
+da Corrente de Favores|Grupo|T|D|Cada favor obriga quem recebeu a fazer um favor maior para outra pessoa. Já estão trocando casas.|Alguém pedir um favor impossível com muita educação.
+da Votação|Grupo|T|S|Nada acontece sem votação. Nem andar, nem comer, nem esquivar. Empate convoca segundo turno.|Uma decisão por unanimidade.
+do Traidor Fajuto|Grupo|1|S|Precisa agir como se fosse o traidor do grupo: risadinhas, bilhetes, olhares. Não está traindo ninguém.|O grupo descobrir o plano secreto, que era uma festa surpresa.
+da Mão Leve|Grupo|1|D|A mão dele rouba coisinhas dos colegas e devolve na bolsa errada.|A mão roubar algo do vilão.
+do Segredo Sorteado|Grupo|T|C|Cada um precisa revelar um segredo bobo. Quem não tiver, a maldição inventa, e todos acreditam.|O segredo mais bobo de todos ser escolhido por aplauso.
+do Dado Falante|Mesa|1|S|Antes de cada rolagem, o jogador precisa fazer um pedido educado ao dado. Sem pedido, sem rolagem.|O dado atender com um 20 natural.
+da Terceira Pessoa|Mesa|1|S|O jogador só pode falar do personagem como se fosse um parente distante: "esse aí, coitado, vai atacar de novo".|O parente distante fazer algo de que o jogador se orgulhe.
+do Som de Efeito|Mesa|1|S|O jogador faz com a boca o som de tudo que o personagem faz. Porta, espada, passos na grama.|Um som tão bom que a mesa peça de novo.
+da Mímica|Mesa|1|C|O jogador só pode descrever o que faz por mímica. Vale o que a mesa adivinhar.|Três adivinhações certas seguidas.
+do Chapéu|Mesa|1|S|O jogador usa na cabeça o primeiro objeto seguro que achar por perto. Se cair, o personagem tropeça.|Terminar uma cena séria inteira com o objeto na cabeça.
+do Jogador Trocado|Mesa|2|C|Dois jogadores trocam de ficha por uma cena. Cada um vai descobrir como o outro o imita.|Os dois pedirem a ficha de volta ao mesmo tempo.
+da Propaganda|Mesa|1|S|Antes de usar qualquer habilidade, o jogador precisa fazer uma propaganda de dez segundos dela.|Alguém da mesa dizer que compraria.
+do Documentário|Mesa|1|C|O jogador narra o próprio turno como documentário de natureza, falando baixinho para não assustar o bicho.|Outro jogador entrar na narração sem rir.
+da Palavra Proibida|Mesa|T|S|O Mestre sorteia uma palavra comum. Quem a disser tem o personagem atingido por uma torta vinda do nada.|O próprio Mestre dizer a palavra.
+do Nome Completo|Mesa|T|S|Só vale chamar os personagens pelo nome completo, com título. Quem errar repete com reverência.|Criarem um título maior do que o nome.
+do Conselheiro|Mesa|1|C|Quem decide as ações do personagem é o jogador à esquerda. O dono da ficha só pode reclamar.|O conselho ser tão bom que doa admitir.
+da Maldição|Azar|1|S|A maldição é não saber qual é a maldição. O Mestre ri, anota alguma coisa e não conta.|Parar de procurar.

@@ -32,6 +32,7 @@ os.makedirs(R+'tokens',exist_ok=True); open(R+'tokens/index.html','w').write(t)
 # ===== a Consulta junta os livros dos outros =====
 import subprocess,sys
 subprocess.run([sys.executable,F+'consulta/dados.py',R],check=True)
+subprocess.run([sys.executable,F+'roleta/maldicoes.py',R],check=True)
 
 _q=open(R+'consulta/index.html').read(); _a=_q.index('/*ELS*/')+7; _b=_q.index('/*FIMELS*/'); open(R+'consulta/index.html','w').write(_q[:_a]+L('elementos.js')+_q[_b:])
 

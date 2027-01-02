@@ -4,7 +4,7 @@ Ferramentas de mesa para Legados RPG e o mundo de Choisi.
 
 - [Criador de Ficha](criador/): Monte seu personagem passo a passo. As contas saem prontas, e o modo de jogo rola os dados e cuida de PV, PM e condições.
 - [Campanha](campanha/): A mesa ao vivo: cada jogador entra com a própria ficha, todos veem as barrinhas e as rolagens, e o Mestre rola em segredo e cuida da batalha inteira: ordem, inimigos, dano e condições.
-- [Roleta de Legados](roleta/): Gire a roda para sortear raça, classe, origem, divindade, magia ou o que faltar no personagem.
+- [Roleta de Legados](roleta/): Gire a roda para sortear raça, classe, origem, divindade, magia, maldições absurdas ou o que faltar no personagem.
 - [Ateliê de Tokens](tokens/): Transforme qualquer imagem em um token de mesa, com 90 bordas, cores à vontade, emblemas, nomes e números. A imagem não sai do aparelho.
 - [Gerador de Nomes](nomes/): Nomes no jeito de cada raça de Choisi, e também para lugares, grupos, coisas e criaturas.
 - [Forja de Inimigos](forja/): Crie monstros, chefes e NPCs em segundos, veja o perigo do encontro e mande tudo para a Campanha.
