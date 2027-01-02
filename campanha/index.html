@@ -746,9 +746,40 @@ function escolhasRaca(r){
  if(rb==='Autômatos'){const x=r.h.find(x=>/[Kk]it/.test(x.d)&&/escolh/i.test(x.d));if(x)o.push({k:'kits',t:x.n+', treino em kit',q:/dois|2/.test(x.d)?2:1,l:kits})}
  return o.map(x=>({...x,k:'r:'+r.n+':'+x.k,de:r.n}))}
 let IDIOMAS=['Comum'];
+/* poderes e talentos que pedem uma escolha na hora de pegar. MAISOP soma vagas a uma escolha que a classe já tem */
+const MAISOP={Batalhador:['Guerreiro','estilo'],'Segundo Estilo':['Dançarino','danca'],'Núcleo Híbrido':['Ciborgue','nucleo']};
+const TMAG=['Flamejante','Gélido','Ácido','Elétrico','Trovejante','Radiante','Necrótico','Psíquico','Místico','Venenoso'];
+const diz=(l,f)=>l.map(n=>({n,d:f(n)})),texPo=(k,n)=>L0.find(x=>x.c==='classe'&&x.n===k)?.po.find(x=>x.n===n)?.d||'',
+ minhas=(p,f,d)=>p.mg.map(n=>acha('magia',n)).filter(o=>o&&f(o)).map(o=>({n:o.n,d})),
+ eixoPe=(p,i)=>{const k=L0.find(x=>x.c==='classe'&&x.n==='Penitente'),t=k?eixos(k):[],m=p.op['c:Penitente:eixo']||[];return t.filter(x=>!m.some(Boolean)||m.includes(x.n)).map(x=>({n:x.n.split(/[–-]/)[i],d:(x.d.split('\n').find(l=>l.startsWith(i?'➤ Virtude':'➤ Pecado'))||'').replace(/^➤ \S+ /,'')}))};
+const POE={
+ 'Defesa de Aço':()=>['tipos de dano',2,diz(TMAG,n=>`Em Fúria, você tem resistência natural a dano ${n}.`)],
+ 'Novo Arsenal':()=>['flechas novas',3,[...texPo('Caçador','Novo Arsenal').matchAll(/^→ (Flecha [^.\n]+)\. ([^\n]+)/gm)].map(m=>({n:m[1],d:m[2]}))],
+ 'Adaptação':()=>['características',3,opcoes(texPo('Druida','Adaptação'))],
+ 'Aptidão Elemental':()=>['tipo de dano',1,diz(EL4,n=>`Resistência natural a dano ${n} e +1d na primeira vez, em cada turno, que causar esse dano.`)],
+ 'Afinidade Planar':()=>['tipo de dano',1,diz(['Flamejante','Gélido','Elétrico','Ácido','Radiante','Necrótico'],n=>`Suas invocações têm resistência natural a dano ${n}.`)],
+ 'Montaria Exótica':()=>['criatura',1,opcoes(texPo('Cavaleiro','Montaria Exótica'))],
+ 'Especialização Elemental':()=>['elemento',1,diz(['Fogo','Água','Terra','Ar','Luz','Trevas'],n=>`Suas magias que aplicam acúmulos de ${n} causam +1d de dano.`)],
+ 'Runa Mestra':()=>['runa',1,[...(L0.find(x=>x.c==='classe'&&x.n==='Escultor')?.fe||[]).map(f=>f.d).join('\n').matchAll(/^➤ (\p{L}+ \([^)]+\)): Passivo: (.*?) Quebra:/gmu)].map(m=>({n:m[1],d:'Passivo permanente: '+m[2]}))],
+ 'Pecado Capital':p=>['Pecado',1,eixoPe(p,0)],
+ 'Virtude Cardinal':p=>['Virtude',1,eixoPe(p,1)],
+ 'Divisão Arcana':p=>['magias',2,minhas(p,o=>/^uma criatura/i.test(dado(o,'Alvo ou área')),'Pode atingir um alvo a mais dentro do alcance.')],
+ 'Magia de Assinatura':p=>['magia',1,minhas(p,o=>dado(o,'Ação')==='●●','Uma vez por cena, custa só ● e menos 1 PM.')],
+ 'Ressonância Destrutiva':()=>['tipo de dano',1,diz(TMAG,n=>`Uma vez por turno, o dano ${n} que você causa aumenta em +1d.`)],
+ 'Vigor Especial':()=>['tipo de dano',1,diz(TMAG,n=>`Resistência natural a dano ${n}.`)],
+ 'Espírito Inquebrantável':()=>['teste resistido',1,diz(['Atletismo','Reflexo','Fortitude','Lucidez','Vontade','Presença'],n=>`Vantagem em testes resistidos de ${n}.`)],
+ 'Canalização Perfeita':p=>['magias',2,minhas(p,()=>true,'Recebe um Adicional Comum à sua escolha, sem gastar PM.')],
+ 'Magia Favorita':p=>['magia',1,minhas(p,o=>!/●●●|↩/.test(dado(o,'Ação')),'Uma vez por turno, o custo de ação cai em uma categoria.')],
+ 'Faz-Tudo':()=>['kits',2,todos('equip').filter(x=>x.g==='Kit').map(x=>({n:x.n,d:x.d}))],
+ Poliglota:()=>['idiomas',3,diz(IDIOMAS.filter(n=>n!=='Comum'),()=>'')],
+};
+const nomeCod=cod=>cod.split(':').slice(1).join(':');
+function escolhasPoder(p,c,l){const q={};for(const v of vagas(p)){const cod=naVaga(p,v);if(cod&&!cod.startsWith('h:')){const n=nomeCod(cod);q[n]=(q[n]||0)+1}}
+ for(const n in q){const m=MAISOP[n];if(m){const e=l.find(x=>x.k.endsWith(':'+m[1])&&x.k.startsWith('c:'));if(e)e.q+=q[n];else{const k=L0.find(x=>x.c==='classe'&&x.n===m[0]),b=k&&CHOC[m[0]](k,1).find(x=>x.k===m[1]);if(b)l.push({...b,k:'pw:'+n,q:q[n],de:n})}continue}
+  if(!POE[n])continue;const[t,x,o]=POE[n](p),tq=Math.min(x*q[n],o.length);if(tq)l.push({k:'pw:'+n,t:`${n}, ${t}`,q:tq,l:o,de:n})}}
 function escolhas(p){
  const c=acha('classe',p.classe),r=acha('raca',p.raca),o=acha('origem',p.origem),l=[...escolhasRaca(r)];
- if(c)l.push(...(CHOC[bn(c)]?.(c,p.niv)||[]).filter(x=>x.q>0).map(x=>({...x,k:'c:'+c.n+':'+x.k,de:c.n})));
+ if(c)l.push(...(CHOC[bn(c)]?.(c,p.niv)||[]).filter(x=>x.q>0).map(x=>({...x,k:'c:'+c.n+':'+x.k,de:c.n})));escolhasPoder(p,c,l);
  const irr=vagas(p).filter(v=>/:Irradiação$/.test(naVaga(p,v))).length;if(irr)l.push({k:'c:irradiacao',t:'Irradiação, resultados',q:2*irr,fx:1,de:'Irradiação',l:opcoes(L0.find(x=>x.n==='Feiticeiro')?.po.find(x=>x.n==='Irradiação')?.d||'').map(x=>({n:'Deturpação '+x.n,d:x.d}))});
  const poP=(k,n)=>opcoes(L0.find(x=>x.c==='classe'&&x.n===k)?.po.find(x=>x.n===n)?.d||'');if(vagas(p).some(v=>/:Herança Desperta$/.test(naVaga(p,v))))l.push({k:'c:heranca',t:'Herança Desperta, origem do sangue',q:1,de:'Herança Desperta',l:poP('Feiticeiro','Herança Desperta')});if(vagas(p).some(v=>/:Engenharia Adaptativa$/.test(naVaga(p,v))))l.push({k:'c:adaptativa',t:'Engenharia Adaptativa, modificação do Autômato',q:1,de:'Engenharia Adaptativa',l:poP('Engenheiro','Engenharia Adaptativa')});
  if(o&&/\(conforme|a sua escolha/.test(o.ti||''))l.push({k:'o:'+o.n+':oficio',t:/conforme/.test(o.ti)?'Kit de Artesão da sua guilda':'Especialidade do Kit de Artesão',q:1,livre:/conforme/.test(o.ti)?'Alquimia, Ferraria, Culinária…':'Costura, Carpintaria, Joalheria…',de:o.n});
@@ -768,7 +799,7 @@ function poder(p,cod){if(!cod)return null;const[t,...r]=cod.split(':'),n=r.join(
  if(t==='t'){const x=acha('talento',n);return x?{n,d:x.d,de:x.g==='Divino'?'Talento de '+x.u:'Talento Geral',casa:x.l==='CASA'}:null}
  const c=acha('classe',t),x=c?.po.find(y=>y.n===n);return x?{n,d:x.d,de:'Poder de '+c.n,casa:mudou(c,x)}:null}
 const usados=p=>new Set([...vagas(p).map(v=>naVaga(p,v)),...escolhas(p).filter(e=>e.po).flatMap(e=>(p.op[e.k]||[]).map(n=>p.classe+':'+n))].filter(Boolean));
-const repete=x=>/escolher (?:este|esta) (?:poder|talento|habilidade) (?:novamente|mais de uma vez|uma segunda vez)/.test(x.d);
+const repete=x=>/(?:escolher|adquirir) (?:este|esta) (?:poder|talento|habilidade) (?:novamente|mais de uma vez|uma segunda vez|até)|adquiri-lo novamente/.test(x.d);
 
 /* tudo o que o personagem tem, já com o que a pessoa editou */
 const chEd=(de,n)=>de+'|'+n;
@@ -1367,8 +1398,11 @@ function novaHab({hid,vaga,escolha,volta}){
    muda(q=>{if(hid){const i=q.hb.findIndex(y=>y.id===hid);q.hb[i]={id:hid,...e}}else if(escolha){const l=(q.op[escolha.k]||[]).filter(Boolean);q.op[escolha.k]=escolha.q===1?[nn]:[...(l.length>=escolha.q&&!q.solto?l.slice(1):l),nn];guardaEd(q,chEd(escolha.t,nn),{d:e.d,b:e.b})}else{const i=id();q.hb.push({id:i,...e});if(vaga){if(vaga.s==='livre')q.ex[vaga.i]='h:'+i;else q.po[vaga.k]='h:'+i}}});fecha();recado(nn+' na ficha.',true)}),volta?bt('Voltar','fino',volta):'',hid?bt('Tirar da ficha','perigo',()=>{muda(q=>{q.hb=q.hb.filter(y=>y.id!==hid);for(const k in q.po)if(q.po[k]==='h:'+hid)delete q.po[k];q.ex=q.ex.map(y=>y==='h:'+hid?NOLIVRE:y)});fecha();recado(x.n+' saiu da ficha.',true)}):''));n.focus()}
 
 /* escolhas e poderes */
+/* abre a janela de uma escolha */
+function pegaEscolha(e){const at=()=>(P().op[e.k]||[]).filter(Boolean),tira=n=>muda(q=>{const l=(q.op[e.k]||[]).filter(Boolean),i=l.indexOf(n);if(i>=0)l.splice(i,1);q.op[e.k]=l}),pega=()=>pegaEscolha(e);
+ seletor({tit:e.t,abas:[{t:e.t,l:()=>e.l,cod:x=>x.n,rep:!!e.fx,trava:e.po?x=>falta(P(),K,x):null}],criar:e.po?null:{t:'Escrever outra',f:()=>novaHab({escolha:e,volta:pega})},tem:at,qtd:()=>`${at().length} de ${e.q}.`,pega:n=>{const l=at();muda(q=>{q.op[e.k]=e.q===1?[n]:[...(l.length>=e.q&&!q.solto?l.slice(1):l),n]});if(e.q===1){fecha();return false}},tira})}
 function bloco(p,e,c){const at=()=>(P().op[e.k]||[]).filter(Boolean),s=at(),tira=n=>muda(q=>{const l=(q.op[e.k]||[]).filter(Boolean),i=l.indexOf(n);if(i>=0)l.splice(i,1);q.op[e.k]=l}),
- pega=()=>seletor({tit:e.t,abas:[{t:e.t,l:()=>e.l,cod:x=>x.n,rep:!!e.fx,trava:e.po?x=>falta(P(),K,x):null}],criar:e.po?null:{t:'Escrever outra',f:()=>novaHab({escolha:e,volta:pega})},tem:at,qtd:()=>`${at().length} de ${e.q}.`,pega:n=>{const l=at();muda(q=>{q.op[e.k]=e.q===1?[n]:[...(l.length>=e.q&&!q.solto?l.slice(1):l),n]});if(e.q===1){fecha();return false}},tira});
+ pega=()=>pegaEscolha(e);
  return h('div',{className:'hab'},h('div',{className:'lin entre'},h('h3',{},e.t,h('span',{className:'fraca',style:'font-weight:500',textContent:`  ${s.length} de ${e.q}`})),e.l?bt(s.length>=e.q?'Trocar':'Escolher',s.length>=e.q?'fino':'cheio',pega,{'data-k':'e-'+e.k,'aria-label':'Escolher '+e.t}):''),
   s.length>e.q&&!p.solto?h('p',{className:'aviso',textContent:`Neste nível valem só ${e.q}. As ${s.length-e.q} últimas não entram na conta.`}):'',
   e.l?h('div',{className:'pilha',style:'gap:2px'},...s.map(n=>{const x=c.tem.find(y=>y.g==='escolha'&&y.de===e.t&&y.n0===n)||c.fora.find(y=>y.de===e.t&&y.n0===n);return x?linHab(x,x.off?'tirada da conta':''):h('div',{className:'lin entre'},h('b',{className:'fraca',textContent:n}),bt('Tirar','fino',()=>tira(n)))})):'',
@@ -1376,7 +1410,7 @@ function bloco(p,e,c){const at=()=>(P().op[e.k]||[]).filter(Boolean),s=at(),tira
 function pegaPoder(v){
  const p=P(),cl=acha('classe',p.classe),usad=()=>[...usados(P())],tg={t:'Talentos Gerais',l:()=>todos('talento').filter(x=>x.g==='Geral').sort(porNome),cod:x=>'t:'+x.n,trava:x=>falta(P(),K,x)},td={t:'Talentos Divinos',l:()=>todos('talento').filter(x=>x.g==='Divino'&&(v.s!=='divino'||x.u===deus1(p))).sort(porNome),cod:x=>'t:'+x.n,sub:x=>x.u,trava:x=>falta(P(),K,x)},pc=cl&&{t:'Poderes de '+cl.n,l:()=>[...cl.po].sort(porNome),cod:x=>cl.n+':'+x.n,...(cl.po.some(x=>x.l==='CH')?{sub:x=>x.l==='CH'?'Crônicas Heroicas':'',filtro:{t:'Os dois livros',l:['Legados RPG','Crônicas Heroicas'],f:x=>x.l==='CH'?'Crônicas Heroicas':'Legados RPG'}}:{}),trava:x=>falta(P(),K,x)},
  vol=()=>pegaPoder(v),abas=v.s==='divino'?[td]:v.s==='geral'?[tg]:[pc,tg,...(v.s==='livre'?[td]:[])].filter(Boolean);
- seletor({tit:v.t,abas,criar:{t:'Escrever o meu',f:()=>novaHab({vaga:v,volta:vol})},tem:usad,qtd:()=>'',pega:cod=>{muda(q=>{if(v.s==='livre')q.ex[v.i]=cod;else q.po[v.k]=cod});fecha();recado(cod.split(':').slice(1).join(':')+' na ficha.',true);return false},tira:cod=>muda(q=>{for(const k in q.po)if(q.po[k]===cod)delete q.po[k];q.ex=q.ex.map(x=>x===cod?NOLIVRE:x);for(const k in q.op)if(cod.startsWith(q.classe+':')&&k.endsWith(':implante'))q.op[k]=q.op[k].filter(n=>q.classe+':'+n!==cod)})})}
+ seletor({tit:v.t,abas,criar:{t:'Escrever o meu',f:()=>novaHab({vaga:v,volta:vol})},tem:usad,qtd:()=>'',pega:cod=>{const es0=Object.fromEntries(escolhas(P()).map(e=>[e.k,e.q]));muda(q=>{if(v.s==='livre')q.ex[v.i]=cod;else q.po[v.k]=cod});fecha();recado(nomeCod(cod)+' na ficha.',true);const nv=escolhas(P()).find(e=>e.l&&e.q>(es0[e.k]||0)&&(P().op[e.k]||[]).filter(Boolean).length<e.q);if(nv)setTimeout(()=>pegaEscolha(nv));return false},tira:cod=>muda(q=>{for(const k in q.po)if(q.po[k]===cod)delete q.po[k];q.ex=q.ex.map(x=>x===cod?NOLIVRE:x);for(const k in q.op)if(cod.startsWith(q.classe+':')&&k.endsWith(':implante'))q.op[k]=q.op[k].filter(n=>q.classe+':'+n!==cod)})})}
 
 /* magias */
 function pegaMagia(){seletor({tit:'Magias',criar:{t:'Escrever a minha',f:()=>editaMagia('',pegaMagia)},abas:[{t:'Magias',l:()=>todos('magia').sort(porNome),cod:x=>x.n,sub:x=>x.f.slice(0,3).map(y=>y[1]).join(' · ')+(x.f.find(y=>y[0]==='Teste')?' · '+x.f.find(y=>y[0]==='Teste')[1]:''),filtro:{t:'Qualquer ação',l:['●','●●','●●●','○','↩'],f:x=>x.g}}],tem:()=>P().mg,qtd:()=>K.v.mag?`${P().mg.length} de ${K.v.mag}.`:`${P().mg.length} na ficha.`,pega:n=>{if(P().mg.length>=K.v.mag&&K.v.mag&&!P().solto)recado('Você já passou do número de magias do nível.');muda(q=>{q.mg.push(n)})},tira:n=>muda(q=>{q.mg=q.mg.filter(x=>x!==n)})})}
@@ -1635,7 +1669,7 @@ function editaCont(x,novo){const e=x||novo||{},n=linha(e.n,{maxLength:60,placeho
 /* lê ação, custo e limite de uso no começo do texto da habilidade */
 const VEZ={uma:1,duas:2,'três':3,quatro:4};
 function leUso(d){const r={ac:'',pm:0,vez:0,por:'',out:null,ga:null};let q=0;for(const s0 of semFmt(d).slice(0,320).replace(/^I Ação\./,'●.').replace(/([●○])\.(?=\d)/,'$1. ').split(/\.\s+|\.$/).slice(0,9)){const s=s0.trim(),fe=q++<4;let m;if(m=s.match(/^(●{1,3}\+?|○|↩\uFE0E?)$/))r.ac||=m[1];else if(m=s.match(/^(\d{1,2}) PM$/))r.pm||=+m[1];else if(m=s.match(/^\+(\d{1,2}) (\p{Lu}\p{L}+)$/u))r.ga||=[+m[1],m[2]];else if((m=s.match(/^(uma|duas|três|quatro) vez(?:es)? por (turno|rodada|cena|descanso|sessão|batalha|dia)\b(.*)$/i))&&(!m[3]||fe)){r.vez||=VEZ[m[1].toLowerCase()];r.por||=m[2].toLowerCase()}else if(m=s.match(/^(\d{1,2}) (\p{Lu}[\p{L}]+(?: de \p{Lu}\p{L}+)?)$/u))r.out||=[+m[1],m[2]]}return r.ac||r.pm||r.vez||r.out?r:null}
-function usosDe(p,c){const es=escolhas(p),l=[];for(const x of c.tem){if(x.de==='Idioma à escolha')continue;const d=x.g==='classe'&&!x.mex?enxuga(x.d,es):x.d,u=leUso(d),su=[];for(const s of semFmt(d).split('\n')){const m=s.match(/^[→➤]\s*(?:\([^)]*\)\s*)?([^:.●○↩]{2,60}?)[:.]\s+(.*)$/);if(m){let t=m[2],n=m[1].trim();const y=t.match(/\(Habilidade\) ([^.]+)\.\s+(.*)$/);if(y){n=y[1];t=y[2]}const w=leUso(t);if(/\([^)]*$/.test(n))n=n.replace(/\s*\([^)]*$/,'');if(w&&(w.ac||w.pm||w.out))su.push({n,d:t,u:w,k:x.k+'>'+n})}}l.push({x,d,u,su})}return l}
+function usosDe(p,c){const es=escolhas(p),l=[];for(const x of c.tem){if(x.de==='Idioma à escolha')continue;const d=(x.g==='classe'||x.g==='poder'&&POE[x.n0])&&!x.mex?enxuga(x.d,es):x.d,u=leUso(d),su=[];for(const s of semFmt(d).split('\n')){const m=s.match(/^[→➤]\s*(?:\([^)]*\)\s*)?([^:.●○↩]{2,60}?)[:.]\s+(.*)$/);if(m){let t=m[2],n=m[1].trim();const y=t.match(/\(Habilidade\) ([^.]+)\.\s+(.*)$/);if(y){n=y[1];t=y[2]}const w=leUso(t);if(/\([^)]*$/.test(n))n=n.replace(/\s*\([^)]*$/,'');if(w&&(w.ac||w.pm||w.out))su.push({n,d:t,u:w,k:x.k+'>'+n})}}l.push({x,d,u,su})}return l}
 /* dados escritos no texto, com o aumento por nível quando ele é claro */
 function dadosDe(t,niv){t=semFmt(t);const l=[...String(t).matchAll(/(\d{1,2})d(\d{1,3})((?:\s*\+\s*(?:\d+d?\d*|(?:o )?(?:seu )?valor de \p{L}+))*)([^.\n]{0,40})/gu)],sobe=String(t).match(/aumenta em \+1d nos níveis ([\d, e]+)/),r=[];for(const m of l){if(/[+−-]\s*$/.test(t.slice(Math.max(0,m.index-3),m.index))&&/\dd\d+\s*[+−-]\s*$/.test(t.slice(0,m.index)))continue;let q=+m[1];if(sobe&&l.length===1)q+=(sobe[1].match(/\d+/g)||[]).filter(n=>niv>=+n).length;const cu=/^\s*(?:de )?(?:PV|pontos de vida|cura)/i.test(m[4]),tp=m[4].match(/^\s*(?:de )?dano (?:de )?(\p{Lu}\p{L}+)/u)?.[1]||m[4].match(/^\s*(?:de )?(\p{Lu}\p{L}+)/u)?.[1]||'',f=`${q}d${m[2]}${m[3].replace(/(?:o )?(?:seu )?valor de (\p{L}+)/gu,'$1')}`;if(tp==='PV'||cu){r.push({f,cura:true,t:'PV'})}else r.push({f,t:tp})}const v=new Set;return r.filter(x=>!v.has(x.f+x.t)&&v.add(x.f+x.t)).slice(0,5)}
 const chips=(tit,t)=>dadosDe(t,P().niv).map(x=>bt(`${x.f} ${x.t}`.trim(),'fino',()=>rolaDano(tit,x.f+(x.t&&!x.cura?' '+x.t:''),{cura:x.cura}),{'aria-label':`Rolar ${x.f} ${x.t} de ${tit}`,'data-k':`ch-${tit}-${x.f}${x.t}`}));

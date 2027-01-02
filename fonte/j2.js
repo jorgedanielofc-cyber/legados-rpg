@@ -60,9 +60,40 @@ function escolhasRaca(r){
  if(rb==='Autômatos'){const x=r.h.find(x=>/[Kk]it/.test(x.d)&&/escolh/i.test(x.d));if(x)o.push({k:'kits',t:x.n+', treino em kit',q:/dois|2/.test(x.d)?2:1,l:kits})}
  return o.map(x=>({...x,k:'r:'+r.n+':'+x.k,de:r.n}))}
 let IDIOMAS=['Comum'];
+/* poderes e talentos que pedem uma escolha na hora de pegar. MAISOP soma vagas a uma escolha que a classe já tem */
+const MAISOP={Batalhador:['Guerreiro','estilo'],'Segundo Estilo':['Dançarino','danca'],'Núcleo Híbrido':['Ciborgue','nucleo']};
+const TMAG=['Flamejante','Gélido','Ácido','Elétrico','Trovejante','Radiante','Necrótico','Psíquico','Místico','Venenoso'];
+const diz=(l,f)=>l.map(n=>({n,d:f(n)})),texPo=(k,n)=>L0.find(x=>x.c==='classe'&&x.n===k)?.po.find(x=>x.n===n)?.d||'',
+ minhas=(p,f,d)=>p.mg.map(n=>acha('magia',n)).filter(o=>o&&f(o)).map(o=>({n:o.n,d})),
+ eixoPe=(p,i)=>{const k=L0.find(x=>x.c==='classe'&&x.n==='Penitente'),t=k?eixos(k):[],m=p.op['c:Penitente:eixo']||[];return t.filter(x=>!m.some(Boolean)||m.includes(x.n)).map(x=>({n:x.n.split(/[–-]/)[i],d:(x.d.split('\n').find(l=>l.startsWith(i?'➤ Virtude':'➤ Pecado'))||'').replace(/^➤ \S+ /,'')}))};
+const POE={
+ 'Defesa de Aço':()=>['tipos de dano',2,diz(TMAG,n=>`Em Fúria, você tem resistência natural a dano ${n}.`)],
+ 'Novo Arsenal':()=>['flechas novas',3,[...texPo('Caçador','Novo Arsenal').matchAll(/^→ (Flecha [^.\n]+)\. ([^\n]+)/gm)].map(m=>({n:m[1],d:m[2]}))],
+ 'Adaptação':()=>['características',3,opcoes(texPo('Druida','Adaptação'))],
+ 'Aptidão Elemental':()=>['tipo de dano',1,diz(EL4,n=>`Resistência natural a dano ${n} e +1d na primeira vez, em cada turno, que causar esse dano.`)],
+ 'Afinidade Planar':()=>['tipo de dano',1,diz(['Flamejante','Gélido','Elétrico','Ácido','Radiante','Necrótico'],n=>`Suas invocações têm resistência natural a dano ${n}.`)],
+ 'Montaria Exótica':()=>['criatura',1,opcoes(texPo('Cavaleiro','Montaria Exótica'))],
+ 'Especialização Elemental':()=>['elemento',1,diz(['Fogo','Água','Terra','Ar','Luz','Trevas'],n=>`Suas magias que aplicam acúmulos de ${n} causam +1d de dano.`)],
+ 'Runa Mestra':()=>['runa',1,[...(L0.find(x=>x.c==='classe'&&x.n==='Escultor')?.fe||[]).map(f=>f.d).join('\n').matchAll(/^➤ (\p{L}+ \([^)]+\)): Passivo: (.*?) Quebra:/gmu)].map(m=>({n:m[1],d:'Passivo permanente: '+m[2]}))],
+ 'Pecado Capital':p=>['Pecado',1,eixoPe(p,0)],
+ 'Virtude Cardinal':p=>['Virtude',1,eixoPe(p,1)],
+ 'Divisão Arcana':p=>['magias',2,minhas(p,o=>/^uma criatura/i.test(dado(o,'Alvo ou área')),'Pode atingir um alvo a mais dentro do alcance.')],
+ 'Magia de Assinatura':p=>['magia',1,minhas(p,o=>dado(o,'Ação')==='●●','Uma vez por cena, custa só ● e menos 1 PM.')],
+ 'Ressonância Destrutiva':()=>['tipo de dano',1,diz(TMAG,n=>`Uma vez por turno, o dano ${n} que você causa aumenta em +1d.`)],
+ 'Vigor Especial':()=>['tipo de dano',1,diz(TMAG,n=>`Resistência natural a dano ${n}.`)],
+ 'Espírito Inquebrantável':()=>['teste resistido',1,diz(['Atletismo','Reflexo','Fortitude','Lucidez','Vontade','Presença'],n=>`Vantagem em testes resistidos de ${n}.`)],
+ 'Canalização Perfeita':p=>['magias',2,minhas(p,()=>true,'Recebe um Adicional Comum à sua escolha, sem gastar PM.')],
+ 'Magia Favorita':p=>['magia',1,minhas(p,o=>!/●●●|↩/.test(dado(o,'Ação')),'Uma vez por turno, o custo de ação cai em uma categoria.')],
+ 'Faz-Tudo':()=>['kits',2,todos('equip').filter(x=>x.g==='Kit').map(x=>({n:x.n,d:x.d}))],
+ Poliglota:()=>['idiomas',3,diz(IDIOMAS.filter(n=>n!=='Comum'),()=>'')],
+};
+const nomeCod=cod=>cod.split(':').slice(1).join(':');
+function escolhasPoder(p,c,l){const q={};for(const v of vagas(p)){const cod=naVaga(p,v);if(cod&&!cod.startsWith('h:')){const n=nomeCod(cod);q[n]=(q[n]||0)+1}}
+ for(const n in q){const m=MAISOP[n];if(m){const e=l.find(x=>x.k.endsWith(':'+m[1])&&x.k.startsWith('c:'));if(e)e.q+=q[n];else{const k=L0.find(x=>x.c==='classe'&&x.n===m[0]),b=k&&CHOC[m[0]](k,1).find(x=>x.k===m[1]);if(b)l.push({...b,k:'pw:'+n,q:q[n],de:n})}continue}
+  if(!POE[n])continue;const[t,x,o]=POE[n](p),tq=Math.min(x*q[n],o.length);if(tq)l.push({k:'pw:'+n,t:`${n}, ${t}`,q:tq,l:o,de:n})}}
 function escolhas(p){
  const c=acha('classe',p.classe),r=acha('raca',p.raca),o=acha('origem',p.origem),l=[...escolhasRaca(r)];
- if(c)l.push(...(CHOC[bn(c)]?.(c,p.niv)||[]).filter(x=>x.q>0).map(x=>({...x,k:'c:'+c.n+':'+x.k,de:c.n})));
+ if(c)l.push(...(CHOC[bn(c)]?.(c,p.niv)||[]).filter(x=>x.q>0).map(x=>({...x,k:'c:'+c.n+':'+x.k,de:c.n})));escolhasPoder(p,c,l);
  const irr=vagas(p).filter(v=>/:Irradiação$/.test(naVaga(p,v))).length;if(irr)l.push({k:'c:irradiacao',t:'Irradiação, resultados',q:2*irr,fx:1,de:'Irradiação',l:opcoes(L0.find(x=>x.n==='Feiticeiro')?.po.find(x=>x.n==='Irradiação')?.d||'').map(x=>({n:'Deturpação '+x.n,d:x.d}))});
  const poP=(k,n)=>opcoes(L0.find(x=>x.c==='classe'&&x.n===k)?.po.find(x=>x.n===n)?.d||'');if(vagas(p).some(v=>/:Herança Desperta$/.test(naVaga(p,v))))l.push({k:'c:heranca',t:'Herança Desperta, origem do sangue',q:1,de:'Herança Desperta',l:poP('Feiticeiro','Herança Desperta')});if(vagas(p).some(v=>/:Engenharia Adaptativa$/.test(naVaga(p,v))))l.push({k:'c:adaptativa',t:'Engenharia Adaptativa, modificação do Autômato',q:1,de:'Engenharia Adaptativa',l:poP('Engenheiro','Engenharia Adaptativa')});
  if(o&&/\(conforme|a sua escolha/.test(o.ti||''))l.push({k:'o:'+o.n+':oficio',t:/conforme/.test(o.ti)?'Kit de Artesão da sua guilda':'Especialidade do Kit de Artesão',q:1,livre:/conforme/.test(o.ti)?'Alquimia, Ferraria, Culinária…':'Costura, Carpintaria, Joalheria…',de:o.n});
@@ -82,7 +113,7 @@ function poder(p,cod){if(!cod)return null;const[t,...r]=cod.split(':'),n=r.join(
  if(t==='t'){const x=acha('talento',n);return x?{n,d:x.d,de:x.g==='Divino'?'Talento de '+x.u:'Talento Geral',casa:x.l==='CASA'}:null}
  const c=acha('classe',t),x=c?.po.find(y=>y.n===n);return x?{n,d:x.d,de:'Poder de '+c.n,casa:mudou(c,x)}:null}
 const usados=p=>new Set([...vagas(p).map(v=>naVaga(p,v)),...escolhas(p).filter(e=>e.po).flatMap(e=>(p.op[e.k]||[]).map(n=>p.classe+':'+n))].filter(Boolean));
-const repete=x=>/escolher (?:este|esta) (?:poder|talento|habilidade) (?:novamente|mais de uma vez|uma segunda vez)/.test(x.d);
+const repete=x=>/(?:escolher|adquirir) (?:este|esta) (?:poder|talento|habilidade) (?:novamente|mais de uma vez|uma segunda vez|até)|adquiri-lo novamente/.test(x.d);
 
 /* tudo o que o personagem tem, já com o que a pessoa editou */
 const chEd=(de,n)=>de+'|'+n;
