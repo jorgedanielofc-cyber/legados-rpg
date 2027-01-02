@@ -46,7 +46,7 @@ const limpaV=o=>{for(const k in o)if(o[k]==null||o[k]===false||Array.isArray(o[k
 const txN=(v,n)=>v==null?null:str(v,n);
 function certoEd(v){v=obj(v);const o=limpaV({n:txN(v.n,90)||null,d:txN(v.d,9000),x:txN(v.x,9000),f:v.f?vet(v.f).slice(0,12).map(x=>[str(x?.[0],40),str(x?.[1],120)]):null,b:certoB(v.b),off:!!v.off,sb:!!v.sb,at:txN(v.at,20)||null,da:txN(v.da,60),bd:txN(v.bd,20)||null,pe:txN(v.pe,40)||null,ak:txN(v.ak,8)||null,mc:N(v.mc,0,-9,18)||null,xc:N(v.xc,0,-9,9)||null,sg:v.sg==null||v.sg===''?null:N(v.sg,5,0,30)});return Object.keys(o).length?o:null}
 function certoEdItem(v){if(!v||typeof v!=='object')return null;v=obj(v);const a=v.am&&typeof v.am==='object'?v.am:null;return limpaV({n:txN(v.n,90)||null,g:txN(v.g,40)||null,pr:v.pr==null?null:N(v.pr,0,0),es:txN(v.es,8),d:txN(v.d,4000),da:txN(v.da,60),rn:v.rn==null?null:N(v.rn,0,0,99),pe:txN(v.pe,40)||null,ak:txN(v.ak,8)||null,at:txN(v.at,20)||null,bd:txN(v.bd,20)||null,mc:N(v.mc,0,-9,18)||null,xc:N(v.xc,0,-9,9)||null,sg:v.sg==null||v.sg===''?null:N(v.sg,5,0,30),tr:['s','n'].includes(v.tr)?v.tr:null,sb:!!v.sb,lg:!!v.lg,ml:certoMl(v.ml),b:certoB(v.b),am:a?limpaV({esc:a.esc==null?null:N(a.esc,0,-20,50),b:a.b==null?null:N(a.b,0,-20,99),agi:!!a.agi,mx:N(a.mx,99,-9,99)}):null})}
-function certaCr(x){x=obj(x);const o={id:str(x.id,40)||id(),t:Object.hasOwn(MODELO,x.t)?x.t:'livre',n:str(x.n,80),a:chaves(x.a,(v,k)=>ATN[k]?N(v,0,-9,20):null),tam:str(x.tam,20),tip:str(x.tip,30),des:str(x.des,200),ak:str(x.ak,8),cor:str(x.cor,12),lg:!!x.lg,dt:str(x.dt,30),nv:N(x.nv,1,1,30),hb:vet(x.hb).slice(0,40).map(h=>str(h,90)).filter(Boolean),d:str(x.d,9000),fx:chaves(x.fx,v=>str(v,60)||null)};return o}
+function certaCr(x){x=obj(x);const o={id:str(x.id,40)||id(),t:Object.hasOwn(MODELO,x.t)?x.t:'livre',n:str(x.n,80),a:chaves(x.a,(v,k)=>ATN[k]?N(v,0,-9,20):null),tam:str(x.tam,20),tip:str(x.tip,30),des:str(x.des,200),ak:str(x.ak,8),cor:str(x.cor,12),lg:!!x.lg,dt:str(x.dt,30),nv:N(x.nv,1,1,30),hb:vet(x.hb).slice(0,40).map(h=>str(h,90)).filter(Boolean),d:str(x.d,9000),fx:chaves(x.fx,v=>str(v,60)||null)};if(typeof x.img==='string'&&x.img.length<24001&&FIGURA.test(x.img))o.img=x.img;return o}
 /* tudo o que a pessoa mudou à mão nesta ficha */
 function certaMais(r,f){
  r.ed=chaves(f.ed,certoEd,500);r.hb=vet(f.hb).slice(0,120).map(x=>({id:str(x?.id,40)||id(),...(certoEd(x)||{})})).filter(x=>x.n);
@@ -59,13 +59,13 @@ function certaMais(r,f){
  r.cr=vet(f.cr).slice(0,40).map(certaCr);r.sec=chaves(f.sec,v=>{v=obj(v);const o=limpaV({n:txN(v.n,60)||null,off:!!v.off});return Object.keys(o).length?o:null});r.sc=vet(f.sc).slice(0,20).map(x=>({id:str(x?.id,40)||id(),n:str(x?.n,60)||'Seção',d:str(x?.d,9000)}));
  for(const k in r.op)for(const[z,t]of[[':animal','besta'],[':criatura','invoc'],[':corcel','corcel']])if(k.endsWith(z)){for(const n of r.op[k])if(n)r.cr.push(certaCr({t,n}));delete r.op[k]}}
 /* o estado da sessão: o que gastou, condições, contadores e rolagens guardadas */
-const RES=['','turno','cena','descanso'],SECJ=['vit','tur','cond','cont','dado','per','atq','cr','leg','pod','mag','bol','not','hist'];
+const RES=['','turno','cena','descanso'],SECJ=['vit','kl','lig','tur','cond','cont','dado','per','atq','cr','leg','pod','mag','bol','not','hist'];
 function certoJg(j){j=obj(j);if(!Object.keys(j).length)return{};const n=(v,a=-99999,b=99999)=>N(v,0,a,b),o={pv:n(j.pv),pm:n(j.pm),san:n(j.san),ba:n(j.ba,0),mi:n(j.mi,0,99),tn:n(j.tn,0),at:n(j.at,0,99),al:n(j.al,0,99),pt:n(j.pt,0),ac:n(j.ac,0,20),re:n(j.re,0,9),cf:!!j.cf,co:str(j.co,90),lu:['v','a'].includes(j.lu)?j.lu:'',lz:['v','a'].includes(j.lz)?j.lz:'',mo:[0,1].map(i=>N(j.mo?.[i],0,0,9))};
  o.us=chaves(j.us,v=>{const q=N(v?.[0],0,0,99),d=str(v?.[1],20);return q?[q,d]:null},300);o.cd=vet(j.cd).slice(0,60).map(x=>({n:str(x?.n,60),q:N(x?.q,1,1,99)})).filter(x=>x.n);
  o.cp=vet(j.cp).slice(0,60).map(x=>({id:str(x?.id,40)||id(),n:str(x?.n,60)||'Efeito',d:str(x?.d,3000),q:N(x?.q,1,1,99),rv:['v','d'].includes(x?.rv)?x.rv:'',re:str(x?.re,60)||'tudo',mo:str(x?.mo,20),on:x?.on!==false}));
  o.ct=vet(j.ct).slice(0,60).map(x=>({id:str(x?.id,40)||id(),n:str(x?.n,60)||'Contador',v:n(x?.v),m:x?.m==null||x.m===''?null:n(x.m),z:RES.includes(x?.z)?x.z:'',ch:!!x?.ch}));
  o.cx=chaves(j.cx,v=>v===''||v==null?null:n(v));o.cr=chaves(j.cr,v=>n(v)||null);o.rl=vet(j.rl).slice(0,60).map(x=>({id:str(x?.id,40)||id(),n:str(x?.n,60)||'Rolagem',f:str(x?.f,90)})).filter(x=>x.f);o.fora=vet(j.fora).map(x=>str(x,60)).filter(Boolean).slice(0,60);
- o.op=chaves(j.op,(v,k)=>['semCond','semSeg','semLim'].includes(k)&&v?true:null);return o}
+ o.op=chaves(j.op,(v,k)=>['semCond','semSeg','semLim'].includes(k)&&v?true:null);if(j.kl)o.kl=certoKl(j.kl);return o}
 function certaCasa(l){return vet(l).slice(0,300).map(x=>{x=obj(x);return Object.hasOwn(CASA,x.c)?{id:str(x.id,40)||id(),c:x.c,v:chaves(x.v,v=>str(v,20000))}:null}).filter(x=>x&&x.v.n)}
 
 /* guardar: neste aparelho e, na página do Claude, também na conta de cada pessoa */
@@ -100,7 +100,8 @@ function desfaz(){while(volta.length){const[i,f]=JSON.parse(volta.pop()),k=S.fic
 let tR;const rEl=$('recado');function recado(t,acao){const r=rEl;($('dlg').open?$('dlg'):document.body).append(r);r.replaceChildren(h('span',{textContent:t+' '}),...(acao?[bt('Desfazer','fino',()=>{r.hidden=true;typeof acao==='function'?acao():desfaz()})]:[]));r.hidden=false;clearTimeout(tR);tR=setTimeout(()=>r.hidden=true,acao?7000:3600)}
 
 /* texto das regras, sempre como texto e nunca como código */
-function texto(t){return String(t||'').split('\n').filter(Boolean).map(l=>{if(l.startsWith('# '))return h('h4',{className:'tit4'},...fmtIn(l.slice(2)));const s=/^[→➤•]/.test(l);if(s)l=l.slice(1).trim();const m=!temFmt(l)&&l.match(/^((?:\(Passiva\) )?[^:.]{2,64}(?:\([^)]*\))?[:.])\s+(.*)$/s);return s&&m?h('p',{className:'sub'},h('b',{textContent:m[1]+' '}),m[2]):h('p',{className:s?'sub':''},...fmtIn(l))})}
+function texto(t){return textoB(t).map(x=>/Fogo|Água|Terra|Luz|Trevas/.test(x.textContent)?comEl(x):x)}
+function textoB(t){return String(t||'').split('\n').filter(Boolean).map(l=>{if(l.startsWith('# '))return h('h4',{className:'tit4'},...fmtIn(l.slice(2)));const s=/^[→➤•]/.test(l);if(s)l=l.slice(1).trim();const m=!temFmt(l)&&l.match(/^((?:\(Passiva\) )?[^:.]{2,64}(?:\([^)]*\))?[:.])\s+(.*)$/s);return s&&m?h('p',{className:'sub'},h('b',{textContent:m[1]+' '}),m[2]):h('p',{className:s?'sub':''},...fmtIn(l))})}
 const habil=(n,d,de)=>h('div',{className:'hab'},h('h3',{},n,de?h('span',{className:'fraca',style:'font-weight:500',textContent:'  '+de}):''),...texto(d));
 const opcoes=t=>[...String(t).matchAll(/^→ ([^\n]+?):\s+([^\n]+)/gm)].map(m=>({n:m[1].trim(),d:m[2]}));
 

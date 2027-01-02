@@ -121,7 +121,7 @@ const CHV=['pv','pm','lim','dt','def','rn','desl','pas','carga','san','pp','mag'
 
 const perOrigem=(p,o)=>!o?[]:o.pe.length?o.pe:p.opl.filter(Boolean);
 const perK=(p,n)=>p.px.find(x=>x.n===n)?.k||(n.startsWith('Ofício')?'int':PER[n])||'int';
-function calcula(p){
+function calculaB(p){
  const cl=acha('classe',p.classe),r=acha('raca',p.raca),o=acha('origem',p.origem),tds=tenho(p),tem=tds.filter(x=>!x.off),fora=tds.filter(x=>x.off),nm=new Set(tem.map(x=>x.n0)),L={};
  const m=(k,n,t)=>{if(n)(L[k]??=[]).push([t,n])},soma=k=>(L[k]||[]).reduce((s,x)=>s+x[1],0),usa=(n,g)=>tem.some(x=>x.n0===n&&!x.sb&&(!g||g(x)));
  const its=p.it.map(i=>({i,o:doItem(i)})),uso=its.filter(x=>x.i.u);
@@ -173,7 +173,7 @@ function treinoArma(p,c,o,i){const t=treinos(p,c).ar;if(!c.cl||!o||i?.ed?.tr==='
 const longe=o=>/Distância \(/.test(o.d)||/^(Arco|Besta)/.test(o.n)||o.c==='pistola';
 const comMais=(d,n)=>!/^\d/.test(d)?d+(n&&d?` ${n<0?'−':'+'} ${Math.abs(n)}`:''):d.replace(/^([\dd +]+)/,s=>s.trim()+(n?` ${n<0?'−':'+'} ${Math.abs(n)}`:'')+' ').trim();
 const multip=o=>+(o.d.match(/arma recebem? \+(\d)x no Dano Crítico/)?.[1]||0);
-function ataques(p,c){
+function ataques(p,c){if(c.forma)return ataquesF(c.forma);
  const l=[],at0=c.v.atq,da0=c.v.dano,faz=(x)=>{const e=x.e||{},per=e.pe||x.per,k=e.ak||x.k,P0=c.per[per],b=P0?P0.v-c.a[P0.k]+(c.a[k]??0):c.a[k]??0,da=e.da||x.d,tr=x.tr!==false,sa=x.sg??5;l.push({sa,sg:e.sg??sa,k:x.key,i:x.i,aq:x.aq,n:x.n,per,kk:k,mc:(e.mc||0)+(x.mmc||0),xc:(e.xc||0)+(x.xc||0),at:b+valor(e.at,c.V)+at0+(x.mat||0),d:comMais(da,(tr?c.a[k]??0:0)+valor(e.bd,c.V)+(da?da0+(x.mbd||0):0))+(da&&x.mda||''),tr,tx:x.tx||''})};
  for(const x of c.uso){const o=x.o;if(!o||!(o.g==='Arma'||o.c==='pistola'||dado(o,'Dano')&&dado(o,'Dano')!=='—'))continue;const lg=longe(o),fi=/Finesse/.test(o.d),k=lg?'agi':fi&&c.a.agi>c.a.for?'agi':'for';faz({n:nomeItem(x.i),e:x.i.ed,per:lg?'Pontaria':'Luta',k,d:dado(o,'Dano'),tr:treinoArma(p,c,o,x.i),i:x.i.id,mat:mls(x.i).reduce((s,y)=>s+valor(y.at,c.V),0),mbd:mls(x.i).reduce((s,y)=>s+valor(y.bd,c.V),0),mda:mls(x.i).map(y=>y.da?' + '+y.da:'').join(''),mmc:mls(x.i).reduce((s,y)=>s+(y.mc||0),0),xc:multip(o)+mls(x.i).reduce((s,y)=>s+(y.xc||0),0),sg:/consecutivos com esta arma é reduzida em 1/.test(o.d)?4:5})}
  const extra=(n,x)=>{const key='ataque|'+n,e=p.ed[key];if(!e?.off)faz({...x,n:e?.n||n,key,e})};

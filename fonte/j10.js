@@ -1,14 +1,14 @@
 
 /* ===== ataque do inimigo de uma vez: acerto contra a defesa do alvo e dano ===== */
 let alvI={};
-const alvosDe=x=>[...Object.entries(cp.gente).filter(([p])=>x.tipo!=='aliado'&&esta(p)).map(([p,g])=>({id:p,n:g.n,def:g.def,j:1})),...cp.inim.filter(y=>y!==x&&!foraI(y)&&(y.tipo==='aliado')!==(x.tipo==='aliado')).map(y=>({id:y.id,n:y.n,def:defI(y)}))];
+const alvosDe=x=>[...Object.entries(cp.gente).filter(([p])=>x.tipo!=='aliado'&&esta(p)).flatMap(([p,g])=>[{id:p,n:g.n,def:g.def,j:1},...g.kl.c.filter(x=>!x.f&&x.v>0).map(x=>({id:p+'/'+x.i,n:`${x.n} (${g.n})`,def:x.d}))]),...cp.inim.filter(y=>y!==x&&!foraI(y)&&(y.tipo==='aliado')!==(x.tipo==='aliado')).map(y=>({id:y.id,n:y.n,def:defI(y)}))];
 const alvoDe=x=>alvosDe(x).find(y=>y.id===alvI[x.id])||null;
 function fimAtq(ok,pega){const at=ult,t=at?.t;if(!t?.dano||at.falha||t.alvo?.def!=null&&!pega)return;rolaDn(at,{vez:at.crit?2:1,meio:pega===1})}
 /* sem alvo, o dano só aparece para o Mestre; com alvo atingido, vai para a mesa */
 function rolaDn(at,o){const t=at.t;if(!t.alvo)calado=true;try{rolaDano(t.nd,t.dano,{...o,cr:true})}finally{calado=false}const d=ult;if(d!==at&&d?.tipo==='dano')ult={...at,dn:{tot:d.tot,conta:d.conta,sub:d.sub,t:tipoEm(t.dano),o}}}
 const botoesDn=r=>{const d=r.dn,a=r.t.alvo,b=[];if(a&&d.ap)b.push(bt(`${d.ap} em ${a.n}, feito`,'bt',()=>{},{disabled:true,'data-k':'r-ok'}));else if(a)b.push(bt(`Aplicar ${d.tot} em ${a.n}`,'brasa',()=>aplicaDn(r,d.tot),{'data-k':'r-al'}),bt('Aplicar metade','bt',()=>aplicaDn(r,Math.floor(d.tot/2)),{'data-k':'r-am'}));
  b.push(bt(a?'Outros alvos…':'Aplicar em…',a?'bt':'brasa',()=>variosAlvos(d.tot,d.t),{'data-k':'r-ap'}),bt('Rolar o dano de novo','bt',()=>{const{dn,...at}=r;ult=at;rolaDn(at,d.o);desenha()},{'data-k':'r-rd'}));return b};
-function aplicaDn(r,v){const a=r.t.alvo,d=r.dn,feito=()=>{d.ap=v;desenha()};if(!v)return recado('Metade disso é zero.');if(cp.gente[a.id])return manda(a.id,{q:'dano',v,rn:FISJ.includes(d.t)?1:0}).then(ok=>{if(ok){feito();recado(`${v} de dano em ${a.n}.`)}});const y=inimDe(a.id);if(!y)return recado(`${a.n} não está mais aqui.`);mexeB(()=>fere(y,v,{t:d.t}));feito()}
+function aplicaDn(r,v){const a=r.t.alvo,d=r.dn,feito=()=>{d.ap=v;desenha()};if(!v)return recado('Metade disso é zero.');const[dn,ci]=String(a.id).split('/');if(ci&&cp.gente[dn])return manda(dn,{q:'cri',id:ci,v}).then(ok=>{if(ok){feito();recado(`${v} de dano em ${a.n}.`)}});if(cp.gente[a.id])return manda(a.id,{q:'dano',v,rn:FISJ.includes(d.t)?1:0}).then(ok=>{if(ok){feito();recado(`${v} de dano em ${a.n}.`)}});const y=inimDe(a.id);if(!y)return recado(`${a.n} não está mais aqui.`);mexeB(()=>fere(y,v,{t:d.t}));feito()}
 
 /* ===== Objetivos do Legado: só o Mestre vê, até liberar ===== */
 function certoObj(x){x=obj(x);const hb=certoLeg({hab:[{...x,id:x.id}]}).hab[0];return{...hb,o:str(x.o,2000),fr:str(x.fr,600),...(x.ok?{ok:1}:{}),...(x.ent?{ent:1}:{})}}
