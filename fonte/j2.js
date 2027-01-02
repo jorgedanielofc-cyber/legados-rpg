@@ -100,12 +100,14 @@ function escolhas(p){
  return l}
 
 /* vagas de poder e de talento */
-const NOLIVRE='+',deus1=p=>p.deus.split(',')[0],deTal=p=>todos('talento').filter(x=>x.g==='Divino'&&x.u===deus1(p));
+const NOLIVRE='+',deusC=n=>n.split(',')[0],deus1=p=>deusC(p.deus),talDe=n=>todos('talento').filter(x=>x.g==='Divino'&&x.u===deusC(n)),deTal=p=>talDe(p.deus);
+/* Pontos de Devoção: a divindade do personagem e as outras com quem ele tem pontos. 3 e 6 pontos liberam talento */
+const devocoes=p=>[...(p.deus?[{d:p.deus,n:p.pd,m:true}]:[]),...(p.dv||[])],vagaDv=(x,i)=>x.m?'div'+i:`dv${i}:${deusC(x.d)}`;
 function vagas(p){
  const v=[],r=bn(acha('raca',p.raca)),c=acha('classe',p.classe);
  if(r==='Humanos')v.push({k:'humano',t:'Talento Inato',s:'geral'});if(r==='Esqueletos')v.push({k:'esqueleto',t:'Corpo Reanimado',s:'geral'});if(r==='Orcs'&&/Todas/i.test(p.tc.ar??c?.ar??''))v.push({k:'orc',t:'Talento Primal',s:'geral'});
  for(const n of NPOD)if(n<=p.niv)v.push({k:String(n),t:'Nível '+n,s:'classe'});
- if(p.deus&&deTal(p).length){if(p.pd>=3)v.push({k:'div1',t:'Arauto, 3 PD',s:'divino'});if(p.pd>=6)v.push({k:'div2',t:'Exaltado, 6 PD',s:'divino'})}
+ for(const x of devocoes(p))if(x.n>=3&&talDe(x.d).length)for(const i of x.n>=6?[1,2]:[1])v.push({k:vagaDv(x,i),t:`${x.m?'':deusC(x.d)+', '}${i*3} PD`,s:'divino',u:deusC(x.d)});
  p.ex.forEach((x,i)=>v.push({k:'x'+i,t:'Extra',s:'livre',i}));return v}
 const naVaga=(p,v)=>v.s==='livre'?(p.ex[v.i]===NOLIVRE?'':p.ex[v.i]):p.po[v.k]||'';
 function poder(p,cod){if(!cod)return null;const[t,...r]=cod.split(':'),n=r.join(':');

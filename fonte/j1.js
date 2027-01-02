@@ -22,7 +22,7 @@ const PAT=['Leigo','Aprendiz','Treinado','Experiente','Expert','Virtuoso'],PATN=
 const NPOD=[3,4,6,8,9,11,12,14,16,17,18],NAT=[7,13,19];
 
 /* fichas */
-const fichaNova=(p={})=>({id:id(),n:'',jog:'',niv:1,cor:'',img:'',raca:'',classe:'',origem:'',conc:'',deus:'',pd:0,at:{},livre:false,mais:[],sobe:{},pe:{},ofa:{},opl:[],tr:[],cap:0,op:{},po:{},ex:[],mg:[],it:[],prx:0,leg:{},tx:{},solto:false,ed:{},hb:[],bn:[],fx:{},cb:{},aq:[],tc:{},tn:[],px:[],cr:[],sec:{},sc:[],jg:{},em:Date.now(),...p});
+const fichaNova=(p={})=>({id:id(),n:'',jog:'',niv:1,cor:'',img:'',raca:'',classe:'',origem:'',conc:'',deus:'',pd:0,dv:[],at:{},livre:false,mais:[],sobe:{},pe:{},ofa:{},opl:[],tr:[],cap:0,op:{},po:{},ex:[],mg:[],it:[],prx:0,leg:{},tx:{},solto:false,ed:{},hb:[],bn:[],fx:{},cb:{},aq:[],tc:{},tn:[],px:[],cr:[],sec:{},sc:[],jg:{},em:Date.now(),...p});
 let S={fichas:[fichaNova({id:'primeira',em:0,novo:true})],atual:'primeira',casa:[],casaEm:0,apagados:{},jogo:false},passo=0,volta=[];
 let fichaV=null;
 const P=()=>fichaV||S.fichas.find(f=>f.id===S.atual)||S.fichas[0];
@@ -34,7 +34,7 @@ const FIGURA=/^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+/=]+$/;
 /* as fichas guardadas com o nome antigo das raças passam para o do livro */
 function certa(f){
  f=obj(f);{const t=JSON.stringify(f);if(/Genasis de (Água|Fogo)/.test(t))f=JSON.parse(t.replace(/Genasis de (Água|Fogo)/g,(_,a)=>a==='Água'?'Genasis da Água':'Genasis do Fogo'))}const r=fichaNova({id:str(f.id,40)||id(),em:Number(f.em)||0});if(f.novo)r.novo=true;
- for(const k of['n','jog','raca','classe','origem','deus'])r[k]=str(f[k]);r.conc=str(f.conc,300);r.niv=N(f.niv,1,1,20);r.pd=N(f.pd,0,0,6);r.cap=N(f.cap,0,0,99);r.prx=N(f.prx,0,-999999,9999999);if(N(f.nd,0,0,20))r.nd=N(f.nd,0,0,20);
+ for(const k of['n','jog','raca','classe','origem','deus'])r[k]=str(f[k]);r.conc=str(f.conc,300);r.niv=N(f.niv,1,1,20);r.pd=N(f.pd,0,0,6);r.dv=vet(f.dv).filter(x=>x&&x.d&&x.d!==r.deus).map(x=>({d:str(x.d),n:N(x.n,0,0,6)})).filter((x,i,l)=>l.findIndex(y=>y.d===x.d)===i).slice(0,40);r.cap=N(f.cap,0,0,99);r.prx=N(f.prx,0,-999999,9999999);if(N(f.nd,0,0,20))r.nd=N(f.nd,0,0,20);
  r.cor=/^#[0-9a-f]{6}$/i.test(f.cor)?f.cor:'';r.img=typeof f.img==='string'&&f.img.length<400000&&FIGURA.test(f.img)?f.img:'';r.livre=!!f.livre;r.solto=!!f.solto;
  r.at=chaves(f.at,(v,k)=>ATN[k]&&Number.isFinite(v)?N(v,0,-9,12):null);r.mais=vet(f.mais).filter(k=>ATN[k]).slice(0,2);r.sobe=chaves(f.sobe,(v,k)=>NAT.includes(+k)?vet(v).filter(x=>ATN[x]).slice(0,2):null);
  r.pe=chaves(f.pe,v=>N(v,0,0,5)||null);r.ofa=chaves(f.ofa,v=>ATN[v]?v:null);r.opl=vet(f.opl).map(x=>str(x,40)).filter(Boolean).slice(0,2);r.tr=vet(f.tr).map(x=>str(x,60)).filter(Boolean).slice(0,40);
@@ -59,7 +59,7 @@ function certaMais(r,f){
  r.cr=vet(f.cr).slice(0,40).map(certaCr);r.sec=chaves(f.sec,v=>{v=obj(v);const o=limpaV({n:txN(v.n,60)||null,off:!!v.off});return Object.keys(o).length?o:null});r.sc=vet(f.sc).slice(0,20).map(x=>({id:str(x?.id,40)||id(),n:str(x?.n,60)||'Seção',d:str(x?.d,9000)}));
  for(const k in r.op)for(const[z,t]of[[':animal','besta'],[':criatura','invoc'],[':corcel','corcel']])if(k.endsWith(z)){for(const n of r.op[k])if(n)r.cr.push(certaCr({t,n}));delete r.op[k]}}
 /* o estado da sessão: o que gastou, condições, contadores e rolagens guardadas */
-const RES=['','turno','cena','descanso'],SECJ=['vit','kl','lig','tur','cond','cont','dado','per','atq','cr','leg','pod','mag','bol','not','hist'];
+const RES=['','turno','cena','descanso'],SECJ=['vit','kl','lig','tur','cond','cont','dado','per','atq','cr','leg','pod','fe','mag','bol','not','hist'];
 function certoJg(j){j=obj(j);if(!Object.keys(j).length)return{};const n=(v,a=-99999,b=99999)=>N(v,0,a,b),o={pv:n(j.pv),pm:n(j.pm),san:n(j.san),ba:n(j.ba,0),mi:n(j.mi,0,99),tn:n(j.tn,0),at:n(j.at,0,99),al:n(j.al,0,99),pt:n(j.pt,0),ac:n(j.ac,0,20),re:n(j.re,0,9),cf:!!j.cf,co:str(j.co,90),lu:['v','a'].includes(j.lu)?j.lu:'',lz:['v','a'].includes(j.lz)?j.lz:'',mo:[0,1].map(i=>N(j.mo?.[i],0,0,9))};
  o.us=chaves(j.us,v=>{const q=N(v?.[0],0,0,99),d=str(v?.[1],20);return q?[q,d]:null},300);o.cd=vet(j.cd).slice(0,60).map(x=>({n:str(x?.n,60),q:N(x?.q,1,1,99)})).filter(x=>x.n);
  o.cp=vet(j.cp).slice(0,60).map(x=>({id:str(x?.id,40)||id(),n:str(x?.n,60)||'Efeito',d:str(x?.d,3000),q:N(x?.q,1,1,99),rv:['v','d'].includes(x?.rv)?x.rv:'',re:str(x?.re,60)||'tudo',mo:str(x?.mo,20),on:x?.on!==false}));

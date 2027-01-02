@@ -50,3 +50,11 @@ b,p,small,summary,h2,dialog h3,h4,.hab h3,.papel>h3,.e,.fraca{overflow-wrap:anyw
 .jogo.lunar::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% -10%,color-mix(in srgb,var(--l) 62%,transparent),transparent 68%)}.jogo.lunar .papel{box-shadow:0 0 0 2px var(--l)}
 .rol.rlua{border-color:var(--l);background:linear-gradient(160deg,color-mix(in srgb,var(--l) 48%,#0a1c1e),#0a1c1e 72%)}.rdn{display:flex;gap:12px;align-items:center;border-top:1px solid #ffffff30;padding-top:8px}.rdn>b{font:700 44px/1 Almendra,Georgia,serif;color:var(--brasa)}.rdn small{display:block;color:#c9d8d3!important}
 @media(prefers-reduced-motion:no-preference){.jogo.lunar::before{animation:lunar 5s ease-in-out infinite alternate}}@keyframes lunar{from{opacity:.62}}
+
+/* Pontos de Devoção */
+.dvz{display:grid;gap:8px;padding:12px 0;border-top:1px solid color-mix(in srgb,currentColor 18%,transparent)}.dvz small{display:block;font-size:15px}
+.dvb{display:flex;flex-wrap:wrap;gap:2px}.dvb button{width:44px;height:44px;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer;min-height:0;color:inherit}
+.dvb button::before{content:'';width:24px;height:24px;border-radius:50%;border:2.5px solid #a87a12;box-sizing:border-box;transition:background .15s}
+.dvb .dvm::before{width:32px;height:32px;border-width:3px}.dvb [aria-pressed=true]::before{background:#e3aa32;box-shadow:inset 0 0 0 3px var(--papel,#f6efe3)}
+html.escuro .dvb [aria-pressed=true]::before{box-shadow:inset 0 0 0 3px #1c2626}
+@media(prefers-reduced-motion:reduce){.dvb button::before{transition:none}}
